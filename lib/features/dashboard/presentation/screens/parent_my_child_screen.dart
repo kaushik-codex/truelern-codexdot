@@ -148,21 +148,11 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
     );
   }
 
-  /// TopAppBar matching Figma Node 76:1046
+  /// TopAppBar matching transparent Home Screen AppBar geometry
   Widget _buildTopAppBar(BuildContext context) {
     return Container(
-      height: 64,
+      height: 59,
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.8),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0D000000), // rgba(0, 0, 0, 0.05)
-            blurRadius: 2,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
       child: Stack(
         alignment: Alignment.center,
         children: [
@@ -242,18 +232,18 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
       return Container(
         height: 200,
         alignment: Alignment.center,
-        child: const Column(
+        child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            CircularProgressIndicator(
+            const CircularProgressIndicator(
               strokeWidth: 3,
               valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF0037B1)),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             Text(
               'Loading linked children...',
-              style: TextStyle(
-                color: Color(0xFF434655),
+              style: GoogleFonts.hankenGrotesk(
+                color: const Color(0xFF434655),
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
@@ -292,7 +282,10 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
             Text(
               state.message,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13, color: Color(0xFF4C0519)),
+              style: GoogleFonts.hankenGrotesk(
+                fontSize: 13,
+                color: const Color(0xFF4C0519),
+              ),
             ),
             const SizedBox(height: 16),
             ElevatedButton.icon(
@@ -705,12 +698,12 @@ class _ChildCardItem extends ConsumerWidget {
                               color: const Color(0xFFDCFCE7),
                               borderRadius: BorderRadius.circular(4),
                             ),
-                            child: const Text(
+                            child: Text(
                               'ACTIVE',
-                              style: TextStyle(
+                              style: GoogleFonts.hankenGrotesk(
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF15803D),
+                                color: const Color(0xFF15803D),
                               ),
                             ),
                           ),
@@ -1080,9 +1073,9 @@ class _ChildCardItem extends ConsumerWidget {
                           ),
                           child: Text(
                             unlinkError!,
-                            style: const TextStyle(
+                            style: GoogleFonts.hankenGrotesk(
                               fontSize: 12,
-                              color: Color(0xFFE11D48),
+                              color: const Color(0xFFE11D48),
                             ),
                           ),
                         ),
@@ -1248,7 +1241,7 @@ class _InfoBadge extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             text,
-            style: TextStyle(
+            style: GoogleFonts.hankenGrotesk(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: textColor,
@@ -1442,9 +1435,9 @@ class _AddChildBottomSheetState extends ConsumerState<_AddChildBottomSheet> {
                       Expanded(
                         child: Text(
                           _errorMessage!,
-                          style: const TextStyle(
+                          style: GoogleFonts.hankenGrotesk(
                             fontSize: 13,
-                            color: Color(0xFF9F1239),
+                            color: const Color(0xFF9F1239),
                           ),
                         ),
                       ),
@@ -1470,8 +1463,8 @@ class _AddChildBottomSheetState extends ConsumerState<_AddChildBottomSheet> {
                 textCapitalization: TextCapitalization.characters,
                 decoration: InputDecoration(
                   hintText: 'e.g. STU-00008 (Leave blank if creating new)',
-                  hintStyle: const TextStyle(
-                    color: Color(0xFF94A3B8),
+                  hintStyle: GoogleFonts.hankenGrotesk(
+                    color: const Color(0xFF94A3B8),
                     fontSize: 14,
                   ),
                   contentPadding: const EdgeInsets.symmetric(
@@ -1513,8 +1506,8 @@ class _AddChildBottomSheetState extends ConsumerState<_AddChildBottomSheet> {
                 textCapitalization: TextCapitalization.words,
                 decoration: InputDecoration(
                   hintText: 'Enter first name',
-                  hintStyle: const TextStyle(
-                    color: Color(0xFF94A3B8),
+                  hintStyle: GoogleFonts.hankenGrotesk(
+                    color: const Color(0xFF94A3B8),
                     fontSize: 14,
                   ),
                   contentPadding: const EdgeInsets.symmetric(
@@ -1562,8 +1555,8 @@ class _AddChildBottomSheetState extends ConsumerState<_AddChildBottomSheet> {
                 textCapitalization: TextCapitalization.words,
                 decoration: InputDecoration(
                   hintText: 'Enter last name',
-                  hintStyle: const TextStyle(
-                    color: Color(0xFF94A3B8),
+                  hintStyle: GoogleFonts.hankenGrotesk(
+                    color: const Color(0xFF94A3B8),
                     fontSize: 14,
                   ),
                   contentPadding: const EdgeInsets.symmetric(
@@ -1751,7 +1744,7 @@ class _AddChildBottomSheetState extends ConsumerState<_AddChildBottomSheet> {
                         _selectedDob != null
                             ? '${_selectedDob!.year}-${_selectedDob!.month.toString().padLeft(2, '0')}-${_selectedDob!.day.toString().padLeft(2, '0')}'
                             : 'Select date of birth',
-                        style: TextStyle(
+                        style: GoogleFonts.hankenGrotesk(
                           color: _selectedDob != null
                               ? const Color(0xFF0F172A)
                               : const Color(0xFF94A3B8),
@@ -1789,9 +1782,11 @@ class _AddChildBottomSheetState extends ConsumerState<_AddChildBottomSheet> {
                         ),
                         side: const BorderSide(color: Color(0xFFCBD5E1)),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Cancel',
-                        style: TextStyle(color: Color(0xFF475569)),
+                        style: GoogleFonts.hankenGrotesk(
+                          color: const Color(0xFF475569),
+                        ),
                       ),
                     ),
                   ),
@@ -1818,9 +1813,11 @@ class _AddChildBottomSheetState extends ConsumerState<_AddChildBottomSheet> {
                                 color: Colors.white,
                               ),
                             )
-                          : const Text(
+                          : Text(
                               'Add Child',
-                              style: TextStyle(fontWeight: FontWeight.w600),
+                              style: GoogleFonts.hankenGrotesk(
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                     ),
                   ),

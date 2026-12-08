@@ -181,7 +181,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                             child: Text(
                               'Skip',
-                              style: GoogleFonts.beVietnamPro(
+                              style: GoogleFonts.hankenGrotesk(
                                 fontSize: 15.0,
                                 fontWeight: FontWeight.w600,
                                 color: const Color(0xFF434655),
@@ -336,13 +336,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
                 const SizedBox(height: 20.0),
 
-                // Title (Be Vietnam Pro 26px Bold, #0F172A)
+                // Title (Hanken Grotesk 28px Bold, #0F172A)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24.0),
                   child: Text(
                     step.title,
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.beVietnamPro(
+                    style: GoogleFonts.hankenGrotesk(
                       fontSize: 28.0,
                       fontWeight: FontWeight.w700,
                       height: 34.0 / 26.0,
@@ -354,13 +354,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
                 const SizedBox(height: 14.0),
 
-                // Description (Be Vietnam Pro Regular, #434655)
+                // Description (Hanken Grotesk Regular, #434655)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24.0),
                   child: Text(
                     step.description,
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.beVietnamPro(
+                    style: GoogleFonts.hankenGrotesk(
                       fontSize: step.subtitleFontSize,
                       fontWeight: FontWeight.w400,
                       height: step.subtitleLineHeight,
@@ -530,7 +530,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               children: [
                 Text(
                   isLast ? 'Get Started' : 'Next',
-                  style: GoogleFonts.beVietnamPro(
+                  style: GoogleFonts.hankenGrotesk(
                     color: Colors.white,
                     fontSize: 15.0,
                     fontWeight: FontWeight.w600,

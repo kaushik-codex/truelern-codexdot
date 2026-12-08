@@ -275,24 +275,24 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
           ),
         ),
         child: SafeArea(
-          top: false,
           bottom: true,
-          child: Stack(
+          child: Column(
             children: [
-              // Scrollable content canvas
-              AppRefreshIndicator(
-                onRefresh: _handleRefresh,
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.only(
-                    top: MediaQuery.of(context).padding.top + 76,
-                    bottom: 96,
-                  ),
-                  physics: const AlwaysScrollableScrollPhysics(
-                    parent: BouncingScrollPhysics(),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Column(
+              _buildTopAppBar(context),
+              Expanded(
+                child: AppRefreshIndicator(
+                  onRefresh: _handleRefresh,
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.only(
+                      top: 16,
+                      bottom: 96,
+                    ),
+                    physics: const AlwaysScrollableScrollPhysics(
+                      parent: BouncingScrollPhysics(),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         // 1. Hero Section
@@ -362,13 +362,6 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
                   ),
                 ),
               ),
-
-              // Floating TopAppBar
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: _buildTopAppBar(context),
               ),
             ],
           ),
@@ -380,19 +373,9 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
   // ─────────────────────────── TopAppBar ──────────────────────────────────
 
   Widget _buildTopAppBar(BuildContext context) {
-    final top = MediaQuery.of(context).padding.top;
     return Container(
-      padding: EdgeInsets.fromLTRB(16, top + 8, 16, 8),
-      decoration: const BoxDecoration(
-        color: Color(0xCCFFFFFF),
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x0D000000),
-            blurRadius: 2,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,

@@ -352,7 +352,8 @@ class _ClassPreviewScreenState extends ConsumerState<ClassPreviewScreen>
 
   Widget _buildTopAppBar(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
           // Circular Back Button (Node 76:3179)
@@ -710,11 +711,11 @@ class _ClassPreviewScreenState extends ConsumerState<ClassPreviewScreen>
       return Container(
         key: const Key('camera_checking_view'),
         color: const Color(0xFF1E2026),
-        child: const Center(
+        child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(
+              const SizedBox(
                 width: 32,
                 height: 32,
                 child: CircularProgressIndicator(
@@ -722,10 +723,13 @@ class _ClassPreviewScreenState extends ConsumerState<ClassPreviewScreen>
                   strokeWidth: 2.5,
                 ),
               ),
-              SizedBox(height: 12),
+              const SizedBox(height: 12),
               Text(
                 'Checking camera & microphone...',
-                style: TextStyle(color: Colors.white70, fontSize: 13),
+                style: AppTypography.bodySmall.copyWith(
+                  color: Colors.white70,
+                  fontSize: 13,
+                ),
               ),
             ],
           ),
@@ -749,9 +753,9 @@ class _ClassPreviewScreenState extends ConsumerState<ClassPreviewScreen>
                 color: Color(0xFFF87171),
               ),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 'Camera Permission Required',
-                style: TextStyle(
+                style: AppTypography.titleSmall.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   fontSize: 15,
@@ -764,7 +768,10 @@ class _ClassPreviewScreenState extends ConsumerState<ClassPreviewScreen>
                     ? 'Camera access is disabled in Android Settings. Please enable Camera permissions to preview your video.'
                     : 'Camera permission is required to preview your video before joining.',
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white70, fontSize: 12),
+                style: AppTypography.bodySmall.copyWith(
+                  color: Colors.white70,
+                  fontSize: 12,
+                ),
               ),
               const SizedBox(height: 12),
               ElevatedButton(
@@ -783,7 +790,7 @@ class _ClassPreviewScreenState extends ConsumerState<ClassPreviewScreen>
                 ),
                 child: Text(
                   isPermDenied ? 'Open Settings' : 'Grant Permission',
-                  style: const TextStyle(
+                  style: AppTypography.buttonText.copyWith(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
@@ -833,9 +840,9 @@ class _ClassPreviewScreenState extends ConsumerState<ClassPreviewScreen>
                 color: Color(0xFFF87171),
               ),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 'Camera Unavailable',
-                style: TextStyle(
+                style: AppTypography.titleSmall.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
@@ -1013,7 +1020,7 @@ class _ClassPreviewScreenState extends ConsumerState<ClassPreviewScreen>
             children: [
               Text(
                 statusText,
-                style: TextStyle(
+                style: AppTypography.labelSmall.copyWith(
                   color: statusColor,
                   fontWeight: FontWeight.w600,
                   fontSize: 12,

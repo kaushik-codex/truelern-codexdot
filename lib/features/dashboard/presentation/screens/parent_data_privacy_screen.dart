@@ -284,9 +284,12 @@ class ParentDataPrivacyScreen extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     '• ',
-                    style: TextStyle(color: Color(0xFF3B82F6), fontSize: 16),
+                    style: GoogleFonts.hankenGrotesk(
+                      color: const Color(0xFF3B82F6),
+                      fontSize: 16,
+                    ),
                   ),
                   Expanded(
                     child: Text(

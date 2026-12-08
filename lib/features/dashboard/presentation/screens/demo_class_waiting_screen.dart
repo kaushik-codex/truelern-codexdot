@@ -309,8 +309,9 @@ class _DemoClassWaitingScreenState extends ConsumerState<DemoClassWaitingScreen>
   }
 
   Widget _buildTopAppBar(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+    return Container(
+      height: 59.0,
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Row(
         children: [
           Container(

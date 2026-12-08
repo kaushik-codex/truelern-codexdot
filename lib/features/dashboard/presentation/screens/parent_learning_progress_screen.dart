@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -96,8 +95,22 @@ class _ParentLearningProgressScreenState
         : null;
     final childName = activeChild?.firstName ?? 'Student';
 
-    return Scaffold(
-      key: _scaffoldKey,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (_scaffoldKey.currentState?.isDrawerOpen ?? false) {
+          _scaffoldKey.currentState?.closeDrawer();
+          return;
+        }
+        if (context.canPop()) {
+          context.pop();
+        } else {
+          context.go(AppRoutePaths.parentDashboard);
+        }
+      },
+      child: Scaffold(
+        key: _scaffoldKey,
       drawer: const ParentHamburgerDrawer(),
       backgroundColor: Colors.white,
       body: Container(
@@ -173,66 +186,60 @@ class _ParentLearningProgressScreenState
           ),
         ),
       ),
+      ),
     );
   }
 
   // ── Top App Bar ──────────────────────────────────────────────────────────
   Widget _buildTopAppBar(BuildContext context) {
-    return ClipRRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-        child: Container(
-          height: 64,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            color: const Color(0xFFFFFFFF).withValues(alpha: 0.8),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x0D000000),
-                blurRadius: 2,
-                offset: Offset(0, 1),
-              ),
-            ],
-          ),
-          child: Row(
+    bool canPop = false;
+    try {
+      canPop = context.canPop();
+    } catch (_) {
+      canPop = Navigator.of(context).canPop();
+    }
+
+    return Container(
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Row(
-                children: [
-                  IconButton(
-                    key: const Key('progress_back_button'),
-                    icon: const Icon(
-                      Icons.arrow_back_ios_new_rounded,
-                      size: 20,
-                      color: Color(0xFF1A1B23),
-                    ),
-                    onPressed: () {
-                      if (context.canPop()) {
-                        context.pop();
-                      } else {
-                        context.go(AppRoutePaths.parentDashboard);
-                      }
-                    },
+              // Single leading action: Back when poppable, otherwise Drawer menu
+              if (canPop)
+                IconButton(
+                  key: const Key('progress_back_button'),
+                  icon: const Icon(
+                    Icons.arrow_back_ios_new_rounded,
+                    size: 20,
+                    color: Color(0xFF1A1B23),
                   ),
-                  InkWell(
-                    key: const Key('learning_progress_drawer_button'),
-                    borderRadius: BorderRadius.circular(9999),
-                    onTap: () => _scaffoldKey.currentState?.openDrawer(),
-                    child: SizedBox(
-                      width: 36,
-                      height: 36,
-                      child: Center(
-                        child: SvgPicture.asset(
-                          _svgDrawer,
-                          width: 18,
-                          height: 12,
-                        ),
+                  onPressed: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go(AppRoutePaths.parentDashboard);
+                    }
+                  },
+                )
+              else
+                InkWell(
+                  key: const Key('learning_progress_drawer_button'),
+                  borderRadius: BorderRadius.circular(9999),
+                  onTap: () => _scaffoldKey.currentState?.openDrawer(),
+                  child: SizedBox(
+                    width: 40,
+                    height: 40,
+                    child: Center(
+                      child: SvgPicture.asset(
+                        _svgDrawer,
+                        width: 18,
+                        height: 12,
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
 
               // TrueLern Logo
               Image.asset(
@@ -246,7 +253,7 @@ class _ParentLearningProgressScreenState
               InkWell(
                 key: const Key('learning_progress_bell_button'),
                 borderRadius: BorderRadius.circular(9999),
-                onTap: () => context.go(AppRoutePaths.notifications),
+                onTap: () => context.push(AppRoutePaths.notifications),
                 child: SizedBox(
                   width: 40,
                   height: 40,
@@ -257,9 +264,7 @@ class _ParentLearningProgressScreenState
               ),
             ],
           ),
-        ),
-      ),
-    );
+        );
   }
 
   // ── Body Switcher (Loading, Error, Empty, Loaded) ─────────────────────────

@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -134,8 +132,22 @@ class _ParentCounselorScreenState extends ConsumerState<ParentCounselorScreen> {
       }
     });
 
-    return Scaffold(
-      key: _scaffoldKey,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (_scaffoldKey.currentState?.isDrawerOpen ?? false) {
+          _scaffoldKey.currentState?.closeDrawer();
+          return;
+        }
+        if (context.canPop()) {
+          context.pop();
+        } else {
+          context.go(AppRoutePaths.parentDashboard);
+        }
+      },
+      child: Scaffold(
+        key: _scaffoldKey,
       drawer: const ParentHamburgerDrawer(),
       backgroundColor: Colors.white,
       body: Container(
@@ -212,6 +224,7 @@ class _ParentCounselorScreenState extends ConsumerState<ParentCounselorScreen> {
           ),
         ),
       ),
+      ),
     );
   }
 
@@ -224,23 +237,10 @@ class _ParentCounselorScreenState extends ConsumerState<ParentCounselorScreen> {
       canPop = false;
     }
 
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-        child: Container(
-          height: 64,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: const BoxDecoration(
-            color: Color(0xCCFAF8FF),
-            boxShadow: [
-              BoxShadow(
-                color: Color(0x0D000000),
-                blurRadius: 2,
-                offset: Offset(0, 1),
-              ),
-            ],
-          ),
-          child: Row(
+    return Container(
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               // Left: Back button or Drawer toggle
@@ -291,9 +291,7 @@ class _ParentCounselorScreenState extends ConsumerState<ParentCounselorScreen> {
                   : const SizedBox(width: 48),
             ],
           ),
-        ),
-      ),
-    );
+        );
   }
 
   Widget _buildIntroHeader(ChildEntity? activeChild) {

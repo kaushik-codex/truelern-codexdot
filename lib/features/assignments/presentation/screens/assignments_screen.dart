@@ -13,6 +13,7 @@ import '../controllers/assignments_state.dart';
 import '../widgets/assignment_card.dart';
 import '../widgets/assignments_skeleton.dart';
 import '../widgets/competitions_banner.dart';
+import '../../../../core/router/route_paths.dart';
 import '../../../../core/widgets/app_refresh_indicator.dart';
 
 /// SCR-18 My Assignments Screen (Figma Node 76:1943 "Assignments").
@@ -228,8 +229,8 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
   /// Top App Bar matching Figma Node 76:1967
   Widget _buildTopAppBar(BuildContext context) {
     return Container(
-      height: 56,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -266,14 +267,7 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
               color: Color(0xFF191C1E),
               size: 24,
             ),
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('No new notifications'),
-                  behavior: SnackBarBehavior.floating,
-                ),
-              );
-            },
+            onPressed: () => context.push(AppRoutePaths.notifications),
             tooltip: 'Notifications',
           ),
         ],
@@ -506,12 +500,12 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
             assignment: assignment,
             onActionTap: () {
               if (assignment.status == AssignmentStatus.completed) {
-                context.go(
+                context.push(
                   '/parent/assignments/${assignment.id}/submitted',
                   extra: assignment,
                 );
               } else {
-                context.go(
+                context.push(
                   '/parent/assignments/${assignment.id}/submission',
                   extra: assignment,
                 );

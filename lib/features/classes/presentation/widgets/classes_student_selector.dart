@@ -108,8 +108,8 @@ class ClassesStudentSelector extends StatelessWidget {
         activeChild.firstName.isNotEmpty
             ? activeChild.firstName[0].toUpperCase()
             : 'S',
-        style: const TextStyle(
-          color: Color(0xFF0037B1),
+        style: AppTypography.bodySmall.copyWith(
+          color: const Color(0xFF0037B1),
           fontWeight: FontWeight.w700,
           fontSize: 13,
         ),
@@ -157,8 +157,8 @@ class ClassesStudentSelector extends StatelessWidget {
                         c.firstName.isNotEmpty
                             ? c.firstName[0].toUpperCase()
                             : 'S',
-                        style: const TextStyle(
-                          color: Color(0xFF0037B1),
+                        style: AppTypography.bodySmall.copyWith(
+                          color: const Color(0xFF0037B1),
                           fontWeight: FontWeight.w700,
                         ),
                       ),

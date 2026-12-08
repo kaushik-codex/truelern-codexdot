@@ -174,21 +174,12 @@ class _ParentInvoicesScreenState extends ConsumerState<ParentInvoicesScreen>
     );
   }
 
-  /// Top App Bar matching Figma Node 104:191 & 104:192
+  /// Top App Bar matching transparent Home Screen AppBar geometry
   Widget _buildTopHeader(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      decoration: const BoxDecoration(
-        color: Color(0xCCFFFFFF), // rgba(255, 255, 255, 0.8)
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x0D000000), // rgba(0, 0, 0, 0.05)
-            blurRadius: 2,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
           // Back button (Node 104:193)

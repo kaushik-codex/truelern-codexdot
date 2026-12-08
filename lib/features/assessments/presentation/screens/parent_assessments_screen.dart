@@ -147,8 +147,22 @@ class _ParentAssessmentsScreenState
       });
     }
 
-    return Scaffold(
-      key: _scaffoldKey,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (_scaffoldKey.currentState?.isDrawerOpen ?? false) {
+          _scaffoldKey.currentState?.closeDrawer();
+          return;
+        }
+        if (context.canPop()) {
+          context.pop();
+        } else {
+          context.go(AppRoutePaths.parentDashboard);
+        }
+      },
+      child: Scaffold(
+        key: _scaffoldKey,
       drawer: const ParentHamburgerDrawer(activeItem: 'Assessments'),
       backgroundColor: Colors.white,
       body: Container(
@@ -247,12 +261,14 @@ class _ParentAssessmentsScreenState
           ),
         ),
       ),
+      ),
     );
   }
 
   Widget _buildTopAppBar(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    return Container(
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
           // Navigation Back / Drawer Button

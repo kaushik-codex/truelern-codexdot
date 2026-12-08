@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 import 'app_dimensions.dart';
@@ -23,8 +24,11 @@ abstract final class AppTheme {
       outlineVariant: AppColors.borderMedium,
     );
 
+    final baseTextTheme = GoogleFonts.hankenGroteskTextTheme();
+
     return ThemeData(
       useMaterial3: true,
+      fontFamily: GoogleFonts.hankenGrotesk().fontFamily,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.background,
       appBarTheme: AppBarTheme(
@@ -101,7 +105,7 @@ abstract final class AppTheme {
         thickness: 1.0,
         space: 1.0,
       ),
-      textTheme: TextTheme(
+      textTheme: baseTextTheme.copyWith(
         displayLarge: AppTypography.displayLarge,
         displayMedium: AppTypography.displayMedium,
         titleLarge: AppTypography.titleLarge,
@@ -113,6 +117,16 @@ abstract final class AppTheme {
         labelLarge: AppTypography.labelLarge,
         labelMedium: AppTypography.labelMedium,
         labelSmall: AppTypography.labelSmall,
+      ),
+      dialogTheme: DialogThemeData(
+        titleTextStyle: AppTypography.titleLarge,
+        contentTextStyle: AppTypography.bodyMedium,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        contentTextStyle: AppTypography.bodyMedium.copyWith(
+          color: AppColors.textInverse,
+          fontWeight: FontWeight.w500,
+        ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         selectedLabelStyle: AppTypography.labelMedium.copyWith(

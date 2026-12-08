@@ -253,7 +253,7 @@ class _JoiningClassScreenState extends ConsumerState<JoiningClassScreen>
     );
 
     try {
-      context.go(
+      context.pushReplacement(
         '/parent/classes/${widget.classId}/live',
         extra: {
           'session': resolvedSession,
@@ -532,9 +532,9 @@ class _JoiningClassScreenState extends ConsumerState<JoiningClassScreen>
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                child: const Text(
+                child: Text(
                   'Retry',
-                  style: TextStyle(color: Colors.white),
+                  style: GoogleFonts.hankenGrotesk(color: Colors.white),
                 ),
               ),
             ],

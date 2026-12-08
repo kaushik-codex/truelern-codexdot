@@ -19,24 +19,8 @@ class SecurityPrivacySubAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 64,
-      padding: const EdgeInsets.only(left: 16, right: 16, top: 12, bottom: 12),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.85),
-        border: const Border(
-          bottom: BorderSide(
-            color: Color(0x1A000000), // rgba(0,0,0,0.1)
-            width: 0.5,
-          ),
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0A000000), // rgba(0, 0, 0, 0.04)
-            blurRadius: 3,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
           // Back button

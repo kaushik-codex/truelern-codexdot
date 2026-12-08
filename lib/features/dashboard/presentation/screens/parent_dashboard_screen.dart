@@ -362,9 +362,12 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
                       ),
                       TextButton(
                         onPressed: _onRefresh,
-                        child: const Text(
+                        child: Text(
                           'Retry',
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                          style: AppTypography.labelLarge.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xFF0037B1),
+                          ),
                         ),
                       ),
                     ],
@@ -486,7 +489,7 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
               color: Color(0xFF1E4ED8),
               size: 24,
             ),
-            onPressed: () => context.go(AppRoutePaths.notifications),
+            onPressed: () => context.push(AppRoutePaths.notifications),
             tooltip: 'Notifications',
           ),
         ],

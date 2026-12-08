@@ -90,15 +90,15 @@ class _ClassSummaryScreenState extends ConsumerState<ClassSummaryScreen> {
             ),
           ),
 
-          // Main Canvas Content according to state
-          SafeArea(bottom: false, child: _buildBodyForState(summaryState)),
-
-          // Fixed TopAppBar (Figma Node 76:2342)
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: _buildTopAppBar(context),
+          // Main Canvas Content with Fixed Transparent TopAppBar
+          SafeArea(
+            bottom: false,
+            child: Column(
+              children: [
+                _buildTopAppBar(context),
+                Expanded(child: _buildBodyForState(summaryState)),
+              ],
+            ),
           ),
         ],
       ),
@@ -263,7 +263,7 @@ class _ClassSummaryScreenState extends ConsumerState<ClassSummaryScreen> {
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.only(
-          top: 68, // Space for fixed TopAppBar
+          top: 8,
           bottom: 40, // Space below CTA button
           left: 16,
           right: 16,
@@ -297,28 +297,12 @@ class _ClassSummaryScreenState extends ConsumerState<ClassSummaryScreen> {
     );
   }
 
-  /// TopAppBar with Frosted Glass (Figma Node 76:2342)
+  /// Transparent TopAppBar matching Home Screen AppBar geometry
   Widget _buildTopAppBar(BuildContext context) {
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-        child: Container(
-          padding: EdgeInsets.only(
-            top: MediaQuery.of(context).padding.top + 8,
-            bottom: 12,
-            left: 16,
-            right: 16,
-          ),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.8),
-            border: const Border(
-              bottom: BorderSide(
-                color: Color(0x0D000000), // rgba(0,0,0,0.05)
-                width: 1,
-              ),
-            ),
-          ),
-          child: Row(
+    return Container(
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               // Hamburger Menu Button (Node 76:2343)
@@ -375,9 +359,7 @@ class _ClassSummaryScreenState extends ConsumerState<ClassSummaryScreen> {
               ),
             ],
           ),
-        ),
-      ),
-    );
+        );
   }
 
   /// Hero Section: 3D Rocket Illustration + Success Indicator + Status Chips

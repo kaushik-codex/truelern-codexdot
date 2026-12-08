@@ -149,8 +149,11 @@ class _StripeCheckoutScreenState extends State<StripeCheckoutScreen> {
             ),
           ],
         ),
-        backgroundColor: Colors.white,
-        elevation: 0.5,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        toolbarHeight: 59,
+        surfaceTintColor: Colors.transparent,
         leading: IconButton(
           key: const Key('stripe_checkout_close_button'),
           icon: const Icon(Icons.close, color: Color(0xFF1A1B23)),

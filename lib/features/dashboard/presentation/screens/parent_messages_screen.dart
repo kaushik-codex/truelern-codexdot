@@ -131,66 +131,70 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
             bottom: false,
             child: Stack(
               children: [
-                // Scrollable Main Content
+                // Fixed Transparent TopAppBar + Scrollable Main Content
                 Positioned.fill(
-                  child: AppRefreshIndicator(
-                    onRefresh: () async {
-                      if (activeChildId != null) {
-                        await ref
-                            .read(messagesControllerProvider.notifier)
-                            .loadMessages(
-                              studentId: activeChildId,
-                              isRefresh: true,
-                            );
-                      }
-                    },
-                    child: SingleChildScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(
-                        parent: BouncingScrollPhysics(),
-                      ),
-                      padding: const EdgeInsets.only(
-                        top: 80, // Clearance for top app bar (64px + 16px)
-                        bottom: 120, // Clearance for bottom navigation bar + composer
-                      ),
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 768),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const SizedBox(height: 8),
+                  child: Column(
+                    children: [
+                      _buildTopAppBar(),
+                      Expanded(
+                        child: AppRefreshIndicator(
+                          onRefresh: () async {
+                            if (activeChildId != null) {
+                              await ref
+                                  .read(messagesControllerProvider.notifier)
+                                  .loadMessages(
+                                    studentId: activeChildId,
+                                    isRefresh: true,
+                                  );
+                            }
+                          },
+                          child: SingleChildScrollView(
+                            physics: const AlwaysScrollableScrollPhysics(
+                              parent: BouncingScrollPhysics(),
+                            ),
+                            padding: const EdgeInsets.only(
+                              top: 12,
+                              bottom: 120, // Clearance for bottom navigation bar + composer
+                            ),
+                            child: Center(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 768),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      const SizedBox(height: 8),
 
-                                // Page Title & Mark all read button (Node 76:1152)
-                                _buildHeaderRow(messagesState),
+                                      // Page Title & Mark all read button (Node 76:1152)
+                                      _buildHeaderRow(messagesState),
 
-                                const SizedBox(height: 16),
+                                      const SizedBox(height: 16),
 
-                                // Active Child Indicator Banner
-                                if (activeChild != null)
-                                  _buildActiveChildBanner(
-                                    activeChild.firstName,
+                                      // Active Child Indicator Banner
+                                      if (activeChild != null)
+                                        _buildActiveChildBanner(
+                                          activeChild.firstName,
+                                        ),
+
+                                      const SizedBox(height: 16),
+
+                                      // Message list state dispatcher
+                                      _buildMessagesBody(
+                                        messagesState,
+                                        activeChildId,
+                                      ),
+                                    ],
                                   ),
-
-                                const SizedBox(height: 16),
-
-                                // Message list state dispatcher
-                                _buildMessagesBody(
-                                  messagesState,
-                                  activeChildId,
                                 ),
-                              ],
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
                 ),
-
-                // Header — TopAppBar (Node 76:1216)
-                Positioned(top: 0, left: 0, right: 0, child: _buildTopAppBar()),
 
                 // Bottom Composer Bar if messages loaded
                 if (messagesState is MessagesLoaded)
@@ -409,25 +413,12 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
     );
   }
 
-  /// Top App Bar — Node 76:1216
+  /// Top App Bar — Transparent matching Home Screen AppBar geometry
   Widget _buildTopAppBar() {
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-        child: Container(
-          height: 64,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: const BoxDecoration(
-            color: Color(0xCCFAF8FF),
-            boxShadow: [
-              BoxShadow(
-                color: Color(0x0D000000),
-                blurRadius: 2,
-                offset: Offset(0, 1),
-              ),
-            ],
-          ),
-          child: Row(
+    return Container(
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               // Button - Menu (Node 76:1217)
@@ -463,7 +454,7 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
               // Button - Notifications (Node 76:1221)
               InkWell(
                 key: const Key('messages_notification_button'),
-                onTap: () => context.go(AppRoutePaths.notifications),
+                onTap: () => context.push(AppRoutePaths.notifications),
                 borderRadius: BorderRadius.circular(9999),
                 child: SizedBox(
                   width: 40,
@@ -499,9 +490,7 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
               ),
             ],
           ),
-        ),
-      ),
-    );
+        );
   }
 
   /// Page Title Row (Node 76:1152)

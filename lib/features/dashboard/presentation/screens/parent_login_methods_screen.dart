@@ -270,21 +270,11 @@ class _ParentLoginMethodsScreenState
     );
   }
 
-  /// Top header matching Figma Node 104:523
+  /// Top header matching transparent Home Screen AppBar geometry
   Widget _buildTopHeader(BuildContext context) {
     return Container(
-      height: 64,
-      padding: const EdgeInsets.only(left: 16, right: 56, top: 16, bottom: 16),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.5),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0D000000),
-            blurRadius: 2,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
+      height: 59,
+      padding: const EdgeInsets.only(left: 16, right: 56),
       child: Row(
         children: [
           // Back button (Node 104:525)

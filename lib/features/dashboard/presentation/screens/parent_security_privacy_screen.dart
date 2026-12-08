@@ -62,7 +62,23 @@ class _ParentSecurityPrivacyScreenState
     return Scaffold(
       key: const Key('parent_security_privacy_screen'),
       drawer: const ParentHamburgerDrawer(),
-      body: Container(
+      body: Builder(
+        builder: (scaffoldContext) => PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, result) {
+            if (didPop) return;
+            final scaffoldState = Scaffold.maybeOf(scaffoldContext);
+            if (scaffoldState?.isDrawerOpen ?? false) {
+              scaffoldState!.closeDrawer();
+              return;
+            }
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go(AppRoutePaths.parentDashboard);
+            }
+          },
+          child: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
@@ -214,24 +230,16 @@ class _ParentSecurityPrivacyScreenState
           ),
         ),
       ),
+      ),
+      ),
     );
   }
 
-  /// Header Top Navigation matching Figma Node 104:315
+  /// Header Top Navigation matching transparent Home Screen AppBar geometry
   Widget _buildTopHeader(BuildContext context) {
     return Container(
-      height: 64,
-      padding: const EdgeInsets.only(left: 16, right: 40, top: 16, bottom: 16),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.8),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0D000000), // rgba(0, 0, 0, 0.05)
-            blurRadius: 2,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
+      height: 59,
+      padding: const EdgeInsets.only(left: 16, right: 40),
       child: Row(
         children: [
           // Back button (Node 104:316)

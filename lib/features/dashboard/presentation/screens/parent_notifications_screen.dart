@@ -128,90 +128,95 @@ class _ParentNotificationsScreenState
       child: Scaffold(
         backgroundColor: Colors.white,
         drawer: const ParentHamburgerDrawer(),
-        body: SafeArea(
-          bottom: false,
-          child: Stack(
-            children: [
-              // Scrollable Notification Content
-              Positioned.fill(
-                child: AppRefreshIndicator(
-                  onRefresh: () async {
-                    await ref
-                        .read(parentNotificationsControllerProvider.notifier)
-                        .loadNotifications(
-                          activeChild: activeChild,
-                          allChildren: allChildren,
-                          isRefresh: true,
-                        );
-                  },
-                  child: SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(
-                      parent: BouncingScrollPhysics(),
-                    ),
-                    padding: const EdgeInsets.only(
-                      top: 80, // Clearance for top app bar (64px + 16px)
-                      bottom: 100, // Clearance for bottom navigation bar
-                    ),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 768),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // Filter Tabs (Node 76:1380)
-                              _buildFilterTabs(selectedTab),
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment(-0.8, -0.9),
+              end: Alignment(0.8, 0.9),
+              colors: [
+                Color(0xFFF3E8FF),
+                Color(0xFFE0F2FE),
+                Color(0xFFFFFFFF),
+              ],
+              stops: [0.0, 0.5, 1.0],
+            ),
+          ),
+          child: SafeArea(
+            bottom: false,
+            child: Stack(
+              children: [
+                // Fixed Transparent TopAppBar + Scrollable Notification Content
+                Positioned.fill(
+                  child: Column(
+                    children: [
+                      _buildTopAppBar(),
+                      Expanded(
+                        child: AppRefreshIndicator(
+                          onRefresh: () async {
+                            await ref
+                                .read(parentNotificationsControllerProvider.notifier)
+                                .loadNotifications(
+                                  activeChild: activeChild,
+                                  allChildren: allChildren,
+                                  isRefresh: true,
+                                );
+                          },
+                          child: SingleChildScrollView(
+                            physics: const AlwaysScrollableScrollPhysics(
+                              parent: BouncingScrollPhysics(),
+                            ),
+                            padding: const EdgeInsets.only(
+                              top: 16,
+                              bottom: 100, // Clearance for bottom navigation bar
+                            ),
+                            child: Center(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 768),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      // Filter Tabs (Node 76:1380)
+                                      _buildFilterTabs(selectedTab),
 
-                              const SizedBox(height: 16),
+                                      const SizedBox(height: 16),
 
-                              // Notification Content Dispatcher (Node 76:1392)
-                              _buildNotificationBody(state),
-                            ],
+                                      // Notification Content Dispatcher (Node 76:1392)
+                                      _buildNotificationBody(state),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
                 ),
-              ),
 
-              // Header — TopAppBar (Node 76:1450)
-              Positioned(top: 0, left: 0, right: 0, child: _buildTopAppBar()),
-
-              // BottomNavBar (Node 76:1461)
-              Positioned(
-                bottom: 0,
-                left: 0,
-                right: 0,
-                child: _buildBottomNavBar(),
-              ),
-            ],
+                // BottomNavBar (Node 76:1461)
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: _buildBottomNavBar(),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  /// Top App Bar — Node 76:1450
+  /// Top App Bar — Transparent matching Home Screen AppBar geometry
   Widget _buildTopAppBar() {
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-        child: Container(
-          height: 64,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: const BoxDecoration(
-            color: Color(0xCCFAF8FF),
-            boxShadow: [
-              BoxShadow(
-                color: Color(0x0D000000),
-                blurRadius: 2,
-                offset: Offset(0, 1),
-              ),
-            ],
-          ),
-          child: Row(
+    return Container(
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               // Button - Back (Node 76:1452)
@@ -281,9 +286,7 @@ class _ParentNotificationsScreenState
               ),
             ],
           ),
-        ),
-      ),
-    );
+        );
   }
 
   /// Filter Tabs Row (Node 76:1380)
@@ -930,7 +933,7 @@ class _ParentNotificationsScreenState
                 // Action Button: View Feedback or Messages (Node 76:1434)
                 InkWell(
                   onTap: () {
-                    context.go(AppRoutePaths.parentMessages);
+                    context.push(AppRoutePaths.parentMessages);
                   },
                   borderRadius: BorderRadius.circular(8),
                   child: Container(

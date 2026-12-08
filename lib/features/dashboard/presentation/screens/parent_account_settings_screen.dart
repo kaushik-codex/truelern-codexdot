@@ -89,7 +89,23 @@ class _ParentAccountSettingsScreenState
       key: const Key('parent_account_settings_screen'),
       backgroundColor: Colors.white,
       drawer: const ParentHamburgerDrawer(),
-      body: Container(
+      body: Builder(
+        builder: (scaffoldContext) => PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, result) {
+            if (didPop) return;
+            final scaffoldState = Scaffold.maybeOf(scaffoldContext);
+            if (scaffoldState?.isDrawerOpen ?? false) {
+              scaffoldState!.closeDrawer();
+              return;
+            }
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go(AppRoutePaths.parentDashboard);
+            }
+          },
+          child: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment(-0.8, -0.8),
@@ -178,24 +194,15 @@ class _ParentAccountSettingsScreenState
           ),
         ),
       ),
+      ),
+      ),
     );
   }
 
-  /// Top App Bar (Node 76:1486)
-  /// Height 64px, rgba(250,248,255,0.8) with backdrop shadow, back button on left, centered title.
+  /// Top App Bar matching transparent Home Screen AppBar geometry
   Widget _buildTopAppBar(BuildContext context) {
-    return Container(
-      height: 64,
-      decoration: const BoxDecoration(
-        color: Color(0xCCFAF8FF), // rgba(250, 248, 255, 0.8)
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x0D000000), // 0px 1px 2px rgba(0,0,0,0.05)
-            blurRadius: 2,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
+    return SizedBox(
+      height: 59,
       child: Stack(
         alignment: Alignment.center,
         children: [

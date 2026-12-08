@@ -444,7 +444,7 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
 
       // 6. Native classroom entry (Zero external redirects or browser popups)
       try {
-        context.go(
+        context.pushReplacement(
           '/parent/classes/$sessionIdentifier/live',
           extra: {
             'session': session,
@@ -605,7 +605,8 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
 
   Widget _buildHeader(BuildContext context, {required String title}) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+      height: 59.0,
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Row(
         children: [
           // Leave / Back Circular Button

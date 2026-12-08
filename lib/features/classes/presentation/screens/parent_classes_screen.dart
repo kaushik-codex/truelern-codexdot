@@ -293,7 +293,7 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
 
   Widget _buildTopAppBar(BuildContext context) {
     return Container(
-      height: 56,
+      height: 59,
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -518,7 +518,7 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
                 child: OutlinedButton(
                   key: const Key('explore_programs_button'),
                   onPressed: () {
-                    context.go('/parent/classes/program');
+                    context.push('/parent/classes/program');
                   },
                   style: OutlinedButton.styleFrom(
                     foregroundColor: const Color(0xFF0037B1),

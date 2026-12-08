@@ -192,7 +192,7 @@ class _AssignmentSubmissionScreenState
         ),
       );
       try {
-        context.go(
+        context.pushReplacement(
           '/parent/assignments/$_effectiveAssignmentId/submitted',
           extra: state.assignment ?? widget.assignment,
         );
@@ -234,8 +234,18 @@ class _AssignmentSubmissionScreenState
     final topic = currentAssignment?.topic ?? 'Academics';
     final dueDate = currentAssignment?.dueDate ?? 'Due date pending';
 
-    return Scaffold(
-      body: Stack(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (context.canPop()) {
+          context.pop();
+        } else {
+          context.go('/parent/assignments');
+        }
+      },
+      child: Scaffold(
+        body: Stack(
         children: [
           // Background Gradient matching TrueLern design system
           Container(
@@ -316,25 +326,16 @@ class _AssignmentSubmissionScreenState
           ),
         ],
       ),
+      ),
     );
   }
 
-  /// Top Header Bar (Figma Node 76:2498)
+  /// Top Header Bar matching transparent Home Screen AppBar geometry
   Widget _buildTopHeader(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: 64,
+      height: 59,
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.95),
-        boxShadow: const [
-          BoxShadow(
-            color: Color.fromRGBO(0, 0, 0, 0.05),
-            blurRadius: 2,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
       child: Row(
         children: [
           // Back Button (Node 76:2500)
@@ -1483,7 +1484,7 @@ class _AssignmentSubmissionScreenState
         key: const Key('submitted_card_link'),
         onTap: () {
           try {
-            context.go(
+            context.push(
               '/parent/assignments/$_effectiveAssignmentId/submitted',
               extra: state.assignment ?? widget.assignment,
             );

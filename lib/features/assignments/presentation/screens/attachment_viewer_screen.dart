@@ -389,8 +389,10 @@ class _AttachmentViewerScreenState
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
+        toolbarHeight: 59,
         surfaceTintColor: Colors.transparent,
         leading: IconButton(
           icon: const Icon(
@@ -725,7 +727,7 @@ class _AttachmentViewerScreenState
             errorBuilder: (context, error, stackTrace) {
               return Text(
                 'Failed to load image preview: $error',
-                style: const TextStyle(color: Colors.white),
+                style: GoogleFonts.hankenGrotesk(color: Colors.white),
               );
             },
           ),

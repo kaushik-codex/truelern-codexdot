@@ -174,7 +174,7 @@ class _ChildCardItem extends StatelessWidget {
   Widget _buildInitial(ChildEntity child) {
     return Text(
       child.firstName.isNotEmpty ? child.firstName[0].toUpperCase() : 'A',
-      style: TextStyle(
+      style: AppTypography.titleMedium.copyWith(
         fontSize: 17,
         fontWeight: FontWeight.w700,
         color: isActive ? const Color(0xFF0037B1) : const Color(0xFF434655),

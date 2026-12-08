@@ -300,7 +300,7 @@ class _DemoBookingDashboardScreenState
 
   Widget _buildTopAppBar(BuildContext context) {
     return Container(
-      height: 56.0,
+      height: 59,
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -971,16 +971,19 @@ class _DemoBookingDashboardScreenState
 
   Widget _buildChildSheetBody(BuildContext context, ChildrenState state) {
     if (state is ChildrenLoading) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 36.0),
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 36.0),
         child: Center(
           child: Column(
             children: [
-              CircularProgressIndicator(color: Color(0xFF0037B1)),
-              SizedBox(height: 12.0),
+              const CircularProgressIndicator(color: Color(0xFF0037B1)),
+              const SizedBox(height: 12.0),
               Text(
                 'Loading linked children...',
-                style: TextStyle(color: Color(0xFF64748B), fontSize: 13.0),
+                style: GoogleFonts.hankenGrotesk(
+                  color: const Color(0xFF64748B),
+                  fontSize: 13.0,
+                ),
               ),
             ],
           ),
@@ -1201,14 +1204,17 @@ class _DemoBookingDashboardScreenState
         borderRadius: BorderRadius.circular(12.0),
         border: Border.all(color: const Color.fromRGBO(196, 197, 215, 0.1)),
       ),
-      child: const Center(
+      child: Center(
         child: Column(
           children: [
-            CircularProgressIndicator(color: Color(0xFF0037B1)),
-            SizedBox(height: 12.0),
+            const CircularProgressIndicator(color: Color(0xFF0037B1)),
+            const SizedBox(height: 12.0),
             Text(
               'Checking available demo slots...',
-              style: TextStyle(color: Color(0xFF64748B), fontSize: 13.0),
+              style: GoogleFonts.hankenGrotesk(
+                color: const Color(0xFF64748B),
+                fontSize: 13.0,
+              ),
             ),
           ],
         ),
@@ -1677,9 +1683,9 @@ class _DemoBookingDashboardScreenState
           color: const Color(0xFF10B981),
           borderRadius: BorderRadius.circular(10),
         ),
-        child: const Text(
+        child: Text(
           'LIVE NOW',
-          style: TextStyle(
+          style: GoogleFonts.hankenGrotesk(
             color: Colors.white,
             fontSize: 10,
             fontWeight: FontWeight.w800,
@@ -1698,9 +1704,9 @@ class _DemoBookingDashboardScreenState
           color: const Color(0xFF0037B1),
           borderRadius: BorderRadius.circular(10),
         ),
-        child: const Text(
+        child: Text(
           'SCHEDULED',
-          style: TextStyle(
+          style: GoogleFonts.hankenGrotesk(
             color: Colors.white,
             fontSize: 10,
             fontWeight: FontWeight.w700,
@@ -1718,9 +1724,9 @@ class _DemoBookingDashboardScreenState
           color: const Color(0xFFD97706),
           borderRadius: BorderRadius.circular(10),
         ),
-        child: const Text(
+        child: Text(
           'PENDING',
-          style: TextStyle(
+          style: GoogleFonts.hankenGrotesk(
             color: Colors.white,
             fontSize: 10,
             fontWeight: FontWeight.w700,
@@ -1975,10 +1981,13 @@ class _DemoBookingDashboardScreenState
                 child: const Icon(Icons.hourglass_top_rounded, color: Color(0xFF059669), size: 20),
               ),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Text(
                   'Application Submitted',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: GoogleFonts.hankenGrotesk(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],
@@ -1989,7 +1998,11 @@ class _DemoBookingDashboardScreenState
             children: [
               Text(
                 'Your demo class request for ${status.courseName ?? "your selected course"} has been submitted and is currently awaiting academic counselor scheduling and confirmation.',
-                style: const TextStyle(fontSize: 14, height: 1.4, color: Color(0xFF334155)),
+                style: GoogleFonts.hankenGrotesk(
+                  fontSize: 14,
+                  height: 1.4,
+                  color: const Color(0xFF334155),
+                ),
               ),
               if (status.leadId != null && status.leadId!.isNotEmpty) ...[
                 const SizedBox(height: 12),
@@ -2011,16 +2024,22 @@ class _DemoBookingDashboardScreenState
                 ),
               ],
               const SizedBox(height: 12),
-              const Text(
+              Text(
                 'Our counselors will contact you to confirm batch timings and teacher assignment before the session.',
-                style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                style: GoogleFonts.hankenGrotesk(
+                  fontSize: 13,
+                  color: const Color(0xFF64748B),
+                ),
               ),
             ],
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogCtx).pop(),
-              child: const Text('Understood', style: TextStyle(fontWeight: FontWeight.bold)),
+              child: Text(
+                'Understood',
+                style: GoogleFonts.hankenGrotesk(fontWeight: FontWeight.bold),
+              ),
             ),
           ],
         );
@@ -2040,13 +2059,20 @@ class _DemoBookingDashboardScreenState
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Text(
             isCancelled ? 'Demo Class Cancelled' : 'Demo Class Concluded',
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: GoogleFonts.hankenGrotesk(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           content: Text(
             isCancelled
                 ? 'This demo session was cancelled. You can select another available slot below to apply for a new demo class.'
                 : 'This demo class has ended. Thank you for attending! If you would like to book another demo, please select a new slot below.',
-            style: const TextStyle(fontSize: 14, height: 1.4, color: Color(0xFF334155)),
+            style: GoogleFonts.hankenGrotesk(
+              fontSize: 14,
+              height: 1.4,
+              color: const Color(0xFF334155),
+            ),
           ),
           actions: [
             TextButton(
@@ -2076,13 +2102,20 @@ class _DemoBookingDashboardScreenState
       builder: (dialogCtx) {
         return AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: const Text(
+          title: Text(
             'No Demo Scheduled',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: GoogleFonts.hankenGrotesk(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
           ),
-          content: const Text(
+          content: Text(
             'No demo class has been scheduled for this child yet. Tap "Apply for Demo Class" to book a free live demo session.',
-            style: TextStyle(fontSize: 14, height: 1.4, color: Color(0xFF334155)),
+            style: GoogleFonts.hankenGrotesk(
+              fontSize: 14,
+              height: 1.4,
+              color: const Color(0xFF334155),
+            ),
           ),
           actions: [
             TextButton(

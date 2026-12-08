@@ -271,22 +271,32 @@ class _CurrentProgramScreenState extends ConsumerState<CurrentProgramScreen> {
       computedPending = dashLoaded!.pendingAssignmentsCount!;
     }
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFFAF8FF),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (context.canPop()) {
+          context.pop();
+        } else {
+          context.go(AppRoutePaths.parentDashboard);
+        }
+      },
+      child: Scaffold(
+        backgroundColor: const Color(0xFFFAF8FF),
       body: SafeArea(
-        top: false,
         bottom: true,
-        child: Stack(
+        child: Column(
           children: [
-            // Scrollable content
-            AppRefreshIndicator(
-              onRefresh: () => _loadData(isRefresh: true),
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.only(top: 88, bottom: 32),
-                physics: const AlwaysScrollableScrollPhysics(),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Column(
+            _buildTopAppBar(context),
+            Expanded(
+              child: AppRefreshIndicator(
+                onRefresh: () => _loadData(isRefresh: true),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.only(top: 16, bottom: 32),
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       // 1. Hero Header
@@ -376,16 +386,10 @@ class _CurrentProgramScreenState extends ConsumerState<CurrentProgramScreen> {
                 ),
               ),
             ),
-
-            // Floating TopAppBar
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: _buildTopAppBar(context),
             ),
           ],
         ),
+      ),
       ),
     );
   }
@@ -394,22 +398,8 @@ class _CurrentProgramScreenState extends ConsumerState<CurrentProgramScreen> {
 
   Widget _buildTopAppBar(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(
-        top: MediaQuery.of(context).padding.top + 8,
-        left: 16,
-        right: 16,
-        bottom: 12,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.88),
-        boxShadow: const [
-          BoxShadow(
-            color: Color.fromRGBO(0, 0, 0, 0.05),
-            blurRadius: 4,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

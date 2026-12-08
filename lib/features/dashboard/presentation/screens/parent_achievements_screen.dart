@@ -144,21 +144,10 @@ class ParentAchievementsScreen extends StatelessWidget {
     );
   }
 
-  /// Top App Bar (Node 76:1679)
-  /// Height 64px, rgba(250,248,255,0.8), back button, centered title.
+  /// Top App Bar matching transparent Home Screen AppBar geometry
   Widget _buildTopAppBar(BuildContext context) {
-    return Container(
-      height: 64,
-      decoration: const BoxDecoration(
-        color: Color(0xCCFAF8FF), // rgba(250, 248, 255, 0.8)
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x0D000000), // 0px 1px 2px rgba(0,0,0,0.05)
-            blurRadius: 2,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
+    return SizedBox(
+      height: 59,
       child: Stack(
         alignment: Alignment.center,
         children: [

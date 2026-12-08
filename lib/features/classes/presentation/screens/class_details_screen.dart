@@ -295,9 +295,9 @@ class _ClassDetailsScreenState extends ConsumerState<ClassDetailsScreen>
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF0037B1),
                 ),
-                child: const Text(
+                child: Text(
                   'Retry',
-                  style: TextStyle(color: Colors.white),
+                  style: AppTypography.buttonText.copyWith(color: Colors.white),
                 ),
               ),
             ],
@@ -348,8 +348,9 @@ class _ClassDetailsScreenState extends ConsumerState<ClassDetailsScreen>
   }
 
   Widget _buildBackHeader(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    return Container(
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
           IconButton(
