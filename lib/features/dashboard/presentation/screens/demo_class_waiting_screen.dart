@@ -314,37 +314,21 @@ class _DemoClassWaitingScreenState extends ConsumerState<DemoClassWaitingScreen>
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Row(
         children: [
-          Container(
-            width: 40.0,
-            height: 40.0,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.06),
-                  blurRadius: 4.0,
-                  offset: const Offset(0, 1),
-                ),
-              ],
+          IconButton(
+            key: const Key('demo_waiting_back_button'),
+            icon: const Icon(
+              Icons.arrow_back_ios_new,
+              color: Color(0xFF191C1E),
+              size: 20.0,
             ),
-            child: IconButton(
-              key: const Key('demo_waiting_back_button'),
-              padding: EdgeInsets.zero,
-              icon: const Icon(
-                Icons.arrow_back_rounded,
-                color: Color(0xFF191C1E),
-                size: 20.0,
-              ),
-              onPressed: () {
-                if (Navigator.of(context).canPop()) {
-                  Navigator.of(context).pop();
-                } else {
-                  context.go(AppRoutePaths.demoSessionBooked, extra: _booking);
-                }
-              },
-              tooltip: 'Back',
-            ),
+            onPressed: () {
+              if (Navigator.of(context).canPop()) {
+                Navigator.of(context).pop();
+              } else {
+                context.go(AppRoutePaths.demoSessionBooked, extra: _booking);
+              }
+            },
+            tooltip: 'Back',
           ),
           const SizedBox(width: 12.0),
           Expanded(

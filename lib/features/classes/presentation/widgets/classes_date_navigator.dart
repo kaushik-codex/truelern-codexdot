@@ -16,11 +16,16 @@ class ClassesDateNavigator extends StatefulWidget {
     required this.selectedDate,
     required this.onDateSelected,
     this.initialAnchorDate,
-  });
+    this.pastDays = 30,
+    this.futureDays = 90,
+  }) : assert(pastDays >= 0),
+       assert(futureDays >= 0);
 
   final DateTime selectedDate;
   final ValueChanged<DateTime> onDateSelected;
   final DateTime? initialAnchorDate;
+  final int pastDays;
+  final int futureDays;
 
   @override
   State<ClassesDateNavigator> createState() => _ClassesDateNavigatorState();
@@ -33,30 +38,30 @@ class _ClassesDateNavigatorState extends State<ClassesDateNavigator> {
   static const double _itemSpacing = 8.0;
   static const double _itemPitch = _itemWidth + _itemSpacing; // 56.0
 
-  static const int _pastDays = 30;
-  static const int _futureDays = 90;
-
   DateTime _normalize(DateTime dt) => DateTime(dt.year, dt.month, dt.day);
 
   bool _isSameDay(DateTime a, DateTime b) {
     return a.year == b.year && a.month == b.month && a.day == b.day;
   }
 
+  List<DateTime> _buildDates(DateTime anchor) {
+    return List.generate(
+      widget.pastDays + widget.futureDays + 1,
+      (index) => anchor.subtract(Duration(days: widget.pastDays - index)),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
     final anchor = _normalize(widget.initialAnchorDate ?? widget.selectedDate);
-    _dates = List.generate(
-      _pastDays + _futureDays + 1,
-      (index) => anchor.subtract(Duration(days: _pastDays - index)),
-    );
+    _dates = _buildDates(anchor);
 
-    // Initial scroll offset so that the anchor/selected date is visible with 1 previous day on the left
-    final anchorIndex = _pastDays;
-    final initialOffset = ((anchorIndex - 1) * _itemPitch).clamp(
-      0.0,
-      double.infinity,
-    );
+    // Initial scroll offset so that the anchor/selected date is visible with 1 previous day on the left when past days exist
+    final anchorIndex = widget.pastDays;
+    final initialOffset = anchorIndex > 0
+        ? ((anchorIndex - 1) * _itemPitch).clamp(0.0, double.infinity)
+        : 0.0;
     _scrollController = ScrollController(initialScrollOffset: initialOffset);
   }
 
@@ -70,12 +75,11 @@ class _ClassesDateNavigatorState extends State<ClassesDateNavigator> {
     final newAnchor = _normalize(
       widget.initialAnchorDate ?? widget.selectedDate,
     );
-    if (!_isSameDay(oldAnchor, newAnchor)) {
+    if (!_isSameDay(oldAnchor, newAnchor) ||
+        oldWidget.pastDays != widget.pastDays ||
+        oldWidget.futureDays != widget.futureDays) {
       setState(() {
-        _dates = List.generate(
-          _pastDays + _futureDays + 1,
-          (index) => newAnchor.subtract(Duration(days: _pastDays - index)),
-        );
+        _dates = _buildDates(newAnchor);
       });
       _scrollToDate(widget.selectedDate);
     } else if (!_isSameDay(oldWidget.selectedDate, widget.selectedDate)) {
@@ -175,8 +179,8 @@ class _ClassesDateNavigatorState extends State<ClassesDateNavigator> {
             controller: _scrollController,
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16.0,
+            padding: EdgeInsets.symmetric(
+              horizontal: widget.pastDays == 0 ? 24.0 : 16.0,
               vertical: 8.0,
             ),
             itemCount: _dates.length,

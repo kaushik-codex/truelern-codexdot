@@ -268,85 +268,55 @@ class _ParentAssessmentsScreenState
   Widget _buildTopAppBar(BuildContext context) {
     return Container(
       height: 59,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Navigation Back / Drawer Button
-          Material(
-            color: Colors.transparent,
-            child: InkWell(
+          // Left: Back button or Drawer toggle
+          if (Navigator.canPop(context))
+            IconButton(
               key: const Key('assessments_nav_button'),
-              borderRadius: BorderRadius.circular(9999),
-              onTap: () {
-                if (Navigator.canPop(context)) {
-                  Navigator.pop(context);
-                } else {
-                  _scaffoldKey.currentState?.openDrawer();
-                }
-              },
-              child: Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x0A000000),
-                      blurRadius: 4,
-                      offset: Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Icon(
-                  Navigator.canPop(context)
-                      ? Icons.arrow_back_rounded
-                      : Icons.menu_rounded,
-                  color: AppColors.textPrimary,
-                  size: 20,
-                ),
+              icon: const Icon(
+                Icons.arrow_back_ios_new,
+                color: Color(0xFF191C1E),
+                size: 20,
               ),
+              onPressed: () => Navigator.pop(context),
+              tooltip: 'Back',
+            )
+          else
+            IconButton(
+              key: const Key('assessments_nav_button'),
+              icon: const Icon(
+                Icons.menu_rounded,
+                color: AppColors.textPrimary,
+                size: 24,
+              ),
+              onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+              tooltip: 'Menu',
             ),
-          ),
-          const SizedBox(width: 14),
 
           // Title
-          Expanded(
-            child: Text(
-              'Assessments',
-              style: GoogleFonts.hankenGrotesk(
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: AppColors.textPrimary,
-                letterSpacing: -0.3,
-              ),
+          Text(
+            'Assessments',
+            style: GoogleFonts.hankenGrotesk(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFF191C1E),
             ),
           ),
 
-          // Drawer icon on right if can pop
-          if (Navigator.canPop(context))
-            Material(
-              color: Colors.transparent,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(9999),
-                onTap: () => _scaffoldKey.currentState?.openDrawer(),
-                child: Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
-                  ),
-                  child: const Icon(
-                    Icons.menu_rounded,
-                    color: AppColors.textPrimary,
-                    size: 20,
-                  ),
-                ),
-              ),
+          // Right: Notification Bell (matched to Dashboard / Certificates)
+          IconButton(
+            key: const Key('assessments_notifications_button'),
+            icon: const Icon(
+              Icons.notifications_none_rounded,
+              color: Color(0xFF1E4ED8),
+              size: 24,
             ),
+            onPressed: () => context.push(AppRoutePaths.notifications),
+            tooltip: 'Notifications',
+          ),
         ],
       ),
     );

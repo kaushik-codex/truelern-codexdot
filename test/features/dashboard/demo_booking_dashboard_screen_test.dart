@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:truelearn/features/classes/presentation/screens/parent_classes_screen.dart'
+    show currentDeviceDateProvider;
+import 'package:truelearn/features/classes/presentation/widgets/classes_date_navigator.dart';
 import 'package:truelearn/features/dashboard/domain/entities/child_entity.dart';
 import 'package:truelearn/features/dashboard/domain/entities/demo_slot_entity.dart';
 import 'package:truelearn/features/dashboard/presentation/controllers/children_controller.dart';
@@ -63,27 +66,32 @@ class _FakeDemoSlotsEmptyController extends DemoSlotsController {
 }
 
 class _FakeDemoSlotsWithSlotsController extends DemoSlotsController {
+  _FakeDemoSlotsWithSlotsController([List<DemoSlotEntity>? customSlots])
+    : _slots =
+          customSlots ??
+          [
+            DemoSlotEntity(
+              id: 'slot-101',
+              courseId: 'course-speaking',
+              startDateTime: DateTime(2026, 10, 15, 16, 30),
+              endDateTime: DateTime(2026, 10, 15, 17, 15),
+              instructorName: 'Prof. Anderson',
+              dayLabel: 'TODAY',
+            ),
+            DemoSlotEntity(
+              id: 'slot-102',
+              courseId: 'course-speaking',
+              startDateTime: DateTime(2026, 10, 16, 18, 00),
+              endDateTime: DateTime(2026, 10, 16, 18, 45),
+              instructorName: 'Ms. Sarah',
+              dayLabel: 'TOMORROW',
+            ),
+          ];
+
+  final List<DemoSlotEntity> _slots;
+
   @override
-  DemoSlotsState build() => DemoSlotsLoaded(
-    slots: [
-      DemoSlotEntity(
-        id: 'slot-101',
-        courseId: 'course-speaking',
-        startDateTime: DateTime(2026, 10, 15, 16, 30),
-        endDateTime: DateTime(2026, 10, 15, 17, 15),
-        instructorName: 'Prof. Anderson',
-        dayLabel: 'TODAY',
-      ),
-      DemoSlotEntity(
-        id: 'slot-102',
-        courseId: 'course-speaking',
-        startDateTime: DateTime(2026, 10, 16, 18, 00),
-        endDateTime: DateTime(2026, 10, 16, 18, 45),
-        instructorName: 'Ms. Sarah',
-        dayLabel: 'TOMORROW',
-      ),
-    ],
-  );
+  DemoSlotsState build() => DemoSlotsLoaded(slots: _slots);
 }
 
 void main() {
@@ -268,11 +276,14 @@ void main() {
     );
 
     testWidgets(
-      'slots section displays real slot cards when backend returns slots',
+      'date selector starts from today with no past dates and filters slots per selected day',
       (WidgetTester tester) async {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
+              currentDeviceDateProvider.overrideWithValue(
+                DateTime(2026, 10, 15, 10, 0),
+              ),
               childrenControllerProvider.overrideWith(
                 () => _FakeChildrenController(),
               ),
@@ -288,17 +299,102 @@ void main() {
         // Honest empty state should NOT be shown
         expect(find.text('No Demo Slots Available'), findsNothing);
 
-        // Real slots rendered
+        // Date strip matches My Classes and starts strictly from today (15th; no 14th)
+        final dateNavFinder = find.byType(ClassesDateNavigator);
+        expect(dateNavFinder, findsOneWidget);
+        expect(
+          find.descendant(of: dateNavFinder, matching: find.text('14')),
+          findsNothing,
+        );
+        expect(
+          find.descendant(of: dateNavFinder, matching: find.text('15')),
+          findsOneWidget,
+        );
+
+        // Only TODAY's slot is visible initially
         expect(find.text('TODAY'), findsOneWidget);
         expect(find.text('4:30'), findsOneWidget);
         expect(find.text('Instructor: Prof. Anderson'), findsOneWidget);
+        expect(find.text('TOMORROW'), findsNothing);
+        expect(find.text('6:00'), findsNothing);
+        expect(find.byKey(const Key('demo_slots_see_more_button')), findsNothing);
 
+        // Tap Tomorrow (16) on the date selector
+        await tester.tap(
+          find.descendant(of: dateNavFinder, matching: find.text('16')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('TODAY'), findsNothing);
         expect(find.text('TOMORROW'), findsOneWidget);
         expect(find.text('6:00'), findsOneWidget);
         expect(find.text('Instructor: Ms. Sarah'), findsOneWidget);
+      },
+    );
 
-        // Both slots have Book this demo CTA
-        expect(find.text('Book this demo'), findsNWidgets(2));
+    testWidgets(
+      'hides today slots earlier than current local time and toggles See more when >3 slots',
+      (WidgetTester tester) async {
+        final todaySlots = [
+          DemoSlotEntity(
+            id: 'slot-past',
+            courseId: 'course-speaking',
+            startDateTime: DateTime(2026, 10, 15, 15, 30),
+            endDateTime: DateTime(2026, 10, 15, 16, 15),
+            instructorName: 'Past Slot',
+            dayLabel: 'TODAY',
+          ),
+          for (int i = 0; i < 5; i++)
+            DemoSlotEntity(
+              id: 'slot-up-$i',
+              courseId: 'course-speaking',
+              startDateTime: DateTime(2026, 10, 15, 17 + i, 30),
+              endDateTime: DateTime(2026, 10, 15, 18 + i, 15),
+              instructorName: 'Coach ${i + 1}',
+              dayLabel: 'TODAY',
+            ),
+        ];
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              // 5:00 PM local time: 3:30 PM slot must be hidden, 5 upcoming remain
+              currentDeviceDateProvider.overrideWithValue(
+                DateTime(2026, 10, 15, 17, 0),
+              ),
+              childrenControllerProvider.overrideWith(
+                () => _FakeChildrenController(),
+              ),
+              demoSlotsControllerProvider.overrideWith(
+                () => _FakeDemoSlotsWithSlotsController(todaySlots),
+              ),
+            ],
+            child: const MaterialApp(home: DemoBookingDashboardScreen()),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // Past 3:30 PM slot is filtered out
+        expect(find.text('Instructor: Past Slot'), findsNothing);
+
+        // First 3 upcoming slots rendered, 4th & 5th hidden behind See more
+        expect(find.text('Instructor: Coach 1'), findsOneWidget);
+        expect(find.text('Instructor: Coach 2'), findsOneWidget);
+        expect(find.text('Instructor: Coach 3'), findsOneWidget);
+        expect(find.text('Instructor: Coach 4'), findsNothing);
+        expect(find.text('See More (2)'), findsOneWidget);
+
+        // Expand all slots
+        final seeMoreButton = find.byKey(
+          const Key('demo_slots_see_more_button'),
+        );
+        await tester.ensureVisible(seeMoreButton);
+        await tester.tap(seeMoreButton);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Instructor: Coach 4'), findsOneWidget);
+        expect(find.text('Instructor: Coach 5'), findsOneWidget);
+        expect(find.text('Show Less'), findsOneWidget);
       },
     );
   });

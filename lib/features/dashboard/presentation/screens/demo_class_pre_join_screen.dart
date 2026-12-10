@@ -610,37 +610,21 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
       child: Row(
         children: [
           // Leave / Back Circular Button
-          Container(
-            width: 40.0,
-            height: 40.0,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.08),
-                  blurRadius: 4.0,
-                  offset: const Offset(0, 1),
-                ),
-              ],
+          IconButton(
+            key: const Key('demo_pre_join_back_button'),
+            icon: const Icon(
+              Icons.arrow_back_ios_new,
+              color: Color(0xFF191C1E),
+              size: 20.0,
             ),
-            child: IconButton(
-              key: const Key('demo_pre_join_back_button'),
-              padding: EdgeInsets.zero,
-              icon: const Icon(
-                Icons.arrow_back_rounded,
-                color: Color(0xFF191C1E),
-                size: 20.0,
-              ),
-              onPressed: () {
-                if (Navigator.of(context).canPop()) {
-                  Navigator.of(context).pop();
-                } else {
-                  context.go(AppRoutePaths.demoSessionBooked, extra: _booking);
-                }
-              },
-              tooltip: 'Leave Demo',
-            ),
+            onPressed: () {
+              if (Navigator.of(context).canPop()) {
+                Navigator.of(context).pop();
+              } else {
+                context.go(AppRoutePaths.demoSessionBooked, extra: _booking);
+              }
+            },
+            tooltip: 'Leave Demo',
           ),
           const SizedBox(width: 12.0),
 

@@ -357,39 +357,23 @@ class _ClassPreviewScreenState extends ConsumerState<ClassPreviewScreen>
       child: Row(
         children: [
           // Circular Back Button (Node 76:3179)
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.08),
-                  blurRadius: 4,
-                  offset: const Offset(0, 1),
-                ),
-              ],
+          IconButton(
+            key: const Key('class_preview_back_button'),
+            icon: const Icon(
+              Icons.arrow_back_ios_new,
+              color: Color(0xFF191C1E),
+              size: 20,
             ),
-            child: IconButton(
-              key: const Key('class_preview_back_button'),
-              padding: EdgeInsets.zero,
-              icon: const Icon(
-                Icons.arrow_back_rounded,
-                color: Color(0xFF191C1E),
-                size: 20,
-              ),
-              onPressed: () {
-                if (Navigator.of(context).canPop()) {
-                  Navigator.of(context).pop();
-                } else {
-                  try {
-                    context.go('/parent/classes/${widget.classId}');
-                  } catch (_) {}
-                }
-              },
-              tooltip: 'Back',
-            ),
+            onPressed: () {
+              if (Navigator.of(context).canPop()) {
+                Navigator.of(context).pop();
+              } else {
+                try {
+                  context.go('/parent/classes/${widget.classId}');
+                } catch (_) {}
+              }
+            },
+            tooltip: 'Back',
           ),
           Expanded(
             child: Center(

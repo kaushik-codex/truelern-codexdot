@@ -568,17 +568,12 @@ class _AssessmentRunnerScreenState
                   Navigator.of(context).pop();
                 }
               },
-              child: Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
-                ),
-                child: const Icon(
-                  Icons.arrow_back_rounded,
+              child: const Padding(
+                padding: EdgeInsets.all(8),
+                child: Icon(
+                  Icons.arrow_back_ios_new,
                   size: 20,
-                  color: AppColors.textPrimary,
+                  color: Color(0xFF191C1E),
                 ),
               ),
             ),

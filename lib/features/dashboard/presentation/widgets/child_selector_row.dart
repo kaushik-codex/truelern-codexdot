@@ -17,19 +17,23 @@ class ChildSelectorRow extends StatelessWidget {
     required this.children,
     required this.activeChildId,
     required this.onSelectChild,
+    this.onAddChild,
   });
 
   final List<ChildEntity> children;
   final String? activeChildId;
   final ValueChanged<String> onSelectChild;
+  final VoidCallback? onAddChild;
 
   @override
   Widget build(BuildContext context) {
-    if (children.isEmpty) {
+    if (children.isEmpty && onAddChild == null) {
       return const SizedBox.shrink();
     }
 
-    final effectiveActiveId = activeChildId ?? children.first.studentId;
+    final effectiveActiveId =
+        activeChildId ?? (children.isNotEmpty ? children.first.studentId : null);
+    final totalCount = children.length + (onAddChild != null ? 1 : 0);
 
     return Container(
       height: 66,
@@ -38,9 +42,15 @@ class ChildSelectorRow extends StatelessWidget {
         key: const Key('child_selector_list_view'),
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: children.length,
+        itemCount: totalCount,
         separatorBuilder: (context, index) => const SizedBox(width: 16),
         itemBuilder: (context, index) {
+          if (onAddChild != null && index == children.length) {
+            return _AddChildPillItem(
+              key: const Key('add_child_selector_pill'),
+              onTap: onAddChild!,
+            );
+          }
           final child = children[index];
           final isActive = child.studentId == effectiveActiveId;
 
@@ -178,6 +188,65 @@ class _ChildCardItem extends StatelessWidget {
         fontSize: 17,
         fontWeight: FontWeight.w700,
         color: isActive ? const Color(0xFF0037B1) : const Color(0xFF434655),
+      ),
+    );
+  }
+}
+
+class _AddChildPillItem extends StatelessWidget {
+  const _AddChildPillItem({super.key, required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF3F2FE).withValues(alpha: 0.7),
+          borderRadius: BorderRadius.circular(9999),
+          border: Border.all(
+            color: const Color(0xFFDCE1FF),
+            width: 1.0,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: const Color(0xFF0037B1).withValues(alpha: 0.1),
+                border: Border.all(
+                  color: const Color(0xFF0037B1),
+                  width: 1.2,
+                ),
+              ),
+              child: const Center(
+                child: Icon(
+                  Icons.add_rounded,
+                  color: Color(0xFF0037B1),
+                  size: 22,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Text(
+              'Add child',
+              style: AppTypography.titleSmall.copyWith(
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFF0037B1),
+                fontSize: 16,
+              ),
+            ),
+            const SizedBox(width: 4),
+          ],
+        ),
       ),
     );
   }

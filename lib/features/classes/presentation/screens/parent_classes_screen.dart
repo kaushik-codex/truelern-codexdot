@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/router/route_paths.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../dashboard/domain/entities/child_entity.dart';
 import '../../../dashboard/presentation/controllers/children_controller.dart';
@@ -294,20 +295,24 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
   Widget _buildTopAppBar(BuildContext context) {
     return Container(
       height: 59,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Left: Hamburger Menu or Back Button
           IconButton(
             key: const Key('classes_menu_button'),
-            icon: Icon(
-              Navigator.of(context).canPop()
-                  ? Icons.arrow_back_rounded
-                  : Icons.menu_rounded,
-              color: const Color(0xFF191C1E),
-              size: 24,
-            ),
+            icon: Navigator.of(context).canPop()
+                ? const Icon(
+                    Icons.arrow_back_ios_new,
+                    color: Color(0xFF191C1E),
+                    size: 20,
+                  )
+                : const Icon(
+                    Icons.menu_rounded,
+                    color: Color(0xFF191C1E),
+                    size: 24,
+                  ),
             onPressed: () {
               if (Navigator.of(context).canPop()) {
                 Navigator.of(context).pop();
@@ -329,24 +334,16 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
             ),
           ),
 
-          // Right: Filter / Preferences Icon Button (Node 76:1827)
+          // Right: Notification Bell Button (matched to Home)
           IconButton(
-            key: const Key('classes_filter_icon_button'),
+            key: const Key('classes_notifications_button'),
             icon: const Icon(
-              Icons.tune_rounded,
-              color: Color(0xFF191C1E),
-              size: 22,
+              Icons.notifications_none_rounded,
+              color: Color(0xFF1E4ED8),
+              size: 24,
             ),
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Filter settings coming soon.'),
-                  behavior: SnackBarBehavior.floating,
-                  duration: Duration(seconds: 1),
-                ),
-              );
-            },
-            tooltip: 'Filter',
+            onPressed: () => context.push(AppRoutePaths.notifications),
+            tooltip: 'Notifications',
           ),
         ],
       ),

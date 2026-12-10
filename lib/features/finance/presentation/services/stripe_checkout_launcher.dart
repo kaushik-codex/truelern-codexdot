@@ -44,6 +44,7 @@ class StripeCheckoutLauncher {
 
     final result = await Navigator.of(context).push<CheckoutReturnResult>(
       MaterialPageRoute(
+        fullscreenDialog: true,
         builder: (ctx) => StripeCheckoutScreen(
           checkoutUrl: checkoutUrl,
           successUrlPrefix: successUrlPrefix,

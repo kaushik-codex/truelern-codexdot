@@ -6,6 +6,10 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/router/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/glass_child_selector.dart';
+import '../../../classes/presentation/screens/parent_classes_screen.dart'
+    show currentDeviceDateProvider;
+import '../../../classes/presentation/widgets/classes_date_navigator.dart';
 import '../../../courses/domain/entities/course_entity.dart';
 import '../../domain/entities/child_entity.dart';
 import '../../domain/entities/demo_booking_entity.dart';
@@ -31,20 +35,48 @@ class DemoBookingDashboardScreen extends ConsumerStatefulWidget {
 }
 
 class _DemoBookingDashboardScreenState
-    extends ConsumerState<DemoBookingDashboardScreen> {
+    extends ConsumerState<DemoBookingDashboardScreen>
+    with WidgetsBindingObserver {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final ScrollController _scrollController = ScrollController();
   bool _isNavigating = false;
+  late DateTime _selectedDate;
+  bool _showAllDaySlots = false;
+
+  DateTime _normalizeDate(DateTime dt) => DateTime(dt.year, dt.month, dt.day);
+
+  bool _isSameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _scrollController.dispose();
     super.dispose();
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && mounted) {
+      final today = _normalizeDate(
+        ref.read(currentDeviceDateProvider).toLocal(),
+      );
+      if (_selectedDate.isBefore(today)) {
+        setState(() {
+          _selectedDate = today;
+          _showAllDaySlots = false;
+        });
+      }
+    }
+  }
+
+  @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _selectedDate = _normalizeDate(
+      ref.read(currentDeviceDateProvider).toLocal(),
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final onboardingState = ref.read(onboardingControllerProvider);
       if (onboardingState.availableCourses.isEmpty) {
@@ -91,6 +123,11 @@ class _DemoBookingDashboardScreenState
       if (next is ChildrenLoaded && next.activeChildId != null) {
         final prevId = prev is ChildrenLoaded ? prev.activeChildId : null;
         if (prevId != next.activeChildId) {
+          if (mounted) {
+            setState(() {
+              _showAllDaySlots = false;
+            });
+          }
           ref.read(childDemoStatusControllerProvider.notifier).reset();
           ref
               .read(childDemoStatusControllerProvider.notifier)
@@ -299,6 +336,8 @@ class _DemoBookingDashboardScreenState
   }
 
   Widget _buildTopAppBar(BuildContext context) {
+    final canPop = Navigator.of(context).canPop();
+
     return Container(
       height: 59,
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -306,22 +345,38 @@ class _DemoBookingDashboardScreenState
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          // Left menu button (Node 72:502)
-          InkWell(
-            key: const Key('demo_dashboard_hamburger_button'),
-            onTap: () {
-              _scaffoldKey.currentState?.openDrawer();
-            },
-            borderRadius: BorderRadius.circular(9999.0),
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: SvgPicture.asset(
-                'assets/icons/demo_menu.svg',
-                width: 18.0,
-                height: 12.0,
+          // Left button: Back arrow when pushed from Dashboard/Parent stack, else Drawer hamburger
+          if (canPop)
+            IconButton(
+              key: const Key('demo_dashboard_back_button'),
+              icon: const Icon(
+                Icons.arrow_back_ios_new,
+                color: Color(0xFF191C1E),
+                size: 20.0,
+              ),
+              onPressed: () {
+                if (Navigator.of(context).canPop()) {
+                  Navigator.of(context).pop();
+                }
+              },
+              tooltip: 'Back',
+            )
+          else
+            InkWell(
+              key: const Key('demo_dashboard_hamburger_button'),
+              onTap: () {
+                _scaffoldKey.currentState?.openDrawer();
+              },
+              borderRadius: BorderRadius.circular(9999.0),
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: SvgPicture.asset(
+                  'assets/icons/demo_menu.svg',
+                  width: 18.0,
+                  height: 12.0,
+                ),
               ),
             ),
-          ),
 
           // Heading 1 - "Dashboard" (Node 72:505)
           Text(
@@ -334,35 +389,16 @@ class _DemoBookingDashboardScreenState
             ),
           ),
 
-          // Right notification button (Node 72:507)
-          InkWell(
-            onTap: () {},
-            borderRadius: BorderRadius.circular(9999.0),
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  SvgPicture.asset(
-                    'assets/icons/demo_bell.svg',
-                    width: 16.0,
-                    height: 20.0,
-                  ),
-                  Positioned(
-                    right: 0,
-                    top: 0,
-                    child: Container(
-                      width: 8.0,
-                      height: 8.0,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFEF4444),
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+          // Notification Bell (matched to Home Dashboard)
+          IconButton(
+            key: const Key('demo_dashboard_notifications_button'),
+            icon: const Icon(
+              Icons.notifications_none_rounded,
+              color: Color(0xFF1E4ED8),
+              size: 24,
             ),
+            onPressed: () => context.push(AppRoutePaths.notifications),
+            tooltip: 'Notifications',
           ),
         ],
       ),
@@ -667,6 +703,30 @@ class _DemoBookingDashboardScreenState
             : null);
     final effectiveCourseId = widget.courseId ?? activeCourse?.id;
 
+    final now = ref.watch(currentDeviceDateProvider).toLocal();
+    final today = _normalizeDate(now);
+    final effectiveSelectedDate = _selectedDate.isBefore(today)
+        ? today
+        : _selectedDate;
+
+    final upcomingSlots = slotsState is DemoSlotsLoaded
+        ? slotsState.slots
+              .where((slot) => !slot.startDateTime.toLocal().isBefore(now))
+              .toList()
+        : const <DemoSlotEntity>[];
+    final daySlots = upcomingSlots
+        .where(
+          (slot) =>
+              _isSameDay(slot.startDateTime.toLocal(), effectiveSelectedDate),
+        )
+        .toList();
+
+    const int maxInitialSlots = 3;
+    final hasMoreSlots = daySlots.length > maxInitialSlots;
+    final visibleSlots = (hasMoreSlots && !_showAllDaySlots)
+        ? daySlots.take(maxInitialSlots).toList()
+        : daySlots;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -688,7 +748,24 @@ class _DemoBookingDashboardScreenState
           ],
         ),
 
-        const SizedBox(height: 16.0),
+        const SizedBox(height: 12.0),
+
+        // Date Selector matching My Classes strip (Today onwards only)
+        ClassesDateNavigator(
+          key: const Key('demo_slots_date_navigator'),
+          selectedDate: effectiveSelectedDate,
+          initialAnchorDate: today,
+          pastDays: 0,
+          futureDays: 90,
+          onDateSelected: (date) {
+            setState(() {
+              _selectedDate = _normalizeDate(date);
+              _showAllDaySlots = false;
+            });
+          },
+        ),
+
+        const SizedBox(height: 12.0),
 
         if (slotsState is DemoSlotsLoading)
           _buildSlotsLoadingCard()
@@ -699,10 +776,16 @@ class _DemoBookingDashboardScreenState
             childrenState,
           )
         else if (slotsState is DemoSlotsLoaded)
-          if (slotsState.slots.isEmpty)
+          if (slotsState.slots.isEmpty || upcomingSlots.isEmpty)
             _buildSlotsEmptyCard(effectiveCourseId, childrenState)
-          else
-            for (final slot in slotsState.slots) ...[
+          else if (daySlots.isEmpty)
+            _buildSelectedDateEmptyCard(
+              selectedDate: effectiveSelectedDate,
+              today: today,
+              nextAvailableSlot: upcomingSlots.first,
+            )
+          else ...[
+            for (final slot in visibleSlots) ...[
               _buildRealSlotCard(
                 context,
                 slot,
@@ -711,7 +794,18 @@ class _DemoBookingDashboardScreenState
                 slotsState,
               ),
               const SizedBox(height: 16.0),
-            ]
+            ],
+            if (hasMoreSlots)
+              _buildSlotsSeeMoreButton(
+                remainingCount: daySlots.length - maxInitialSlots,
+                isExpanded: _showAllDaySlots,
+                onTap: () {
+                  setState(() {
+                    _showAllDaySlots = !_showAllDaySlots;
+                  });
+                },
+              ),
+          ]
         else
           _buildSlotsLoadingCard(),
       ],
@@ -760,210 +854,81 @@ class _DemoBookingDashboardScreenState
       childInitial = '!';
     }
 
-    return InkWell(
-      key: const Key('demo_dashboard_child_selector'),
-      onTap: () => _showChildSelectionSheet(context),
-      borderRadius: BorderRadius.circular(9999.0),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 17.0, vertical: 9.0),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(9999.0),
-          border: Border.all(color: const Color.fromRGBO(196, 197, 215, 0.3)),
-          boxShadow: const [
-            BoxShadow(
-              color: Color.fromRGBO(0, 0, 0, 0.05),
-              blurRadius: 1.0,
-              offset: Offset(0, 1),
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 24.0,
-              height: 24.0,
-              decoration: BoxDecoration(
-                color: const Color(0xFFF2F4F7),
-                shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFF747686)),
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                childInitial,
-                style: GoogleFonts.hankenGrotesk(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.5,
-                  color: const Color(0xFF0037B1),
-                  height: 16 / 11,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8.0),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 120.0),
-              child: Text(
-                childName,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.hankenGrotesk(
-                  fontSize: 13.0,
-                  fontWeight: FontWeight.w500,
-                  letterSpacing: 0.5,
-                  color: const Color(0xFF191C1E),
-                  height: 16 / 12,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8.0),
-            SvgPicture.asset(
-              'assets/icons/demo_chevron_down.svg',
-              width: 9.0,
-              height: 5.55,
-            ),
-          ],
-        ),
-      ),
+    return Builder(
+      builder: (pillContext) {
+        return GlassChildSelectorPill(
+          pillKey: const Key('demo_dashboard_child_selector'),
+          label: childName,
+          initialText: childInitial,
+          maxLabelWidth: 120.0,
+          onTap: () => _showChildSelectionSheet(pillContext),
+        );
+      },
     );
   }
 
-  void _showChildSelectionSheet(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (sheetContext) {
+  void _showChildSelectionSheet(BuildContext anchorContext) {
+    showGlassChildPopoverMenu(
+      anchorContext: anchorContext,
+      title: 'Select Child',
+      showCloseButton: true,
+      preferredWidth: 344.0,
+      contentBuilder: (sheetContext) {
         return Consumer(
           builder: (context, ref, child) {
             final childrenState = ref.watch(childrenControllerProvider);
-
-            return Container(
-              constraints: BoxConstraints(
-                maxHeight: MediaQuery.of(context).size.height * 0.75,
+            return _buildChildSheetBody(sheetContext, childrenState);
+          },
+        );
+      },
+      footerBuilder: (sheetContext) {
+        return Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: SizedBox(
+            width: double.infinity,
+            height: 44.0,
+            child: OutlinedButton(
+              key: const Key('demo_dashboard_add_child_button'),
+              onPressed: () async {
+                Navigator.of(sheetContext).pop();
+                // Navigate to existing child onboarding flow honestly
+                await context.push(AppRoutePaths.onboardingChild);
+                // Refresh linked children after returning
+                ref
+                    .read(childrenControllerProvider.notifier)
+                    .loadChildren(isRefresh: true);
+              },
+              style: OutlinedButton.styleFrom(
+                backgroundColor: const Color(0xFF0037B1).withValues(alpha: 0.08),
+                side: BorderSide(
+                  color: const Color(0xFF0037B1).withValues(alpha: 0.45),
+                  width: 1.3,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12.0),
+                ),
               ),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(20.0)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Color.fromRGBO(0, 0, 0, 0.1),
-                    blurRadius: 20.0,
-                    offset: Offset(0, -4),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.add_rounded,
+                    size: 19.0,
+                    color: Color(0xFF0037B1),
+                  ),
+                  const SizedBox(width: 6.0),
+                  Text(
+                    'Add Child',
+                    style: GoogleFonts.hankenGrotesk(
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF0037B1),
+                    ),
                   ),
                 ],
               ),
-              child: SafeArea(
-                top: false,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Handle pill
-                    const SizedBox(height: 12.0),
-                    Container(
-                      width: 36.0,
-                      height: 4.0,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFE2E8F0),
-                        borderRadius: BorderRadius.circular(2.0),
-                      ),
-                    ),
-                    const SizedBox(height: 16.0),
-
-                    // Header row
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Select Child',
-                            style: GoogleFonts.hankenGrotesk(
-                              fontSize: 18.0,
-                              fontWeight: FontWeight.w700,
-                              color: const Color(0xFF191C1E),
-                            ),
-                          ),
-                          IconButton(
-                            icon: const Icon(
-                              Icons.close,
-                              size: 20.0,
-                              color: Color(0xFF64748B),
-                            ),
-                            onPressed: () => Navigator.of(sheetContext).pop(),
-                            splashRadius: 20.0,
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Divider(height: 1.0, color: Color(0xFFF1F5F9)),
-
-                    // Body according to state
-                    Flexible(
-                      child: SingleChildScrollView(
-                        child: _buildChildSheetBody(
-                          sheetContext,
-                          childrenState,
-                        ),
-                      ),
-                    ),
-
-                    const Divider(height: 1.0, color: Color(0xFFF1F5F9)),
-
-                    // Add Child action at the bottom
-                    Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: SizedBox(
-                        width: double.infinity,
-                        height: 48.0,
-                        child: OutlinedButton(
-                          key: const Key('demo_dashboard_add_child_button'),
-                          onPressed: () async {
-                            Navigator.of(sheetContext).pop();
-                            // Navigate to existing child onboarding flow honestly
-                            await context.push(AppRoutePaths.onboardingChild);
-                            // Refresh linked children after returning
-                            ref
-                                .read(childrenControllerProvider.notifier)
-                                .loadChildren(isRefresh: true);
-                          },
-                          style: OutlinedButton.styleFrom(
-                            side: const BorderSide(
-                              color: Color(0xFF0037B1),
-                              width: 1.5,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10.0),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(
-                                Icons.add_rounded,
-                                size: 20.0,
-                                color: Color(0xFF0037B1),
-                              ),
-                              const SizedBox(width: 8.0),
-                              Text(
-                                'Add Child',
-                                style: GoogleFonts.hankenGrotesk(
-                                  fontSize: 15.0,
-                                  fontWeight: FontWeight.w600,
-                                  color: const Color(0xFF0037B1),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
+            ),
+          ),
         );
       },
     );
@@ -1063,14 +1028,12 @@ class _DemoBookingDashboardScreenState
 
       return Column(
         children: [
-          for (final child in state.children) ...[
+          for (final child in state.children)
             _buildChildTile(
               context,
               child,
               child.studentId == state.activeChildId,
             ),
-            const Divider(height: 1.0, indent: 64.0, color: Color(0xFFF1F5F9)),
-          ],
         ],
       );
     }
@@ -1101,8 +1064,13 @@ class _DemoBookingDashboardScreenState
     }
     final subtitle = details.join(' • ');
 
-    return InkWell(
-      key: Key('child_option_${child.studentId}'),
+    return GlassChildOptionTile(
+      tileKey: Key('child_option_${child.studentId}'),
+      title: child.displayName,
+      subtitle: subtitle,
+      initialText: initials,
+      avatarUrl: child.avatar,
+      isSelected: isSelected,
       onTap: () {
         final onboardingState = ref.read(onboardingControllerProvider);
         final activeCourse =
@@ -1127,71 +1095,6 @@ class _DemoBookingDashboardScreenState
             );
         Navigator.of(context).pop();
       },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
-        child: Row(
-          children: [
-            Container(
-              width: 40.0,
-              height: 40.0,
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? const Color(0xFFE0E7FF)
-                    : const Color(0xFFF1F5F9),
-                shape: BoxShape.circle,
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                initials,
-                style: GoogleFonts.hankenGrotesk(
-                  fontSize: 14.0,
-                  fontWeight: FontWeight.w700,
-                  color: isSelected
-                      ? const Color(0xFF0037B1)
-                      : const Color(0xFF475569),
-                ),
-              ),
-            ),
-            const SizedBox(width: 12.0),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    child.displayName,
-                    style: GoogleFonts.hankenGrotesk(
-                      fontSize: 15.0,
-                      fontWeight: isSelected
-                          ? FontWeight.w700
-                          : FontWeight.w500,
-                      color: const Color(0xFF1E293B),
-                    ),
-                  ),
-                  if (subtitle.isNotEmpty) ...[
-                    const SizedBox(height: 2.0),
-                    Text(
-                      subtitle,
-                      style: GoogleFonts.hankenGrotesk(
-                        fontSize: 12.0,
-                        color: const Color(0xFF64748B),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            Icon(
-              isSelected
-                  ? Icons.check_circle_rounded
-                  : Icons.radio_button_unchecked_rounded,
-              color: isSelected
-                  ? const Color(0xFF0037B1)
-                  : const Color(0xFFCBD5E1),
-              size: 22.0,
-            ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -1376,6 +1279,176 @@ class _DemoBookingDashboardScreenState
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  String _formatSelectedDateLabel(DateTime date, DateTime today) {
+    final diff = _normalizeDate(date).difference(today).inDays;
+    if (diff == 0) return 'Today';
+    if (diff == 1) return 'Tomorrow';
+    const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    return '${weekdays[date.weekday - 1]}, ${date.day} ${months[date.month - 1]}';
+  }
+
+  Widget _buildSelectedDateEmptyCard({
+    required DateTime selectedDate,
+    required DateTime today,
+    required DemoSlotEntity nextAvailableSlot,
+  }) {
+    final selectedLabel = _formatSelectedDateLabel(selectedDate, today);
+    final nextLocalDate = _normalizeDate(
+      nextAvailableSlot.startDateTime.toLocal(),
+    );
+    final nextDateLabel = _formatSelectedDateLabel(nextLocalDate, today);
+
+    return Container(
+      key: const Key('demo_slots_selected_day_empty_card'),
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 22.0),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12.0),
+        border: Border.all(color: const Color.fromRGBO(196, 197, 215, 0.2)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color.fromRGBO(0, 0, 0, 0.05),
+            blurRadius: 2.0,
+            offset: Offset(0, 1),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 48.0,
+            height: 48.0,
+            decoration: const BoxDecoration(
+              color: Color(0xFFF1F5F9),
+              shape: BoxShape.circle,
+            ),
+            alignment: Alignment.center,
+            child: const Icon(
+              Icons.event_available_rounded,
+              color: Color(0xFF64748B),
+              size: 24.0,
+            ),
+          ),
+          const SizedBox(height: 12.0),
+          Text(
+            'No slots available for $selectedLabel',
+            textAlign: TextAlign.center,
+            style: GoogleFonts.hankenGrotesk(
+              fontSize: 16.0,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFF1E293B),
+            ),
+          ),
+          const SizedBox(height: 6.0),
+          Text(
+            'Select another date above or view the next available demo slots.',
+            textAlign: TextAlign.center,
+            style: GoogleFonts.hankenGrotesk(
+              fontSize: 13.0,
+              height: 1.4,
+              color: const Color(0xFF64748B),
+            ),
+          ),
+          const SizedBox(height: 14.0),
+          InkWell(
+            key: const Key('jump_next_available_demo_date_button'),
+            onTap: () {
+              setState(() {
+                _selectedDate = nextLocalDate;
+                _showAllDaySlots = false;
+              });
+            },
+            borderRadius: BorderRadius.circular(8.0),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 10.0,
+              ),
+              decoration: BoxDecoration(
+                color: const Color(0xFF0037B1),
+                borderRadius: BorderRadius.circular(8.0),
+              ),
+              child: Text(
+                'View $nextDateLabel Slots',
+                style: GoogleFonts.hankenGrotesk(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSlotsSeeMoreButton({
+    required int remainingCount,
+    required bool isExpanded,
+    required VoidCallback onTap,
+  }) {
+    return SizedBox(
+      width: double.infinity,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          key: const Key('demo_slots_see_more_button'),
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12.0),
+          child: Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 13.0,
+            ),
+            decoration: BoxDecoration(
+              color: const Color(0xFFEFF6FF),
+              borderRadius: BorderRadius.circular(12.0),
+              border: Border.all(color: const Color(0xFFBFDBFE)),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  isExpanded ? 'Show Less' : 'See More ($remainingCount)',
+                  style: GoogleFonts.hankenGrotesk(
+                    fontSize: 14.0,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF0037B1),
+                  ),
+                ),
+                const SizedBox(width: 6.0),
+                Icon(
+                  isExpanded
+                      ? Icons.keyboard_arrow_up_rounded
+                      : Icons.keyboard_arrow_down_rounded,
+                  color: const Color(0xFF0037B1),
+                  size: 20.0,
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -44,7 +44,6 @@ class _ParentSecurityPrivacyScreenState
   bool _biometricEnabled = true;
 
   // Icon assets downloaded directly from Figma MCP asset server
-  static const _svgBackArrow = 'assets/icons/sec_back_arrow.svg';
   static const _svgChevronRight = 'assets/icons/sec_chevron_right.svg';
   static const _svgLoginMethods = 'assets/icons/sec_login_methods.svg';
   static const _svgBiometric = 'assets/icons/sec_biometric.svg';
@@ -254,14 +253,10 @@ class _ParentSecurityPrivacyScreenState
             },
             child: Container(
               padding: const EdgeInsets.all(8),
-              child: SvgPicture.asset(
-                _svgBackArrow,
-                width: 14,
-                height: 14,
-                colorFilter: const ColorFilter.mode(
-                  Color(0xFF0037B1),
-                  BlendMode.srcIn,
-                ),
+              child: const Icon(
+                Icons.arrow_back_ios_new,
+                size: 20,
+                color: Color(0xFF191C1E),
               ),
             ),
           ),

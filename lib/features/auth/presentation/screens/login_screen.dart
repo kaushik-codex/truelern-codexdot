@@ -31,6 +31,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _passwordController = TextEditingController();
 
   bool _isPasswordVisible = false;
+  bool _isEmailSubmitting = false;
   bool _isGoogleSubmitting = false;
   String? _identifierError;
   String? _passwordError;
@@ -82,12 +83,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     FocusScope.of(context).unfocus();
 
-    final success = await ref
-        .read(authControllerProvider.notifier)
-        .login(
-          email: _identifierController.text.trim(),
-          password: _passwordController.text,
-        );
+    setState(() => _isEmailSubmitting = true);
+    bool success = false;
+    try {
+      success = await ref
+          .read(authControllerProvider.notifier)
+          .login(
+            email: _identifierController.text.trim(),
+            password: _passwordController.text,
+          );
+    } finally {
+      if (mounted) {
+        setState(() => _isEmailSubmitting = false);
+      }
+    }
 
     if (!mounted) return;
 
@@ -215,6 +224,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final authState = ref.watch(authControllerProvider);
     final isSubmitting = authState is AuthSubmitting;
+    final isAnySubmitting =
+        isSubmitting || _isEmailSubmitting || _isGoogleSubmitting;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -416,10 +427,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                             ),
                                         decoration: InputDecoration(
                                           isDense: true,
+                                          filled: false,
                                           contentPadding: EdgeInsets.zero,
                                           border: InputBorder.none,
                                           enabledBorder: InputBorder.none,
                                           focusedBorder: InputBorder.none,
+                                          errorBorder: InputBorder.none,
+                                          focusedErrorBorder: InputBorder.none,
                                           hintText: 'Email',
                                           hintStyle: AppTypography.bodyMedium
                                               .copyWith(
@@ -497,10 +511,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                             ),
                                         decoration: InputDecoration(
                                           isDense: true,
+                                          filled: false,
                                           contentPadding: EdgeInsets.zero,
                                           border: InputBorder.none,
                                           enabledBorder: InputBorder.none,
                                           focusedBorder: InputBorder.none,
+                                          errorBorder: InputBorder.none,
+                                          focusedErrorBorder: InputBorder.none,
                                           hintText: 'Password',
                                           hintStyle: AppTypography.bodyMedium
                                               .copyWith(
@@ -561,7 +578,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 width: double.infinity,
                                 height: 48.0,
                                 child: ElevatedButton(
-                                  onPressed: isSubmitting ? null : _submitLogin,
+                                  onPressed: isAnySubmitting
+                                      ? null
+                                      : _submitLogin,
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: AppColors.primary,
                                     foregroundColor: Colors.white,
@@ -570,7 +589,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       borderRadius: BorderRadius.circular(8.0),
                                     ),
                                   ),
-                                  child: isSubmitting
+                                  child: _isEmailSubmitting
                                       ? const SizedBox(
                                           width: 20.0,
                                           height: 20.0,
@@ -633,7 +652,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                               // Google Auth Button (Node 71:264 & 382:568)
                               InkWell(
-                                onTap: (isSubmitting || _isGoogleSubmitting)
+                                onTap: isAnySubmitting
                                     ? null
                                     : _onGoogleLoginTapped,
                                 borderRadius: BorderRadius.circular(12.0),
@@ -654,7 +673,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       ),
                                     ],
                                   ),
-                                  child: (isSubmitting || _isGoogleSubmitting)
+                                  child: _isGoogleSubmitting
                                       ? const Center(
                                           child: SizedBox(
                                             width: 22.0,

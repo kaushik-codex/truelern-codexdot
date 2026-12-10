@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:truelearn/core/router/route_paths.dart';
+import 'package:truelearn/features/classes/presentation/screens/parent_classes_screen.dart'
+    show currentDeviceDateProvider;
+import 'package:truelearn/features/classes/presentation/widgets/classes_date_navigator.dart';
 import 'package:truelearn/features/dashboard/domain/entities/child_entity.dart';
 import 'package:truelearn/features/dashboard/domain/entities/demo_booking_entity.dart';
 import 'package:truelearn/features/dashboard/domain/entities/demo_slot_entity.dart';
@@ -150,6 +153,9 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
+              currentDeviceDateProvider.overrideWithValue(
+                DateTime(2026, 10, 19, 10, 0),
+              ),
               childrenControllerProvider.overrideWith(
                 () => _FakeChildrenController(activeChildId: 'child-sawan-7479'),
               ),
@@ -165,11 +171,21 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // 1. Available demo time slots are visible with Book this demo button
+        // 1. Available demo time slots are visible with Book this demo button (filtered by selected date)
         expect(find.text('Next Available Slots'), findsOneWidget);
         expect(find.text('TODAY'), findsOneWidget);
+        expect(find.text('Book this demo'), findsOneWidget);
+
+        // Selecting Tomorrow in the date strip displays Tomorrow's slot
+        await tester.tap(
+          find.descendant(
+            of: find.byType(ClassesDateNavigator),
+            matching: find.text('20'),
+          ),
+        );
+        await tester.pumpAndSettle();
         expect(find.text('TOMORROW'), findsOneWidget);
-        expect(find.text('Book this demo'), findsNWidgets(2));
+        expect(find.text('Book this demo'), findsOneWidget);
 
         // 2. The Apply for Demo Class floating action button is visible
         final fab = find.byKey(const Key('apply_for_demo_class_button'));
@@ -515,6 +531,9 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
+              currentDeviceDateProvider.overrideWithValue(
+                DateTime(2026, 10, 19, 10, 0),
+              ),
               childrenControllerProvider.overrideWith(
                 () => _FakeChildrenController(activeChildId: 'child-sawan-7479'),
               ),

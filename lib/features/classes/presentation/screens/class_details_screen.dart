@@ -356,9 +356,9 @@ class _ClassDetailsScreenState extends ConsumerState<ClassDetailsScreen>
           IconButton(
             key: const Key('back_to_my_classes_button'),
             icon: const Icon(
-              Icons.arrow_back_rounded,
+              Icons.arrow_back_ios_new,
               color: Color(0xFF191C1E),
-              size: 24,
+              size: 20,
             ),
             onPressed: () => _handleBack(context),
             tooltip: 'Back to My Classes',

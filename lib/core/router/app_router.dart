@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoPage;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -62,6 +63,19 @@ import '../../features/counselor/presentation/screens/counselor_screen.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 import 'route_names.dart';
+
+Page<void> _cupertinoPage(GoRouterState state, Widget child) {
+  return CupertinoPage<void>(
+    key: state.pageKey,
+    name: state.name ?? state.path,
+    arguments: <String, String>{
+      ...state.pathParameters,
+      ...state.uri.queryParameters,
+    },
+    restorationId: state.pageKey.value,
+    child: child,
+  );
+}
 
 /// Minimal placeholder for authorized-but-not-yet-implemented tabs.
 ///
@@ -249,60 +263,70 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutePaths.onboarding,
         name: AppRouteNames.onboarding,
-        builder: (context, state) => const OnboardingScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const OnboardingScreen()),
       ),
 
       // 2. Authentication Route
       GoRoute(
         path: AppRoutePaths.login,
         name: AppRouteNames.login,
-        builder: (context, state) => const LoginScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const LoginScreen()),
       ),
 
       // 2b. Password Setup Route (Screen B)
       GoRoute(
         path: AppRoutePaths.passwordSetup,
         name: AppRouteNames.passwordSetup,
-        builder: (context, state) => const PasswordSetupScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const PasswordSetupScreen()),
       ),
 
       // 2d. Onboarding Step 1: Interests (Screen D / Figma Node 382:605)
       GoRoute(
         path: AppRoutePaths.onboardingInterests,
         name: AppRouteNames.onboardingInterests,
-        builder: (context, state) => const OnboardingInterestsScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const OnboardingInterestsScreen()),
       ),
 
       // 2e. Onboarding Step 2: Account Details (Screen E / Figma Node 382:651)
       GoRoute(
         path: AppRoutePaths.onboardingAccount,
         name: AppRouteNames.onboardingAccount,
-        builder: (context, state) => const OnboardingAccountScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const OnboardingAccountScreen()),
       ),
 
       // 2f. Onboarding Step 3: Child Details (Screen C / Figma Node 382:693)
       GoRoute(
         path: AppRoutePaths.onboardingChild,
         name: AppRouteNames.onboardingChild,
-        builder: (context, state) => const OnboardingChildScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const OnboardingChildScreen()),
       ),
 
       // 2g. Onboarding Step 4: Location (Screen F / Figma Node 382:731)
       GoRoute(
         path: AppRoutePaths.onboardingLocation,
         name: AppRouteNames.onboardingLocation,
-        builder: (context, state) => const OnboardingLocationScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const OnboardingLocationScreen()),
       ),
 
       // 2c. Demo Booking Dashboard Route (Node 72:477)
       GoRoute(
         path: AppRoutePaths.demoBookingDashboard,
         name: AppRouteNames.demoBookingDashboard,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final courseId =
               state.uri.queryParameters['courseId'] ??
               (state.extra is String ? state.extra as String : null);
-          return DemoBookingDashboardScreen(courseId: courseId);
+          return _cupertinoPage(
+            state,
+            DemoBookingDashboardScreen(courseId: courseId),
+          );
         },
       ),
 
@@ -364,14 +388,18 @@ final routerProvider = Provider<GoRouter>((ref) {
                 name: AppRouteNames.parentProfile,
                 builder: (context, state) => const ParentProfileScreen(),
               ),
-              GoRoute(
-                path: AppRoutePaths.myChildren,
-                name: AppRouteNames.myChildren,
-                builder: (context, state) => const ParentMyChildScreen(),
-              ),
             ],
           ),
         ],
+      ),
+
+      // Full-screen My Children route outside bottom navigation shell
+      GoRoute(
+        path: AppRoutePaths.myChildren,
+        name: AppRouteNames.myChildren,
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentMyChildScreen()),
       ),
 
       // Standalone full-screen Parent routes outside bottom navigation shell (Figma Node 104:106 & 104:314)
@@ -379,42 +407,49 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutePaths.parentInvoices,
         name: AppRouteNames.parentInvoices,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) => const ParentInvoicesScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentInvoicesScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.paymentSuccessful,
         name: AppRouteNames.paymentSuccessful,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final args = state.extra is PaymentSuccessfulArgs
               ? state.extra as PaymentSuccessfulArgs
               : null;
-          return ParentPaymentSuccessfulScreen(args: args);
+          return _cupertinoPage(
+            state,
+            ParentPaymentSuccessfulScreen(args: args),
+          );
         },
       ),
       GoRoute(
         path: AppRoutePaths.demoSessionBooked,
         name: AppRouteNames.demoSessionBooked,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final booking = state.extra is DemoBookingEntity
               ? state.extra as DemoBookingEntity
               : null;
-          return DemoSessionBookedScreen(booking: booking);
+          return _cupertinoPage(
+            state,
+            DemoSessionBookedScreen(booking: booking),
+          );
         },
       ),
       GoRoute(
         path: AppRoutePaths.demoClassWaiting,
         name: AppRouteNames.demoClassWaiting,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final booking = state.extra is DemoBookingEntity
               ? state.extra as DemoBookingEntity
               : null;
           final bookingId = state.uri.queryParameters['bookingId'];
-          return DemoClassWaitingScreen(
-            booking: booking,
-            bookingId: bookingId,
+          return _cupertinoPage(
+            state,
+            DemoClassWaitingScreen(booking: booking, bookingId: bookingId),
           );
         },
       ),
@@ -422,14 +457,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutePaths.demoClassPreJoin,
         name: AppRouteNames.demoClassPreJoin,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final booking = state.extra is DemoBookingEntity
               ? state.extra as DemoBookingEntity
               : null;
           final bookingId = state.uri.queryParameters['bookingId'];
-          return DemoClassPreJoinScreen(
-            booking: booking,
-            bookingId: bookingId,
+          return _cupertinoPage(
+            state,
+            DemoClassPreJoinScreen(booking: booking, bookingId: bookingId),
           );
         },
       ),
@@ -437,14 +472,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutePaths.demoWaitingForAdmin,
         name: AppRouteNames.demoWaitingForAdmin,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final booking = state.extra is DemoBookingEntity
               ? state.extra as DemoBookingEntity
               : null;
           final bookingId = state.uri.queryParameters['bookingId'];
-          return DemoWaitingForAdminScreen(
-            booking: booking,
-            bookingId: bookingId,
+          return _cupertinoPage(
+            state,
+            DemoWaitingForAdminScreen(booking: booking, bookingId: bookingId),
           );
         },
       ),
@@ -452,14 +487,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutePaths.invoiceDetails,
         name: AppRouteNames.invoiceDetails,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final invoice = state.extra is InvoiceEntity
               ? state.extra as InvoiceEntity
               : null;
           final invoiceId = state.pathParameters['invoiceId'];
-          return ParentInvoiceDetailScreen(
-            invoice: invoice,
-            invoiceId: invoiceId,
+          return _cupertinoPage(
+            state,
+            ParentInvoiceDetailScreen(invoice: invoice, invoiceId: invoiceId),
           );
         },
       ),
@@ -467,310 +502,364 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutePaths.checkout,
         name: AppRouteNames.checkout,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) {
-          final invoiceId = state.uri.queryParameters['invoiceId'] ??
+        pageBuilder: (context, state) {
+          final invoiceId =
+              state.uri.queryParameters['invoiceId'] ??
               state.uri.queryParameters['invoice_id'];
           if (invoiceId != null && invoiceId.isNotEmpty) {
-            return ParentInvoiceDetailScreen(invoiceId: invoiceId);
+            return _cupertinoPage(
+              state,
+              ParentInvoiceDetailScreen(invoiceId: invoiceId),
+            );
           }
-          return const ParentInvoicesScreen();
+          return _cupertinoPage(state, const ParentInvoicesScreen());
         },
       ),
       GoRoute(
         path: AppRoutePaths.parentSecurityPrivacy,
         name: AppRouteNames.parentSecurityPrivacy,
-        builder: (context, state) => const ParentSecurityPrivacyScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentSecurityPrivacyScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.parentLoginMethods,
         name: AppRouteNames.parentLoginMethods,
-        builder: (context, state) => const ParentLoginMethodsScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentLoginMethodsScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.parentLoginDevices,
         name: AppRouteNames.parentLoginDevices,
-        builder: (context, state) => const ParentLoginDevicesScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentLoginDevicesScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.parentRecentSecurityActivity,
         name: AppRouteNames.parentRecentSecurityActivity,
-        builder: (context, state) => const ParentRecentSecurityActivityScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentRecentSecurityActivityScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.parentPersonalInfo,
         name: AppRouteNames.parentPersonalInfo,
-        builder: (context, state) => const ParentPersonalInfoScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentPersonalInfoScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.parentPrivacyPreferences,
         name: AppRouteNames.parentPrivacyPreferences,
-        builder: (context, state) => const ParentPrivacyPreferencesScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentPrivacyPreferencesScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.parentCommunicationPreferences,
         name: AppRouteNames.parentCommunicationPreferences,
-        builder: (context, state) =>
-            const ParentCommunicationPreferencesScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentCommunicationPreferencesScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.parentDataPrivacy,
         name: AppRouteNames.parentDataPrivacy,
-        builder: (context, state) => const ParentDataPrivacyScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentDataPrivacyScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.parentPrivacyPolicy,
         name: AppRouteNames.parentPrivacyPolicy,
-        builder: (context, state) => const ParentPrivacyPolicyScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentPrivacyPolicyScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.parentTermsConditions,
         name: AppRouteNames.parentTermsConditions,
-        builder: (context, state) => const ParentTermsConditionsScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentTermsConditionsScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.parentMessages,
         name: AppRouteNames.parentMessages,
-        builder: (context, state) => const ParentMessagesScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentMessagesScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.notifications,
         name: AppRouteNames.notifications,
-        builder: (context, state) => const ParentNotificationsScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentNotificationsScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.accountSettings,
         name: AppRouteNames.accountSettings,
-        builder: (context, state) => const ParentAccountSettingsScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentAccountSettingsScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.assessments,
         name: AppRouteNames.assessments,
-        builder: (context, state) => const ParentAssessmentsScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentAssessmentsScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.assessmentRunner,
         name: AppRouteNames.assessmentRunner,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           if (state.extra is AssessmentAttemptDetailsEntity) {
-            return AssessmentRunnerScreen(
-              attemptDetails: state.extra as AssessmentAttemptDetailsEntity,
+            return _cupertinoPage(
+              state,
+              AssessmentRunnerScreen(
+                attemptDetails: state.extra as AssessmentAttemptDetailsEntity,
+              ),
             );
           }
           final extra = state.extra as Map<String, dynamic>? ?? {};
-          return AssessmentRunnerScreen(
-            attemptDetails:
-                extra['attemptDetails'] as AssessmentAttemptDetailsEntity?,
-            assessmentId: extra['assessmentId'] as String? ?? '',
-            assessmentTitle: extra['assessmentTitle'] as String?,
-            studentId: extra['studentId'] as String?,
-            studentName: extra['studentName'] as String?,
-            redirectUrl: extra['redirectUrl'] as String?,
+          return _cupertinoPage(
+            state,
+            AssessmentRunnerScreen(
+              attemptDetails:
+                  extra['attemptDetails'] as AssessmentAttemptDetailsEntity?,
+              assessmentId: extra['assessmentId'] as String? ?? '',
+              assessmentTitle: extra['assessmentTitle'] as String?,
+              studentId: extra['studentId'] as String?,
+              studentName: extra['studentName'] as String?,
+              redirectUrl: extra['redirectUrl'] as String?,
+            ),
           );
         },
       ),
       GoRoute(
         path: AppRoutePaths.achievements,
         name: AppRouteNames.achievements,
-        builder: (context, state) => const ParentAssessmentsScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentAssessmentsScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.learningProgress,
         name: AppRouteNames.learningProgress,
-        builder: (context, state) => const ParentLearningProgressScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentLearningProgressScreen()),
         routes: [
           GoRoute(
             path: 'classes',
             name: AppRouteNames.progressClasses,
-            builder: (context, state) => const ParentClassesScreen(),
+            pageBuilder: (context, state) =>
+                _cupertinoPage(state, const ParentClassesScreen()),
           ),
         ],
       ),
       GoRoute(
         path: AppRoutePaths.parentCertificates,
         name: AppRouteNames.parentCertificates,
-        builder: (context, state) => const ParentCertificatesScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentCertificatesScreen()),
       ),
       GoRoute(
         path: AppRoutePaths.parentCounselor,
         name: AppRouteNames.parentCounselor,
-        builder: (context, state) => const ParentCounselorScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const ParentCounselorScreen()),
       ),
       // Full-screen Current Program Route (literal 'program' registered BEFORE ':classId' to prevent path parameter collision)
       GoRoute(
         path: AppRoutePaths.currentProgram,
         name: AppRouteNames.currentProgram,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) => const CurrentProgramScreen(),
+        pageBuilder: (context, state) =>
+            _cupertinoPage(state, const CurrentProgramScreen()),
       ),
       // Full-screen Topic Detail Route
       GoRoute(
         path: AppRoutePaths.topicDetail,
         name: AppRouteNames.topicDetail,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final extra = state.extra;
           final topicTitle = extra is String
               ? extra
               : (extra is Map ? extra['topicTitle']?.toString() : null);
           final topicId = extra is Map ? extra['topicId']?.toString() : null;
-          return TopicDetailScreen(topicTitle: topicTitle, topicId: topicId);
+          return _cupertinoPage(
+            state,
+            TopicDetailScreen(topicTitle: topicTitle, topicId: topicId),
+          );
         },
       ),
-      // Full-screen Class Details Route with sub-routes
+      // Full-screen Class Details & Flow Routes (flat on rootNavigatorKey so
+      // /live and /summary do not implicitly stack ClassDetailsScreen underneath)
       GoRoute(
         path: AppRoutePaths.classDetails,
         name: AppRouteNames.classDetails,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final classId = state.pathParameters['classId'] ?? '';
           final session = state.extra is ClassEntity
               ? state.extra as ClassEntity
               : null;
-          return ClassDetailsScreen(classId: classId, session: session);
+          return _cupertinoPage(
+            state,
+            ClassDetailsScreen(classId: classId, session: session),
+          );
         },
-        routes: [
-          GoRoute(
-            path: 'preview',
-            name: AppRouteNames.classPreview,
-            parentNavigatorKey: rootNavigatorKey,
-            builder: (context, state) {
-              final classId = state.pathParameters['classId'] ?? '';
-              final session = state.extra is ClassEntity
-                  ? state.extra as ClassEntity
-                  : null;
-              return ClassPreviewScreen(classId: classId, session: session);
-            },
-          ),
-          GoRoute(
-            path: 'joining',
-            name: AppRouteNames.joiningClass,
-            parentNavigatorKey: rootNavigatorKey,
-            builder: (context, state) {
-              final classId = state.pathParameters['classId'] ?? '';
-              ClassEntity? session;
-              String? childStudentId;
-
-              if (state.extra is ClassEntity) {
-                session = state.extra as ClassEntity;
-              } else if (state.extra is Map<String, dynamic>) {
-                final map = state.extra as Map<String, dynamic>;
-                session = map['session'] as ClassEntity?;
-                childStudentId = map['childStudentId'] as String?;
-              }
-
-              return JoiningClassScreen(
-                classId: classId,
-                session: session,
-                childStudentId: childStudentId,
-              );
-            },
-          ),
-          GoRoute(
-            path: 'live',
-            name: AppRouteNames.liveClassroom,
-            parentNavigatorKey: rootNavigatorKey,
-            builder: (context, state) {
-              final classId = state.pathParameters['classId'] ?? '';
-              ClassEntity? session;
-              ClassJoinEntity? joinData;
-              String? childStudentId;
-              bool fromDemo = false;
-              DemoBookingEntity? booking;
-
-              if (state.extra is ClassEntity) {
-                session = state.extra as ClassEntity;
-              } else if (state.extra is Map<String, dynamic>) {
-                final map = state.extra as Map<String, dynamic>;
-                session = map['session'] as ClassEntity?;
-                joinData = map['joinData'] as ClassJoinEntity?;
-                childStudentId = map['childStudentId'] as String?;
-                fromDemo = map['fromDemo'] == true;
-                booking = map['booking'] as DemoBookingEntity?;
-              }
-
-              return LiveClassroomScreen(
-                classId: classId,
-                session: session,
-                joinData: joinData,
-                childStudentId: childStudentId,
-                fromDemo: fromDemo,
-                booking: booking,
-              );
-            },
-          ),
-          GoRoute(
-            path: 'summary',
-            name: AppRouteNames.classSummary,
-            parentNavigatorKey: rootNavigatorKey,
-            builder: (context, state) {
-              final classId = state.pathParameters['classId'] ?? '';
-              ClassEntity? session;
-              String? childStudentId;
-              if (state.extra is ClassEntity) {
-                session = state.extra as ClassEntity;
-              } else if (state.extra is Map<String, dynamic>) {
-                final map = state.extra as Map<String, dynamic>;
-                session = map['session'] as ClassEntity?;
-                childStudentId = map['childStudentId'] as String?;
-              }
-              return ClassSummaryScreen(
-                classId: classId,
-                session: session,
-                childStudentId: childStudentId,
-              );
-            },
-          ),
-        ],
       ),
-      // Full-screen Assignment Details Route with sub-routes
+      GoRoute(
+        path: AppRoutePaths.classPreview,
+        name: AppRouteNames.classPreview,
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) {
+          final classId = state.pathParameters['classId'] ?? '';
+          final session = state.extra is ClassEntity
+              ? state.extra as ClassEntity
+              : null;
+          return _cupertinoPage(
+            state,
+            ClassPreviewScreen(classId: classId, session: session),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutePaths.joiningClass,
+        name: AppRouteNames.joiningClass,
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) {
+          final classId = state.pathParameters['classId'] ?? '';
+          ClassEntity? session;
+          String? childStudentId;
+
+          if (state.extra is ClassEntity) {
+            session = state.extra as ClassEntity;
+          } else if (state.extra is Map<String, dynamic>) {
+            final map = state.extra as Map<String, dynamic>;
+            session = map['session'] as ClassEntity?;
+            childStudentId = map['childStudentId'] as String?;
+          }
+
+          return _cupertinoPage(
+            state,
+            JoiningClassScreen(
+              classId: classId,
+              session: session,
+              childStudentId: childStudentId,
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutePaths.liveClassroom,
+        name: AppRouteNames.liveClassroom,
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) {
+          final classId = state.pathParameters['classId'] ?? '';
+          ClassEntity? session;
+          ClassJoinEntity? joinData;
+          String? childStudentId;
+          bool fromDemo = false;
+          DemoBookingEntity? booking;
+
+          if (state.extra is ClassEntity) {
+            session = state.extra as ClassEntity;
+          } else if (state.extra is Map<String, dynamic>) {
+            final map = state.extra as Map<String, dynamic>;
+            session = map['session'] as ClassEntity?;
+            joinData = map['joinData'] as ClassJoinEntity?;
+            childStudentId = map['childStudentId'] as String?;
+            fromDemo = map['fromDemo'] == true;
+            booking = map['booking'] as DemoBookingEntity?;
+          }
+
+          return _cupertinoPage(
+            state,
+            LiveClassroomScreen(
+              classId: classId,
+              session: session,
+              joinData: joinData,
+              childStudentId: childStudentId,
+              fromDemo: fromDemo,
+              booking: booking,
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutePaths.classSummary,
+        name: AppRouteNames.classSummary,
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) {
+          final classId = state.pathParameters['classId'] ?? '';
+          ClassEntity? session;
+          String? childStudentId;
+          if (state.extra is ClassEntity) {
+            session = state.extra as ClassEntity;
+          } else if (state.extra is Map<String, dynamic>) {
+            final map = state.extra as Map<String, dynamic>;
+            session = map['session'] as ClassEntity?;
+            childStudentId = map['childStudentId'] as String?;
+          }
+          return _cupertinoPage(
+            state,
+            ClassSummaryScreen(
+              classId: classId,
+              session: session,
+              childStudentId: childStudentId,
+            ),
+          );
+        },
+      ),
+      // Full-screen Assignment Details & Submission Routes (flat on rootNavigatorKey
+      // so /submitted does not implicitly stack AssignmentSubmissionScreen underneath)
       GoRoute(
         path: AppRoutePaths.assignmentDetails,
         name: AppRouteNames.assignmentDetails,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final assignmentId = state.pathParameters['assignmentId'] ?? '';
           final assignment = state.extra is AssignmentEntity
               ? state.extra as AssignmentEntity
               : null;
-          return AssignmentSubmissionScreen(
-            assignmentId: assignmentId,
-            assignment: assignment,
-            showAllStatesOverview: false,
+          return _cupertinoPage(
+            state,
+            AssignmentSubmissionScreen(
+              assignmentId: assignmentId,
+              assignment: assignment,
+              showAllStatesOverview: false,
+            ),
           );
         },
-        routes: [
-          GoRoute(
-            path: 'submission',
-            name: AppRouteNames.assignmentSubmission,
-            parentNavigatorKey: rootNavigatorKey,
-            builder: (context, state) {
-              final assignmentId = state.pathParameters['assignmentId'] ?? '';
-              final assignment = state.extra is AssignmentEntity
-                  ? state.extra as AssignmentEntity
-                  : null;
-              return AssignmentSubmissionScreen(
-                assignmentId: assignmentId,
-                assignment: assignment,
-                showAllStatesOverview: false,
-              );
-            },
-          ),
-          GoRoute(
-            path: 'submitted',
-            name: AppRouteNames.assignmentSubmitted,
-            parentNavigatorKey: rootNavigatorKey,
-            builder: (context, state) {
-              final assignmentId = state.pathParameters['assignmentId'] ?? '';
-              final assignment = state.extra is AssignmentEntity
-                  ? state.extra as AssignmentEntity
-                  : null;
-              return AssignmentSubmittedScreen(
-                assignmentId: assignmentId,
-                assignment: assignment,
-              );
-            },
-          ),
-        ],
+      ),
+      GoRoute(
+        path: AppRoutePaths.assignmentSubmission,
+        name: AppRouteNames.assignmentSubmission,
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) {
+          final assignmentId = state.pathParameters['assignmentId'] ?? '';
+          final assignment = state.extra is AssignmentEntity
+              ? state.extra as AssignmentEntity
+              : null;
+          return _cupertinoPage(
+            state,
+            AssignmentSubmissionScreen(
+              assignmentId: assignmentId,
+              assignment: assignment,
+              showAllStatesOverview: false,
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutePaths.assignmentSubmitted,
+        name: AppRouteNames.assignmentSubmitted,
+        parentNavigatorKey: rootNavigatorKey,
+        pageBuilder: (context, state) {
+          final assignmentId = state.pathParameters['assignmentId'] ?? '';
+          final assignment = state.extra is AssignmentEntity
+              ? state.extra as AssignmentEntity
+              : null;
+          return _cupertinoPage(
+            state,
+            AssignmentSubmittedScreen(
+              assignmentId: assignmentId,
+              assignment: assignment,
+            ),
+          );
+        },
       ),
     ],
   );

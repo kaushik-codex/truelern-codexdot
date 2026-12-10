@@ -1,8 +1,11 @@
+import 'package:flutter/cupertino.dart'
+    show CupertinoAlertDialog, CupertinoDialogAction, showCupertinoDialog;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/router/app_router.dart' show rootNavigatorKey;
 import '../../../../core/router/route_paths.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/controllers/auth_state.dart';
@@ -109,7 +112,7 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
     required String email,
   }) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 48, 16, 96),
+      padding: const EdgeInsets.only(bottom: 96),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -120,37 +123,45 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
           ],
         ),
       ),
-      child: Column(
-        children: [
-          // TopAppBar row (Node 76:1714)
-          _buildTopAppBar(context),
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            // TopAppBar row (matched to Home position & sizing)
+            _buildTopAppBar(context),
 
-          const SizedBox(height: 24),
+            const SizedBox(height: 24),
 
-          // Avatar + name + email (Node 76:1723/1724)
-          _buildAvatarBlock(name: name, email: email),
-        ],
+            // Avatar + name + email (Node 76:1723/1724)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: _buildAvatarBlock(name: name, email: email),
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  /// TopAppBar: hamburger left, "Profile" center (24px Bold white),
-  /// edit button right (blue bg, pencil icon, rounded-8).
+  /// TopAppBar: white hamburger left, "Profile" center (24px Bold white),
+  /// white notification bell right — aligned with Home/Classes/Assignments.
   Widget _buildTopAppBar(BuildContext context) {
-    return SizedBox(
-      height: 56,
+    return Container(
+      height: 59,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Hamburger — Node 76:1715
-          InkWell(
+          IconButton(
             key: const Key('profile_menu_button'),
-            borderRadius: BorderRadius.circular(999),
-            onTap: () => Scaffold.maybeOf(context)?.openDrawer(),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 15),
-              child: _HamburgerIcon(color: Colors.white),
+            icon: const Icon(
+              Icons.menu_rounded,
+              color: Colors.white,
+              size: 24,
             ),
+            onPressed: () => Scaffold.maybeOf(context)?.openDrawer(),
+            tooltip: 'Menu',
           ),
 
           // "Profile" title — Node 76:1718/76:1719
@@ -164,23 +175,16 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
             ),
           ),
 
-          // Edit button — Node 76:1720 (blue bg, pencil icon)
-          InkWell(
-            borderRadius: BorderRadius.circular(8),
-            onTap: () =>
-                GoRouter.of(context).push(AppRoutePaths.parentPersonalInfo),
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
-              decoration: BoxDecoration(
-                color: const Color(0x660037B1), // rgba(0,55,177,0.4)
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(
-                Icons.edit_rounded,
-                color: Colors.white,
-                size: 14,
-              ),
+          // Notification Bell (white over dark hero gradient)
+          IconButton(
+            key: const Key('profile_notifications_button'),
+            icon: const Icon(
+              Icons.notifications_none_rounded,
+              color: Colors.white,
+              size: 24,
             ),
+            onPressed: () => context.push(AppRoutePaths.notifications),
+            tooltip: 'Notifications',
           ),
         ],
       ),
@@ -350,7 +354,12 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
             // Menu items card (Node 76:1741)
             _buildMenuCard(context),
 
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
+
+            // Sign Out action row (matches Hamburger Drawer Sign Out behavior)
+            _buildSignOutRow(context),
+
+            const SizedBox(height: 12),
 
             // Delete Account row (Node 76:1776)
             _buildDeleteAccountRow(context),
@@ -470,6 +479,141 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
     );
   }
 
+  Future<void> _showIosConfirmDialog({
+    required BuildContext context,
+    required String title,
+    required String message,
+    required String confirmLabel,
+    required Future<void> Function() onConfirm,
+    Key? cancelKey,
+    Key? confirmKey,
+  }) {
+    return showCupertinoDialog<void>(
+      context: context,
+      builder: (dialogContext) => CupertinoAlertDialog(
+        title: Text(
+          title,
+          style: GoogleFonts.hankenGrotesk(
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+            color: const Color(0xFF0F172A),
+          ),
+        ),
+        content: Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Text(
+            message,
+            style: GoogleFonts.hankenGrotesk(
+              fontSize: 13.5,
+              fontWeight: FontWeight.w400,
+              color: const Color(0xFF475569),
+              height: 1.35,
+            ),
+          ),
+        ),
+        actions: [
+          CupertinoDialogAction(
+            key: cancelKey,
+            isDefaultAction: true,
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(
+              'Cancel',
+              style: GoogleFonts.hankenGrotesk(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFF0037B1),
+              ),
+            ),
+          ),
+          CupertinoDialogAction(
+            key: confirmKey,
+            isDestructiveAction: true,
+            onPressed: () async {
+              Navigator.of(dialogContext).pop();
+              await onConfirm();
+            },
+            child: Text(
+              confirmLabel,
+              style: GoogleFonts.hankenGrotesk(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFFEF4444),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Log Out action row above Delete Account with Cool Slate Gray styling
+  /// (#F1F5F9 fill / #475569 text), iOS confirmation dialog, and exact
+  /// Hamburger Drawer Sign Out behavior.
+  Widget _buildSignOutRow(BuildContext context) {
+    return InkWell(
+      key: const Key('profile_sign_out_button'),
+      borderRadius: BorderRadius.circular(12),
+      onTap: () {
+        _showIosConfirmDialog(
+          context: context,
+          title: 'Log Out of Your Account?',
+          message:
+              'You will need to sign in again to access your child\'s classes and updates.',
+          confirmLabel: 'Log Out',
+          cancelKey: const Key('profile_logout_cancel_button'),
+          confirmKey: const Key('profile_logout_confirm_button'),
+          onConfirm: () async {
+            final authController = ref.read(authControllerProvider.notifier);
+            await authController.logout();
+            final rootContext = rootNavigatorKey.currentContext;
+            if (rootContext != null && rootContext.mounted) {
+              rootContext.go(AppRoutePaths.login);
+            } else if (context.mounted) {
+              GoRouter.maybeOf(context)?.go(AppRoutePaths.login);
+            }
+          },
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.all(17),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF1F5F9),
+          border: Border.all(
+            color: const Color(0xFFE2E8F0),
+            width: 1,
+          ),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            const Icon(
+              Icons.logout_rounded,
+              size: 20,
+              color: Color(0xFF475569),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Text(
+                'Log Out',
+                style: GoogleFonts.hankenGrotesk(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600,
+                  color: const Color(0xFF475569),
+                  height: 24 / 16,
+                ),
+              ),
+            ),
+            const Icon(
+              Icons.chevron_right_rounded,
+              size: 20,
+              color: Color(0xFF475569),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   /// Delete Account danger row (Node 76:1776).
   /// Background: rgba(255,218,214,0.2), border: rgba(255,218,214,0.5), radius 12.
   /// Red trash icon, "Delete Account" in red (#EF4444), chevron right.
@@ -478,27 +622,15 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
       key: const Key('delete_account_button'),
       borderRadius: BorderRadius.circular(12),
       onTap: () {
-        showDialog(
+        _showIosConfirmDialog(
           context: context,
-          builder: (_) => AlertDialog(
-            title: const Text('Delete Account'),
-            content: const Text(
+          title: 'Delete Account',
+          message:
               'This action is irreversible. Are you sure you want to delete your account?',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFFEF4444),
-                ),
-                child: const Text('Delete'),
-              ),
-            ],
-          ),
+          confirmLabel: 'Delete',
+          cancelKey: const Key('delete_account_cancel_button'),
+          confirmKey: const Key('delete_account_confirm_button'),
+          onConfirm: () async {},
         );
       },
       child: Container(
@@ -553,44 +685,4 @@ class _MenuItem {
   const _MenuItem({required this.label, required this.icon});
   final String label;
   final IconData icon;
-}
-
-/// Custom hamburger/menu icon (3 horizontal lines) — matching Figma Node 76:1716.
-class _HamburgerIcon extends StatelessWidget {
-  const _HamburgerIcon({required this.color});
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 18,
-      height: 12,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          _Line(color: color),
-          _Line(color: color, width: 14),
-          _Line(color: color),
-        ],
-      ),
-    );
-  }
-}
-
-class _Line extends StatelessWidget {
-  const _Line({required this.color, this.width = 18});
-  final Color color;
-  final double width;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: 1.5,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(1),
-      ),
-    );
-  }
 }

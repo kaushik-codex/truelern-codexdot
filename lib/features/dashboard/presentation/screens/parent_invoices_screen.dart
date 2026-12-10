@@ -39,7 +39,6 @@ class _ParentInvoicesScreenState extends ConsumerState<ParentInvoicesScreen>
   static const _svgMic = 'assets/icons/inv_mic.svg';
   static const _svgPaidCheck = 'assets/icons/inv_paid_check.svg';
   static const _svgArrowBlue = 'assets/icons/inv_arrow_blue.svg';
-  static const _svgBackArrow = 'assets/icons/inv_back_arrow.svg';
 
   int _selectedFilterIndex = 0; // 0: All Children
   bool _isNavigating = false;
@@ -195,7 +194,11 @@ class _ParentInvoicesScreenState extends ConsumerState<ParentInvoicesScreen>
             },
             child: Container(
               padding: const EdgeInsets.all(8),
-              child: SvgPicture.asset(_svgBackArrow, width: 16, height: 16),
+              child: const Icon(
+                Icons.arrow_back_ios_new,
+                size: 20,
+                color: Color(0xFF191C1E),
+              ),
             ),
           ),
 

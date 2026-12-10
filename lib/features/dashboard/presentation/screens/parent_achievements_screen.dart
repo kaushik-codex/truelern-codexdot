@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/widgets/app_refresh_indicator.dart';
+import '../../../../core/widgets/glass_child_selector.dart';
 import '../../../../core/router/route_paths.dart';
 import '../widgets/parent_hamburger_drawer.dart';
 
@@ -38,9 +39,7 @@ class ParentAchievementsScreen extends StatelessWidget {
   static const _badgeCommunicator =
       'assets/images/achieve_badge_communicator.png';
 
-  static const _svgChevronDown = 'assets/icons/achieve_chevron_down.svg';
   static const _svgLock = 'assets/icons/achieve_lock.svg';
-  static const _svgBack = 'assets/icons/achieve_back.svg';
   static const _svgNavHome = 'assets/icons/achieve_nav_home.svg';
   static const _svgNavClasses = 'assets/icons/achieve_nav_classes.svg';
   static const _svgNavAssignments = 'assets/icons/achieve_nav_assignments.svg';
@@ -183,7 +182,11 @@ class ParentAchievementsScreen extends StatelessWidget {
                   width: 40,
                   height: 40,
                   alignment: Alignment.center,
-                  child: SvgPicture.asset(_svgBack, width: 16, height: 16),
+                  child: const Icon(
+                    Icons.arrow_back_ios_new,
+                    size: 20,
+                    color: Color(0xFF191C1E),
+                  ),
                 ),
               ),
             ),
@@ -193,72 +196,9 @@ class ParentAchievementsScreen extends StatelessWidget {
     );
   }
 
-  /// Child Selector Pill (Node 76:1809)
+  /// Child Selector Pill (Node 76:1809 — Modern iOS Blue Glassmorphic UI)
   Widget _buildChildSelector(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(9999),
-        border: Border.all(
-          color: const Color(0x4DC4C5D7), // rgba(196, 197, 215, 0.3)
-          width: 1,
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0D000000), // 0px 1px 1px rgba(0,0,0,0.05)
-            blurRadius: 1,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 9),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Circular Avatar (Node 76:1810)
-          Container(
-            width: 24,
-            height: 24,
-            decoration: BoxDecoration(
-              color: const Color(0xFFF2F4F7),
-              shape: BoxShape.circle,
-              border: Border.all(color: const Color(0xFF747686), width: 1),
-            ),
-            child: Center(
-              child: Text(
-                'TL',
-                style: GoogleFonts.hankenGrotesk(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
-                  color: const Color(0xFF0037B1),
-                  letterSpacing: 0.5,
-                  height: 16 / 11,
-                ),
-              ),
-            ),
-          ),
-
-          const SizedBox(width: 8),
-
-          // Name (Node 76:1814/76:1815)
-          Text(
-            'Alex',
-            style: GoogleFonts.hankenGrotesk(
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
-              color: const Color(0xFF191C1E),
-              letterSpacing: 0.5,
-              height: 16 / 12,
-            ),
-          ),
-
-          const SizedBox(width: 8),
-
-          // Chevron Down (Node 76:1816/76:1817)
-          SvgPicture.asset(_svgChevronDown, width: 9, height: 5.55),
-        ],
-      ),
-    );
+    return const GlassChildSelectorPill(label: 'Alex', initialText: 'TL');
   }
 
   /// Leaderboard Rank Card (Node 76:1623)

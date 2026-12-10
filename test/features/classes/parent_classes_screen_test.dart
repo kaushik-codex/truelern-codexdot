@@ -155,7 +155,7 @@ void main() {
       expect(find.text('My Classes'), findsOneWidget);
       expect(find.byKey(const Key('classes_menu_button')), findsOneWidget);
       expect(
-        find.byKey(const Key('classes_filter_icon_button')),
+        find.byKey(const Key('classes_notifications_button')),
         findsOneWidget,
       );
 

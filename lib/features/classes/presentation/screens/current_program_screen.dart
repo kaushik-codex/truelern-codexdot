@@ -412,20 +412,12 @@ class _CurrentProgramScreenState extends ConsumerState<CurrentProgramScreen> {
                 context.go('/parent/classes');
               }
             },
-            child: Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFFE2E8F0)),
-              ),
-              child: const Center(
-                child: Icon(
-                  Icons.arrow_back_ios_new_rounded,
-                  size: 16,
-                  color: Color(0xFF0F172A),
-                ),
+            child: const Padding(
+              padding: EdgeInsets.all(8),
+              child: Icon(
+                Icons.arrow_back_ios_new,
+                size: 20,
+                color: Color(0xFF191C1E),
               ),
             ),
           ),

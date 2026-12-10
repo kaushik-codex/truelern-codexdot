@@ -31,7 +31,6 @@ class ParentLoginMethodsScreen extends ConsumerStatefulWidget {
 
 class _ParentLoginMethodsScreenState
     extends ConsumerState<ParentLoginMethodsScreen> {
-  static const _svgBackArrow = 'assets/icons/login_back_arrow.svg';
   static const _svgWhatsApp = 'assets/icons/login_whatsapp.svg';
   static const _svgEmail = 'assets/icons/login_email.svg';
   static const _svgBiometric = 'assets/icons/login_biometric.svg';
@@ -289,14 +288,10 @@ class _ParentLoginMethodsScreenState
             },
             child: Container(
               padding: const EdgeInsets.all(8),
-              child: SvgPicture.asset(
-                _svgBackArrow,
-                width: 16,
-                height: 16,
-                colorFilter: const ColorFilter.mode(
-                  Color(0xFF0037B1),
-                  BlendMode.srcIn,
-                ),
+              child: const Icon(
+                Icons.arrow_back_ios_new,
+                size: 20,
+                color: Color(0xFF191C1E),
               ),
             ),
           ),

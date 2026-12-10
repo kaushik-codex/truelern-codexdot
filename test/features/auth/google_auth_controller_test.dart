@@ -696,6 +696,27 @@ void main() {
           expect(result.requiresOnboarding, isFalse);
         },
       );
+
+      test(
+        'signInWithGoogle clears cached Google session on 404 unregistered user so picker reopens on retry',
+        () async {
+          mockGoogleService.mockToken = 'valid_google_token';
+          mockRepo.failureToThrow = const ServerFailure(
+            'No TrueLern account found',
+            statusCode: 404,
+            errorCode: 'NOT_FOUND',
+          );
+
+          final result = await container
+              .read(authControllerProvider.notifier)
+              .signInWithGoogle();
+
+          expect(result, isNotNull);
+          expect(result!.success, isFalse);
+          expect(result.failureType, GoogleAuthFailureType.unregisteredUser);
+          expect(mockGoogleService.signOutCalled, isTrue);
+        },
+      );
     });
   });
 }

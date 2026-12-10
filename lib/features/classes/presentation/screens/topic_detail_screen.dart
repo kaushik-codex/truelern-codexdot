@@ -395,15 +395,10 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
               width: 44,
               height: 44,
               alignment: Alignment.centerLeft,
-              child: SvgPicture.asset(
-                'assets/icons/topic_back_icon.svg',
-                width: 16,
-                height: 16,
-                errorBuilder: (_, _, _) => const Icon(
-                  Icons.arrow_back_ios_new_rounded,
-                  size: 16,
-                  color: Color(0xFF0F172A),
-                ),
+              child: const Icon(
+                Icons.arrow_back_ios_new,
+                size: 20,
+                color: Color(0xFF191C1E),
               ),
             ),
           ),

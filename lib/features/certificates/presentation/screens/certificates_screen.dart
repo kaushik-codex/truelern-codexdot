@@ -194,59 +194,57 @@ class _ParentCertificatesScreenState
 
     return Container(
       height: 59,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Left: Back button or Drawer toggle
-              canPop
-                  ? IconButton(
-                      key: const Key('certificates_back_button'),
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new_rounded,
-                        color: Color(0xFF191C1E),
-                        size: 20,
-                      ),
-                      onPressed: () => context.pop(),
-                      tooltip: 'Back',
-                    )
-                  : IconButton(
-                      key: const Key('certificates_drawer_button'),
-                      icon: const Icon(
-                        Icons.menu_rounded,
-                        color: Color(0xFF191C1E),
-                        size: 24,
-                      ),
-                      onPressed: () => _scaffoldKey.currentState?.openDrawer(),
-                      tooltip: 'Menu',
-                    ),
-
-              // Title
-              Text(
-                'Certificates',
-                style: GoogleFonts.hankenGrotesk(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                  color: const Color(0xFF191C1E),
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // Left: Back button or Drawer toggle
+          canPop
+              ? IconButton(
+                  key: const Key('certificates_back_button'),
+                  icon: const Icon(
+                    Icons.arrow_back_ios_new,
+                    color: Color(0xFF191C1E),
+                    size: 20,
+                  ),
+                  onPressed: () => context.pop(),
+                  tooltip: 'Back',
+                )
+              : IconButton(
+                  key: const Key('certificates_drawer_button'),
+                  icon: const Icon(
+                    Icons.menu_rounded,
+                    color: Color(0xFF191C1E),
+                    size: 24,
+                  ),
+                  onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+                  tooltip: 'Menu',
                 ),
-              ),
 
-              // Right spacer or drawer trigger
-              canPop
-                  ? IconButton(
-                      key: const Key('certificates_drawer_menu_button'),
-                      icon: const Icon(
-                        Icons.menu_rounded,
-                        color: Color(0xFF191C1E),
-                        size: 22,
-                      ),
-                      onPressed: () => _scaffoldKey.currentState?.openDrawer(),
-                      tooltip: 'Menu',
-                    )
-                  : const SizedBox(width: 48),
-            ],
+          // Title
+          Text(
+            'Certificates',
+            style: GoogleFonts.hankenGrotesk(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFF191C1E),
+            ),
           ),
-        );
+
+          // Right: Notification Bell (matched to Dashboard)
+          IconButton(
+            key: const Key('certificates_notifications_button'),
+            icon: const Icon(
+              Icons.notifications_none_rounded,
+              color: Color(0xFF1E4ED8),
+              size: 24,
+            ),
+            onPressed: () => context.push(AppRoutePaths.notifications),
+            tooltip: 'Notifications',
+          ),
+        ],
+      ),
+    );
   }
 
   /// Header introducing certificates

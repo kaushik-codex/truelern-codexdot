@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,6 +25,7 @@ class FakeGoogleSignInService implements GoogleSignInService {
 
 class FakeAuthRepository implements AuthRepository {
   Failure? failureToThrow;
+  Completer<AuthResponse>? pendingLoginCompleter;
   bool loginCalled = false;
   bool googleSignInCalled = false;
 
@@ -32,6 +35,9 @@ class FakeAuthRepository implements AuthRepository {
   @override
   Future<AuthResponse> login(LoginRequest request) async {
     loginCalled = true;
+    if (pendingLoginCompleter != null) {
+      return pendingLoginCompleter!.future;
+    }
     if (failureToThrow != null) {
       throw failureToThrow!;
     }
@@ -286,6 +292,36 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(fakeRepo.googleSignInCalled, isTrue);
+      },
+    );
+
+    testWidgets(
+      'email login spinner renders only inside Continue button, keeping Continue with Google visible',
+      (WidgetTester tester) async {
+        final completer = Completer<AuthResponse>();
+        fakeRepo.pendingLoginCompleter = completer;
+
+        await tester.pumpWidget(createLoginApp());
+        await tester.pump();
+
+        final fields = find.byType(TextFormField);
+        await tester.enterText(fields.at(0), 'parent@truelern.com');
+        await tester.enterText(fields.at(1), 'password123');
+
+        await tester.tap(find.widgetWithText(ElevatedButton, 'Continue'));
+        await tester.pump();
+
+        // Only 1 spinner (in Continue button); Google button keeps its text label
+        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+        expect(find.text('Continue with Google'), findsOneWidget);
+
+        completer.complete(
+          const AuthResponse(
+            accessToken: 'test_token',
+            user: UserDto(id: '1', name: 'Test', email: 'test@truelern.com'),
+          ),
+        );
+        await tester.pumpAndSettle();
       },
     );
   });

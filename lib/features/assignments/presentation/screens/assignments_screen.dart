@@ -230,7 +230,7 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
   Widget _buildTopAppBar(BuildContext context) {
     return Container(
       height: 59,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -259,12 +259,12 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
             ),
           ),
 
-          // Right: Notification Bell Button (Node 76:1973)
+          // Right: Notification Bell Button (matched to Home)
           IconButton(
             key: const Key('assignments_notifications_button'),
             icon: const Icon(
-              Icons.notifications_outlined,
-              color: Color(0xFF191C1E),
+              Icons.notifications_none_rounded,
+              color: Color(0xFF1E4ED8),
               size: 24,
             ),
             onPressed: () => context.push(AppRoutePaths.notifications),

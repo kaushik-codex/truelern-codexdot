@@ -351,14 +351,10 @@ class _AssignmentSubmissionScreenState
             borderRadius: BorderRadius.circular(9999),
             child: Container(
               padding: const EdgeInsets.all(8),
-              child: SvgPicture.asset(
-                'assets/icons/submission_arrow_back.svg',
-                width: 16,
-                height: 16,
-                colorFilter: const ColorFilter.mode(
-                  Color(0xFF191C1E),
-                  BlendMode.srcIn,
-                ),
+              child: const Icon(
+                Icons.arrow_back_ios_new,
+                size: 20,
+                color: Color(0xFF191C1E),
               ),
             ),
           ),

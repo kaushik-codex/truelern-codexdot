@@ -27,7 +27,6 @@ class ParentLoginDevicesScreen extends ConsumerStatefulWidget {
 
 class _ParentLoginDevicesScreenState
     extends ConsumerState<ParentLoginDevicesScreen> {
-  static const _svgBackArrow = 'assets/icons/device_back_arrow.svg';
   static const _svgPhoneCurrent = 'assets/icons/device_phone_current.svg';
   static const _svgPhoneOther = 'assets/icons/device_phone_other.svg';
   static const _svgLaptop = 'assets/icons/device_laptop.svg';
@@ -198,7 +197,11 @@ class _ParentLoginDevicesScreenState
             },
             child: Container(
               padding: const EdgeInsets.all(8),
-              child: SvgPicture.asset(_svgBackArrow, width: 16, height: 16),
+              child: const Icon(
+                Icons.arrow_back_ios_new,
+                size: 20,
+                color: Color(0xFF191C1E),
+              ),
             ),
           ),
           Expanded(

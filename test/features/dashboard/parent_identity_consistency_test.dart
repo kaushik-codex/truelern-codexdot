@@ -1,6 +1,9 @@
+import 'package:flutter/cupertino.dart' show CupertinoAlertDialog;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:truelearn/core/router/route_paths.dart';
 import 'package:truelearn/features/auth/data/models/auth_response.dart';
 import 'package:truelearn/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:truelearn/features/auth/presentation/controllers/auth_state.dart';
@@ -269,15 +272,167 @@ void main() {
         expect(find.text('Ethan Mercer'), findsNothing);
       },
     );
+
+    testWidgets(
+      'Profile Tab renders Cool Slate Gray Log Out near Delete Account with iOS confirm dialog',
+      (WidgetTester tester) async {
+        final fakeAuth = FakeAuthController(
+          Authenticated(
+            accessToken: 'token_123',
+            user: const UserDto(
+              id: 'usr_rock_mercer',
+              name: 'Rock Mercer',
+              email: 'parent@truelern.com',
+              role: 'parent',
+            ),
+          ),
+        );
+
+        final router = GoRouter(
+          initialLocation: AppRoutePaths.parentProfile,
+          routes: [
+            GoRoute(
+              path: AppRoutePaths.parentProfile,
+              builder: (_, _) => const ParentProfileScreen(),
+            ),
+            GoRoute(
+              path: AppRoutePaths.login,
+              builder: (_, _) => const Scaffold(body: Text('Login Screen')),
+            ),
+          ],
+        );
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              authControllerProvider.overrideWith(() => fakeAuth),
+              parentProfileControllerProvider.overrideWith(
+                () => FakeParentProfileController(
+                  const ParentProfileLoaded(profile: kMockParentProfile),
+                ),
+              ),
+            ],
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final signOutBtn = find.byKey(const Key('profile_sign_out_button'));
+        final deleteBtn = find.byKey(const Key('delete_account_button'));
+        expect(signOutBtn, findsOneWidget);
+        expect(deleteBtn, findsOneWidget);
+        expect(find.text('Log Out'), findsOneWidget);
+        expect(find.text('Delete Account'), findsOneWidget);
+
+        // 1. Tap Log Out -> shows iOS CupertinoAlertDialog; Cancel aborts logout
+        await tester.ensureVisible(signOutBtn);
+        await tester.tap(signOutBtn);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(CupertinoAlertDialog), findsOneWidget);
+        expect(find.text('Log Out of Your Account?'), findsOneWidget);
+
+        await tester.tap(find.byKey(const Key('profile_logout_cancel_button')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(CupertinoAlertDialog), findsNothing);
+        expect(fakeAuth.logoutCalled, isFalse);
+        expect(find.byType(ParentProfileScreen), findsOneWidget);
+
+        // 2. Tap Log Out -> confirm Log Out -> calls logout & redirects to Login
+        await tester.tap(signOutBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('profile_logout_confirm_button')));
+        await tester.pumpAndSettle();
+
+        expect(fakeAuth.logoutCalled, isTrue);
+        expect(find.text('Login Screen'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'Delete Account iOS dialog Cancel inside StatefulShellRoute keeps Profile visible without blank screen',
+      (WidgetTester tester) async {
+        final shellRouter = GoRouter(
+          initialLocation: AppRoutePaths.parentProfile,
+          routes: [
+            StatefulShellRoute.indexedStack(
+              builder: (_, _, shell) => Scaffold(body: shell),
+              branches: [
+                StatefulShellBranch(
+                  routes: [
+                    GoRoute(
+                      path: AppRoutePaths.parentProfile,
+                      builder: (_, _) => const ParentProfileScreen(),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        );
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              authControllerProvider.overrideWith(
+                () => FakeAuthController(
+                  Authenticated(
+                    accessToken: 'token_123',
+                    user: const UserDto(
+                      id: 'usr_rock_mercer',
+                      name: 'Rock Mercer',
+                      email: 'parent@truelern.com',
+                      role: 'parent',
+                    ),
+                  ),
+                ),
+              ),
+              parentProfileControllerProvider.overrideWith(
+                () => FakeParentProfileController(
+                  const ParentProfileLoaded(profile: kMockParentProfile),
+                ),
+              ),
+            ],
+            child: MaterialApp.router(routerConfig: shellRouter),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final deleteBtn = find.byKey(const Key('delete_account_button'));
+        await tester.ensureVisible(deleteBtn);
+        await tester.tap(deleteBtn);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(CupertinoAlertDialog), findsOneWidget);
+        expect(find.text('Delete Account'), findsNWidgets(2));
+
+        // Cancel must close only the dialog and keep Profile intact (not blank!)
+        await tester.tap(
+          find.byKey(const Key('delete_account_cancel_button')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(CupertinoAlertDialog), findsNothing);
+        expect(find.byType(ParentProfileScreen), findsOneWidget);
+        expect(find.byKey(const Key('profile_parent_name')), findsOneWidget);
+      },
+    );
   });
 }
 
 class FakeAuthController extends AuthController {
   final AuthState _initialState;
+  bool logoutCalled = false;
   FakeAuthController(this._initialState);
 
   @override
   AuthState build() => _initialState;
+
+  @override
+  Future<void> logout() async {
+    logoutCalled = true;
+  }
 }
 
 class FakeParentProfileController extends ParentProfileController {

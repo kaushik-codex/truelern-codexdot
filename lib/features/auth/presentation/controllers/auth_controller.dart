@@ -519,6 +519,10 @@ class AuthController extends Notifier<AuthState> {
         demoData: resolution.demoData,
       );
     } catch (error) {
+      // Clear cached Google selection on backend/auth failure so the
+      // Android account picker pops up again instead of reusing the failed account.
+      await _googleSignInService.signOut();
+
       final failure = ErrorHandler.handle(error);
       final statusCode = failure.statusCode;
       final errorCode = failure.errorCode;

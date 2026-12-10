@@ -34,7 +34,6 @@ class _ParentNotificationsScreenState
   static const String _imgTeacherAvatar =
       'assets/images/notif_teacher_avatar.png';
   static const String _svgCalendar = 'assets/icons/notif_calendar.svg';
-  static const String _svgBack = 'assets/icons/notif_back.svg';
   static const String _svgMore = 'assets/icons/notif_more.svg';
 
   final List<String> _tabs = const ['All', 'Classes', 'Assignments', 'Updates'];
@@ -234,7 +233,11 @@ class _ParentNotificationsScreenState
                   width: 40,
                   height: 40,
                   alignment: Alignment.center,
-                  child: SvgPicture.asset(_svgBack, width: 16, height: 16),
+                  child: const Icon(
+                    Icons.arrow_back_ios_new,
+                    size: 20,
+                    color: Color(0xFF191C1E),
+                  ),
                 ),
               ),
 

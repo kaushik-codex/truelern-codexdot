@@ -42,7 +42,6 @@ class _ParentAccountSettingsScreenState
 
   // Assets extracted directly from Figma Node 76:1485
   static const _avatarImg = 'assets/images/account_avatar.png';
-  static const _svgBack = 'assets/icons/account_back.svg';
   static const _svgEditPencil = 'assets/icons/account_edit_pencil.svg';
   static const _svgNameUser = 'assets/icons/account_name_user.svg';
   static const _svgChevronRight = 'assets/icons/account_chevron_right.svg';
@@ -234,9 +233,13 @@ class _ParentAccountSettingsScreenState
                     context.go(AppRoutePaths.parentDashboard);
                   }
                 },
-                child: Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: SvgPicture.asset(_svgBack, width: 16, height: 16),
+                child: const Padding(
+                  padding: EdgeInsets.all(8),
+                  child: Icon(
+                    Icons.arrow_back_ios_new,
+                    size: 20,
+                    color: Color(0xFF191C1E),
+                  ),
                 ),
               ),
             ),
