@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/router/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../widgets/parent_hamburger_drawer.dart';
 import '../../../../core/widgets/app_refresh_indicator.dart';
 
@@ -78,16 +79,19 @@ class _ParentSecurityPrivacyScreenState
             }
           },
           child: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color(0xFFF3E8FF), // rgb(243, 232, 255)
-              Color(0xFFE0F2FE), // rgb(224, 242, 254)
-              Color(0xFFFFFFFF), // rgb(255, 255, 255)
-            ],
-            stops: [0.0, 0.5, 1.0],
+            colors: context.themedColors(
+              const [
+                Color(0xFFF3E8FF), // rgb(243, 232, 255)
+                Color(0xFFE0F2FE), // rgb(224, 242, 254)
+                Color(0xFFFFFFFF), // rgb(255, 255, 255)
+              ],
+              AppDarkColors.canvasGradient,
+            ),
+            stops: const [0.0, 0.5, 1.0],
           ),
         ),
         child: SafeArea(
@@ -253,10 +257,13 @@ class _ParentSecurityPrivacyScreenState
             },
             child: Container(
               padding: const EdgeInsets.all(8),
-              child: const Icon(
+              child: Icon(
                 Icons.arrow_back_ios_new,
                 size: 20,
-                color: Color(0xFF191C1E),
+                color: context.themed(
+                  const Color(0xFF191C1E),
+                  AppDarkColors.textPrimary,
+                ),
               ),
             ),
           ),
@@ -270,7 +277,10 @@ class _ParentSecurityPrivacyScreenState
                   fontSize: 25.5,
                   fontWeight: FontWeight.w700,
                   height: 32 / 24,
-                  color: const Color(0xFF191C1E),
+                  color: context.themed(
+                    const Color(0xFF191C1E),
+                    AppDarkColors.textPrimary,
+                  ),
                 ),
               ),
             ),
@@ -291,7 +301,10 @@ class _ParentSecurityPrivacyScreenState
           fontWeight: FontWeight.w600,
           height: 24 / 16,
           letterSpacing: 0.8,
-          color: const Color(0xFF434655),
+          color: context.themed(
+            const Color(0xFF434655),
+            AppDarkColors.textMuted,
+          ),
         ),
       ),
     );
@@ -302,8 +315,11 @@ class _ParentSecurityPrivacyScreenState
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         borderRadius: BorderRadius.circular(12),
+        border: context.isDarkMode
+            ? Border.all(color: AppDarkColors.border)
+            : null,
         boxShadow: const [
           BoxShadow(
             color: Color(0x0A000000), // rgba(0, 0, 0, 0.04)
@@ -333,8 +349,14 @@ class _ParentSecurityPrivacyScreenState
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         decoration: BoxDecoration(
           border: showDivider
-              ? const Border(
-                  bottom: BorderSide(color: Color(0xFFE2E1ED), width: 1),
+              ? Border(
+                  bottom: BorderSide(
+                    color: context.themed(
+                      const Color(0xFFE2E1ED),
+                      AppDarkColors.border,
+                    ),
+                    width: 1,
+                  ),
                 )
               : null,
         ),
@@ -345,7 +367,10 @@ class _ParentSecurityPrivacyScreenState
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: const Color(0xFFEDEDF9),
+                color: context.themed(
+                  const Color(0xFFEDEDF9),
+                  AppDarkColors.primaryTonal,
+                ),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Center(
@@ -353,8 +378,11 @@ class _ParentSecurityPrivacyScreenState
                   iconPath,
                   width: 20,
                   height: 20,
-                  colorFilter: const ColorFilter.mode(
-                    Color(0xFF0037B1),
+                  colorFilter: ColorFilter.mode(
+                    context.themed(
+                      const Color(0xFF0037B1),
+                      AppDarkColors.primaryForeground,
+                    ),
                     BlendMode.srcIn,
                   ),
                 ),
@@ -375,7 +403,10 @@ class _ParentSecurityPrivacyScreenState
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
                       height: 24 / 16,
-                      color: const Color(0xFF1A1B23),
+                      color: context.themed(
+                        const Color(0xFF1A1B23),
+                        AppDarkColors.textPrimary,
+                      ),
                     ),
                   ),
                   if (subtitle != null) ...[
@@ -385,7 +416,10 @@ class _ParentSecurityPrivacyScreenState
                         fontSize: 15,
                         fontWeight: FontWeight.w400,
                         height: 20 / 14,
-                        color: const Color(0xFF747686),
+                        color: context.themed(
+                          const Color(0xFF747686),
+                          AppDarkColors.textMuted,
+                        ),
                       ),
                     ),
                   ],
@@ -398,8 +432,11 @@ class _ParentSecurityPrivacyScreenState
               _svgChevronRight,
               width: 7.4,
               height: 12,
-              colorFilter: const ColorFilter.mode(
-                Color(0xFF747686),
+              colorFilter: ColorFilter.mode(
+                context.themed(
+                  const Color(0xFF747686),
+                  AppDarkColors.textMuted,
+                ),
                 BlendMode.srcIn,
               ),
             ),
@@ -413,8 +450,16 @@ class _ParentSecurityPrivacyScreenState
   Widget _buildBiometricRow() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Color(0xFFE2E1ED), width: 1)),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: context.themed(
+              const Color(0xFFE2E1ED),
+              AppDarkColors.border,
+            ),
+            width: 1,
+          ),
+        ),
       ),
       child: Row(
         children: [
@@ -423,7 +468,10 @@ class _ParentSecurityPrivacyScreenState
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: const Color(0xFFEDEDF9),
+              color: context.themed(
+                const Color(0xFFEDEDF9),
+                AppDarkColors.primaryTonal,
+              ),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Center(
@@ -431,8 +479,11 @@ class _ParentSecurityPrivacyScreenState
                 _svgBiometric,
                 width: 20,
                 height: 20,
-                colorFilter: const ColorFilter.mode(
-                  Color(0xFF0037B1),
+                colorFilter: ColorFilter.mode(
+                  context.themed(
+                    const Color(0xFF0037B1),
+                    AppDarkColors.primaryForeground,
+                  ),
                   BlendMode.srcIn,
                 ),
               ),
@@ -453,7 +504,10 @@ class _ParentSecurityPrivacyScreenState
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
                     height: 24 / 16,
-                    color: const Color(0xFF1A1B23),
+                    color: context.themed(
+                      const Color(0xFF1A1B23),
+                      AppDarkColors.textPrimary,
+                    ),
                   ),
                 ),
                 Text(
@@ -462,7 +516,10 @@ class _ParentSecurityPrivacyScreenState
                     fontSize: 15,
                     fontWeight: FontWeight.w400,
                     height: 20 / 14,
-                    color: const Color(0xFF747686),
+                    color: context.themed(
+                      const Color(0xFF747686),
+                      AppDarkColors.textMuted,
+                    ),
                   ),
                 ),
               ],
@@ -484,8 +541,14 @@ class _ParentSecurityPrivacyScreenState
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(9999),
                 color: _biometricEnabled
-                    ? const Color(0xFF1E4ED8)
-                    : const Color(0xFFC4C5D7),
+                    ? context.themed(
+                        const Color(0xFF1E4ED8),
+                        AppDarkColors.primary,
+                      )
+                    : context.themed(
+                        const Color(0xFFC4C5D7),
+                        AppDarkColors.borderMedium,
+                      ),
               ),
               child: AnimatedAlign(
                 duration: const Duration(milliseconds: 200),

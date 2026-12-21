@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/router/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
 
 /// Reusable top navigation header for TrueLern Parent Security & Privacy sub-screens.
 /// Follows the exact design pattern of [ParentLoginMethodsScreen] and [ParentLoginDevicesScreen].
@@ -40,10 +41,13 @@ class SecurityPrivacySubAppBar extends StatelessWidget {
               width: 36,
               height: 36,
               alignment: Alignment.center,
-              child: const Icon(
+              child: Icon(
                 Icons.arrow_back_ios_new_rounded,
                 size: 20,
-                color: Color(0xFF0F172A),
+                color: context.themed(
+                  const Color(0xFF0F172A),
+                  AppDarkColors.textPrimary,
+                ),
               ),
             ),
           ),
@@ -55,7 +59,10 @@ class SecurityPrivacySubAppBar extends StatelessWidget {
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.2,
-                color: const Color(0xFF0F172A),
+                color: context.themed(
+                  const Color(0xFF0F172A),
+                  AppDarkColors.textPrimary,
+                ),
               ),
             ),
           ),

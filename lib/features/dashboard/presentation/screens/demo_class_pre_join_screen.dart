@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/router/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../classes/data/repositories/classes_repository_impl.dart';
 import '../../../classes/domain/entities/class_join_entity.dart';
 import '../../../classes/presentation/services/native_device_preview_service.dart';
@@ -538,16 +539,19 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
           // 1. Canvas Gradient Background
           Positioned.fill(
             child: Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [
-                    Color(0xFFF3E8FF),
-                    Color(0xFFE0F2FE),
-                    Color(0xFFFFFFFF),
-                  ],
-                  stops: [0.0, 0.5, 1.0],
+                  colors: context.themedColors(
+                    const [
+                      Color(0xFFF3E8FF),
+                      Color(0xFFE0F2FE),
+                      Color(0xFFFFFFFF),
+                    ],
+                    AppDarkColors.canvasGradient,
+                  ),
+                  stops: const [0.0, 0.5, 1.0],
                 ),
               ),
             ),
@@ -612,9 +616,12 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
           // Leave / Back Circular Button
           IconButton(
             key: const Key('demo_pre_join_back_button'),
-            icon: const Icon(
+            icon: Icon(
               Icons.arrow_back_ios_new,
-              color: Color(0xFF191C1E),
+              color: context.themed(
+                const Color(0xFF191C1E),
+                AppDarkColors.textPrimary,
+              ),
               size: 20.0,
             ),
             onPressed: () {
@@ -641,7 +648,10 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
                   style: GoogleFonts.hankenGrotesk(
                     fontSize: 18.0,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF191C1E),
+                    color: context.themed(
+                      const Color(0xFF191C1E),
+                      AppDarkColors.textPrimary,
+                    ),
                     letterSpacing: -0.3,
                   ),
                 ),
@@ -678,9 +688,14 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
   Widget _buildCameraPreviewArea({required String studentName}) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         borderRadius: BorderRadius.circular(20.0),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.8)),
+        border: Border.all(
+          color: context.themed(
+            Colors.white.withValues(alpha: 0.8),
+            AppDarkColors.border,
+          ),
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -701,7 +716,10 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 16.0,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF1A1B23),
+                  color: context.themed(
+                    const Color(0xFF1A1B23),
+                    AppDarkColors.textPrimary,
+                  ),
                 ),
               ),
               Container(
@@ -711,8 +729,14 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
                 ),
                 decoration: BoxDecoration(
                   color: _isCameraOn && (_permissions?.cameraGranted ?? false)
-                      ? const Color(0xFFE8F5E9)
-                      : const Color(0xFFF1F5F9),
+                      ? context.themed(
+                          const Color(0xFFE8F5E9),
+                          AppDarkColors.successBg,
+                        )
+                      : context.themed(
+                          const Color(0xFFF1F5F9),
+                          AppDarkColors.surfaceSecondary,
+                        ),
                   borderRadius: BorderRadius.circular(12.0),
                 ),
                 child: Text(
@@ -1010,9 +1034,14 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         borderRadius: BorderRadius.circular(16.0),
-        border: Border.all(color: const Color(0x1AC4C5D7)),
+        border: Border.all(
+          color: context.themed(
+            const Color(0x1AC4C5D7),
+            AppDarkColors.border,
+          ),
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -1030,7 +1059,10 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
             style: GoogleFonts.hankenGrotesk(
               fontSize: 16.0,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF1A1B23),
+              color: context.themed(
+                const Color(0xFF1A1B23),
+                AppDarkColors.textPrimary,
+              ),
             ),
           ),
           const SizedBox(height: 14.0),
@@ -1096,20 +1128,38 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 12.0),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: context.themed(
+          const Color(0xFFF8FAFC),
+          AppDarkColors.surfaceSecondary,
+        ),
         borderRadius: BorderRadius.circular(12.0),
-        border: Border.all(color: const Color(0x33C4C5D7)),
+        border: Border.all(
+          color: context.themed(
+            const Color(0x33C4C5D7),
+            AppDarkColors.border,
+          ),
+        ),
       ),
       child: Row(
         children: [
           Container(
             width: 32.0,
             height: 32.0,
-            decoration: const BoxDecoration(
-              color: Color(0xFFEEF2F6),
+            decoration: BoxDecoration(
+              color: context.themed(
+                const Color(0xFFEEF2F6),
+                AppDarkColors.surfaceElevated,
+              ),
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, size: 16.0, color: const Color(0xFF0037B1)),
+            child: Icon(
+              icon,
+              size: 16.0,
+              color: context.themed(
+                const Color(0xFF0037B1),
+                AppDarkColors.primaryForeground,
+              ),
+            ),
           ),
           const SizedBox(width: 12.0),
           Expanded(
@@ -1119,7 +1169,10 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
                 Text(
                   title,
                   style: GoogleFonts.hankenGrotesk(
-                    color: const Color(0xFF1A1B23),
+                    color: context.themed(
+                      const Color(0xFF1A1B23),
+                      AppDarkColors.textPrimary,
+                    ),
                     fontWeight: FontWeight.w600,
                     fontSize: 14.0,
                   ),
@@ -1127,7 +1180,10 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
                 Text(
                   subtitle,
                   style: GoogleFonts.hankenGrotesk(
-                    color: const Color(0xFF64748B),
+                    color: context.themed(
+                      const Color(0xFF64748B),
+                      AppDarkColors.textMuted,
+                    ),
                     fontSize: 12.0,
                   ),
                 ),
@@ -1166,33 +1222,63 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
 
     switch (_participantState) {
       case ParticipantVerificationState.authorized:
-        badgeBg = const Color(0xFFE8F5E9);
-        badgeFg = const Color(0xFF2E7D32);
+        badgeBg = context.themed(
+          const Color(0xFFE8F5E9),
+          AppDarkColors.successBg,
+        );
+        badgeFg = context.themed(
+          const Color(0xFF2E7D32),
+          AppDarkColors.success,
+        );
         badgeIcon = Icons.verified_rounded;
         badgeText = 'Classroom Authorized';
         break;
       case ParticipantVerificationState.denied:
-        badgeBg = const Color(0xFFFEE2E2);
-        badgeFg = const Color(0xFFDC2626);
+        badgeBg = context.themed(
+          const Color(0xFFFEE2E2),
+          AppDarkColors.errorBg,
+        );
+        badgeFg = context.themed(
+          const Color(0xFFDC2626),
+          AppDarkColors.error,
+        );
         badgeIcon = Icons.gpp_bad_rounded;
         badgeText = 'Authorization Denied';
         break;
       case ParticipantVerificationState.authorizing:
-        badgeBg = const Color(0xFFFEF3C7);
-        badgeFg = const Color(0xFFD97706);
+        badgeBg = context.themed(
+          const Color(0xFFFEF3C7),
+          AppDarkColors.warningBg,
+        );
+        badgeFg = context.themed(
+          const Color(0xFFD97706),
+          AppDarkColors.warning,
+        );
         badgeIcon = Icons.hourglass_top_rounded;
         badgeText = 'Authorizing...';
         break;
       case ParticipantVerificationState.failed:
-        badgeBg = const Color(0xFFFEE2E2);
-        badgeFg = const Color(0xFFDC2626);
+        badgeBg = context.themed(
+          const Color(0xFFFEE2E2),
+          AppDarkColors.errorBg,
+        );
+        badgeFg = context.themed(
+          const Color(0xFFDC2626),
+          AppDarkColors.error,
+        );
         badgeIcon = Icons.error_outline_rounded;
         badgeText = 'Authorization Failed';
         break;
       case ParticipantVerificationState.unverified:
       case ParticipantVerificationState.linkedWard:
-        badgeBg = const Color(0xFFEEF2F6);
-        badgeFg = const Color(0xFF0037B1);
+        badgeBg = context.themed(
+          const Color(0xFFEEF2F6),
+          AppDarkColors.infoBg,
+        );
+        badgeFg = context.themed(
+          const Color(0xFF0037B1),
+          AppDarkColors.primaryForeground,
+        );
         badgeIcon = Icons.link_rounded;
         badgeText = 'Verified Ward';
         break;
@@ -1200,9 +1286,14 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         borderRadius: BorderRadius.circular(16.0),
-        border: Border.all(color: const Color(0x1AC4C5D7)),
+        border: Border.all(
+          color: context.themed(
+            const Color(0x1AC4C5D7),
+            AppDarkColors.border,
+          ),
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -1222,7 +1313,10 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 16.0,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF1A1B23),
+                  color: context.themed(
+                    const Color(0xFF1A1B23),
+                    AppDarkColors.textPrimary,
+                  ),
                 ),
               ),
               const Spacer(),
@@ -1263,7 +1357,10 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
             style: GoogleFonts.hankenGrotesk(
               fontSize: 14.0,
               fontWeight: FontWeight.w600,
-              color: const Color(0xFF334155),
+              color: context.themed(
+                const Color(0xFF334155),
+                AppDarkColors.textPrimary,
+              ),
             ),
           ),
           const SizedBox(height: 4.0),
@@ -1272,7 +1369,10 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
             style: GoogleFonts.hankenGrotesk(
               fontSize: 13.0,
               fontWeight: FontWeight.w500,
-              color: const Color(0xFF64748B),
+              color: context.themed(
+                const Color(0xFF64748B),
+                AppDarkColors.textSecondary,
+              ),
             ),
           ),
           if (booking?.demoCode != null) ...[
@@ -1282,7 +1382,10 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 12.0,
                 fontWeight: FontWeight.w500,
-                color: const Color(0xFF64748B),
+                color: context.themed(
+                  const Color(0xFF64748B),
+                  AppDarkColors.textMuted,
+                ),
               ),
             ),
           ],
@@ -1294,7 +1397,10 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 12.0,
                   fontWeight: FontWeight.w500,
-                  color: const Color(0xFF64748B),
+                  color: context.themed(
+                    const Color(0xFF64748B),
+                    AppDarkColors.textMuted,
+                  ),
                 ),
               ),
               Text(
@@ -1415,7 +1521,13 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
           child: OutlinedButton(
             key: const Key('demo_pre_join_leave_button'),
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: Color(0xFFDCE1FF), width: 1.5),
+              side: BorderSide(
+                color: context.themed(
+                  const Color(0xFFDCE1FF),
+                  AppDarkColors.borderMedium,
+                ),
+                width: 1.5,
+              ),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.0),
               ),
@@ -1430,7 +1542,10 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
             child: Text(
               'Leave Demo',
               style: GoogleFonts.hankenGrotesk(
-                color: const Color(0xFF0037B1),
+                color: context.themed(
+                  const Color(0xFF0037B1),
+                  AppDarkColors.primaryForeground,
+                ),
                 fontWeight: FontWeight.w600,
                 fontSize: 15.0,
               ),

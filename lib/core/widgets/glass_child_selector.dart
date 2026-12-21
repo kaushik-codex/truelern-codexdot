@@ -4,6 +4,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../theme/app_colors.dart';
+
 /// Modern iOS-style blue-tinted frosted glass trigger pill for selecting an
 /// active child/student across TrueLern screens.
 class GlassChildSelectorPill extends StatelessWidget {
@@ -306,15 +308,35 @@ Future<void> showGlassChildPopoverMenu({
                             gradient: LinearGradient(
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
-                              colors: [
-                                const Color(0xFFF0F6FF).withValues(alpha: 0.90),
-                                const Color(0xFFDBEAFE).withValues(alpha: 0.78),
-                                const Color(0xFFE0ECFF).withValues(alpha: 0.86),
-                              ],
+                              colors: dialogContext.isDarkMode
+                                  ? [
+                                      AppDarkColors.surface.withValues(
+                                        alpha: 0.94,
+                                      ),
+                                      AppDarkColors.surfaceSecondary.withValues(
+                                        alpha: 0.90,
+                                      ),
+                                      AppDarkColors.surfaceElevated.withValues(
+                                        alpha: 0.92,
+                                      ),
+                                    ]
+                                  : [
+                                      const Color(
+                                        0xFFF0F6FF,
+                                      ).withValues(alpha: 0.90),
+                                      const Color(
+                                        0xFFDBEAFE,
+                                      ).withValues(alpha: 0.78),
+                                      const Color(
+                                        0xFFE0ECFF,
+                                      ).withValues(alpha: 0.86),
+                                    ],
                             ),
                             borderRadius: BorderRadius.circular(22),
                             border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.88),
+                              color: dialogContext.isDarkMode
+                                  ? AppDarkColors.border
+                                  : Colors.white.withValues(alpha: 0.88),
                               width: 1.3,
                             ),
                           ),
@@ -338,15 +360,21 @@ Future<void> showGlassChildPopoverMenu({
                                       style: GoogleFonts.hankenGrotesk(
                                         fontSize: 16.5,
                                         fontWeight: FontWeight.w700,
-                                        color: const Color(0xFF0F172A),
+                                        color: dialogContext.themed(
+                                          const Color(0xFF0F172A),
+                                          AppDarkColors.textPrimary,
+                                        ),
                                       ),
                                     ),
                                     if (showCloseButton)
                                       IconButton(
-                                        icon: const Icon(
+                                        icon: Icon(
                                           Icons.close_rounded,
                                           size: 20,
-                                          color: Color(0xFF475569),
+                                          color: dialogContext.themed(
+                                            const Color(0xFF475569),
+                                            AppDarkColors.textSecondary,
+                                          ),
                                         ),
                                         onPressed: () =>
                                             Navigator.of(dialogContext).pop(),
@@ -357,9 +385,11 @@ Future<void> showGlassChildPopoverMenu({
                               ),
                               Divider(
                                 height: 1,
-                                color: const Color(
-                                  0xFF0037B1,
-                                ).withValues(alpha: 0.12),
+                                color: dialogContext.isDarkMode
+                                    ? AppDarkColors.border
+                                    : const Color(
+                                        0xFF0037B1,
+                                      ).withValues(alpha: 0.12),
                               ),
                               Flexible(
                                 child: SingleChildScrollView(
@@ -372,9 +402,11 @@ Future<void> showGlassChildPopoverMenu({
                               if (footerBuilder != null) ...[
                                 Divider(
                                   height: 1,
-                                  color: const Color(
-                                    0xFF0037B1,
-                                  ).withValues(alpha: 0.12),
+                                  color: dialogContext.isDarkMode
+                                      ? AppDarkColors.border
+                                      : const Color(
+                                          0xFF0037B1,
+                                        ).withValues(alpha: 0.12),
                                 ),
                                 footerBuilder(dialogContext),
                               ],
@@ -430,13 +462,26 @@ class GlassChildOptionTile extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
               color: isSelected
-                  ? const Color(0xFF0037B1).withValues(alpha: 0.13)
-                  : Colors.white.withValues(alpha: 0.45),
+                  ? context
+                        .themed(const Color(0xFF0037B1), AppDarkColors.primary)
+                        .withValues(alpha: context.isDarkMode ? 0.24 : 0.13)
+                  : context.themed(
+                      Colors.white.withValues(alpha: 0.45),
+                      AppDarkColors.surfaceSecondary.withValues(alpha: 0.72),
+                    ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: isSelected
-                    ? const Color(0xFF0037B1).withValues(alpha: 0.30)
-                    : Colors.white.withValues(alpha: 0.65),
+                    ? context
+                          .themed(
+                            const Color(0xFF0037B1),
+                            AppDarkColors.primaryForeground,
+                          )
+                          .withValues(alpha: context.isDarkMode ? 0.45 : 0.30)
+                    : context.themed(
+                        Colors.white.withValues(alpha: 0.65),
+                        AppDarkColors.border,
+                      ),
                 width: 1.0,
               ),
             ),
@@ -447,8 +492,16 @@ class GlassChildOptionTile extends StatelessWidget {
                   height: 40,
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? const Color(0xFF0037B1)
-                        : const Color(0xFF0037B1).withValues(alpha: 0.12),
+                        ? context.themed(
+                            const Color(0xFF0037B1),
+                            AppDarkColors.primary,
+                          )
+                        : context
+                              .themed(
+                                const Color(0xFF0037B1),
+                                AppDarkColors.primaryForeground,
+                              )
+                              .withValues(alpha: 0.14),
                     shape: BoxShape.circle,
                   ),
                   clipBehavior: Clip.antiAlias,
@@ -460,9 +513,9 @@ class GlassChildOptionTile extends StatelessWidget {
                           width: 40,
                           height: 40,
                           errorBuilder: (context, error, stackTrace) =>
-                              _buildInitials(),
+                              _buildInitials(context),
                         )
-                      : _buildInitials(),
+                      : _buildInitials(context),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -479,8 +532,14 @@ class GlassChildOptionTile extends StatelessWidget {
                               ? FontWeight.w700
                               : FontWeight.w600,
                           color: isSelected
-                              ? const Color(0xFF0037B1)
-                              : const Color(0xFF0F172A),
+                              ? context.themed(
+                                  const Color(0xFF0037B1),
+                                  AppDarkColors.primaryForeground,
+                                )
+                              : context.themed(
+                                  const Color(0xFF0F172A),
+                                  AppDarkColors.textPrimary,
+                                ),
                         ),
                       ),
                       if (subtitle != null && subtitle!.isNotEmpty) ...[
@@ -492,7 +551,10 @@ class GlassChildOptionTile extends StatelessWidget {
                           style: GoogleFonts.hankenGrotesk(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w500,
-                            color: const Color(0xFF475569),
+                            color: context.themed(
+                              const Color(0xFF475569),
+                              AppDarkColors.textSecondary,
+                            ),
                           ),
                         ),
                       ],
@@ -501,9 +563,12 @@ class GlassChildOptionTile extends StatelessWidget {
                 ),
                 if (isSelected) ...[
                   const SizedBox(width: 10),
-                  const Icon(
+                  Icon(
                     Icons.check_circle_rounded,
-                    color: Color(0xFF0037B1),
+                    color: context.themed(
+                      const Color(0xFF0037B1),
+                      AppDarkColors.primaryForeground,
+                    ),
                     size: 22,
                   ),
                 ],
@@ -515,13 +580,18 @@ class GlassChildOptionTile extends StatelessWidget {
     );
   }
 
-  Widget _buildInitials() {
+  Widget _buildInitials(BuildContext context) {
     return Text(
       initialText,
       style: GoogleFonts.hankenGrotesk(
         fontSize: 14.5,
         fontWeight: FontWeight.w700,
-        color: isSelected ? Colors.white : const Color(0xFF0037B1),
+        color: isSelected
+            ? Colors.white
+            : context.themed(
+                const Color(0xFF0037B1),
+                AppDarkColors.primaryForeground,
+              ),
       ),
     );
   }

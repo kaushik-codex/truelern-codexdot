@@ -19,14 +19,20 @@ class ParentDataPrivacyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       key: const Key('parent_data_privacy_screen'),
-      backgroundColor: const Color(0xFFFAF8FF),
+      backgroundColor: context.themed(
+        const Color(0xFFFAF8FF),
+        AppDarkColors.background,
+      ),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFFF3E8FF), Color(0xFFE0F2FE), Color(0xFFFFFFFF)],
-            stops: [0.0, 0.45, 1.0],
+            colors: context.themedColors(
+              const [Color(0xFFF3E8FF), Color(0xFFE0F2FE), Color(0xFFFFFFFF)],
+              AppDarkColors.canvasGradient,
+            ),
+            stops: const [0.0, 0.45, 1.0],
           ),
         ),
         child: SafeArea(
@@ -53,7 +59,10 @@ class ParentDataPrivacyScreen extends StatelessWidget {
                             Text(
                               'You can download your data or delete your account at any time.',
                               style: AppTypography.bodyMedium.copyWith(
-                                color: const Color(0xFF64748B),
+                                color: context.themed(
+                                  const Color(0xFF64748B),
+                                  AppDarkColors.textSecondary,
+                                ),
                                 fontSize: 14,
                               ),
                             ),
@@ -68,7 +77,7 @@ class ParentDataPrivacyScreen extends StatelessWidget {
                             const SizedBox(height: 24),
 
                             // Section 3: What data is included?
-                            _buildWhatDataIncludedCard(),
+                            _buildWhatDataIncludedCard(context),
                             const SizedBox(height: 32),
                           ],
                         ),
@@ -88,9 +97,11 @@ class ParentDataPrivacyScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(
+          color: context.themed(const Color(0xFFE2E8F0), AppDarkColors.border),
+        ),
         boxShadow: const [
           BoxShadow(
             color: Color(0x06000000),
@@ -106,12 +117,18 @@ class ParentDataPrivacyScreen extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: context.themed(
+                const Color(0xFFEFF6FF),
+                AppDarkColors.infoBg,
+              ),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.cloud_download_outlined,
-              color: AppColors.primary,
+              color: context.themed(
+                AppColors.primary,
+                AppDarkColors.primaryForeground,
+              ),
               size: 24,
             ),
           ),
@@ -121,7 +138,10 @@ class ParentDataPrivacyScreen extends StatelessWidget {
             style: GoogleFonts.hankenGrotesk(
               fontSize: 17,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF0F172A),
+              color: context.themed(
+                const Color(0xFF0F172A),
+                AppDarkColors.textPrimary,
+              ),
             ),
           ),
           const SizedBox(height: 6),
@@ -130,7 +150,10 @@ class ParentDataPrivacyScreen extends StatelessWidget {
             style: GoogleFonts.hankenGrotesk(
               fontSize: 13,
               height: 1.45,
-              color: const Color(0xFF64748B),
+              color: context.themed(
+                const Color(0xFF64748B),
+                AppDarkColors.textSecondary,
+              ),
             ),
           ),
           const SizedBox(height: 18),
@@ -140,7 +163,10 @@ class ParentDataPrivacyScreen extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () => _handleDataDownloadRequest(context),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
+                backgroundColor: context.themed(
+                  AppColors.primary,
+                  AppDarkColors.primary,
+                ),
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
@@ -165,9 +191,14 @@ class ParentDataPrivacyScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFFEE2E2)),
+        border: Border.all(
+          color: context.themed(
+            const Color(0xFFFEE2E2),
+            AppDarkColors.error.withValues(alpha: 0.35),
+          ),
+        ),
         boxShadow: const [
           BoxShadow(
             color: Color(0x06000000),
@@ -183,12 +214,18 @@ class ParentDataPrivacyScreen extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFFFEF2F2),
+              color: context.themed(
+                const Color(0xFFFEF2F2),
+                AppDarkColors.errorBg,
+              ),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.delete_outline_rounded,
-              color: Color(0xFFDC2626),
+              color: context.themed(
+                const Color(0xFFDC2626),
+                AppDarkColors.error,
+              ),
               size: 24,
             ),
           ),
@@ -198,7 +235,10 @@ class ParentDataPrivacyScreen extends StatelessWidget {
             style: GoogleFonts.hankenGrotesk(
               fontSize: 17,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF991B1B),
+              color: context.themed(
+                const Color(0xFF991B1B),
+                AppDarkColors.error,
+              ),
             ),
           ),
           const SizedBox(height: 6),
@@ -207,7 +247,10 @@ class ParentDataPrivacyScreen extends StatelessWidget {
             style: GoogleFonts.hankenGrotesk(
               fontSize: 13,
               height: 1.45,
-              color: const Color(0xFF64748B),
+              color: context.themed(
+                const Color(0xFF64748B),
+                AppDarkColors.textSecondary,
+              ),
             ),
           ),
           const SizedBox(height: 18),
@@ -217,12 +260,24 @@ class ParentDataPrivacyScreen extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () => _handleDeleteAccountConfirmation(context),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFEE2E2),
-                foregroundColor: const Color(0xFFDC2626),
+                backgroundColor: context.themed(
+                  const Color(0xFFFEE2E2),
+                  AppDarkColors.errorBg,
+                ),
+                foregroundColor: context.themed(
+                  const Color(0xFFDC2626),
+                  AppDarkColors.error,
+                ),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
-                  side: const BorderSide(color: Color(0xFFFCA5A5), width: 0.8),
+                  side: BorderSide(
+                    color: context.themed(
+                      const Color(0xFFFCA5A5),
+                      AppDarkColors.error.withValues(alpha: 0.45),
+                    ),
+                    width: 0.8,
+                  ),
                 ),
               ),
               child: Text(
@@ -230,7 +285,10 @@ class ParentDataPrivacyScreen extends StatelessWidget {
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFFDC2626),
+                  color: context.themed(
+                    const Color(0xFFDC2626),
+                    AppDarkColors.error,
+                  ),
                 ),
               ),
             ),
@@ -240,7 +298,7 @@ class ParentDataPrivacyScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildWhatDataIncludedCard() {
+  Widget _buildWhatDataIncludedCard(BuildContext context) {
     final items = [
       'Profile information & credentials',
       'Child/Student links and verified ward accounts',
@@ -252,19 +310,27 @@ class ParentDataPrivacyScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: context.themed(
+          const Color(0xFFF8FAFC),
+          AppDarkColors.surfaceSecondary,
+        ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(
+          color: context.themed(const Color(0xFFE2E8F0), AppDarkColors.border),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.info_outline_rounded,
                 size: 20,
-                color: Color(0xFF1D4ED8),
+                color: context.themed(
+                  const Color(0xFF1D4ED8),
+                  AppDarkColors.primaryForeground,
+                ),
               ),
               const SizedBox(width: 8),
               Text(
@@ -272,7 +338,10 @@ class ParentDataPrivacyScreen extends StatelessWidget {
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF0F172A),
+                  color: context.themed(
+                    const Color(0xFF0F172A),
+                    AppDarkColors.textPrimary,
+                  ),
                 ),
               ),
             ],
@@ -287,7 +356,10 @@ class ParentDataPrivacyScreen extends StatelessWidget {
                   Text(
                     '• ',
                     style: GoogleFonts.hankenGrotesk(
-                      color: const Color(0xFF3B82F6),
+                      color: context.themed(
+                        const Color(0xFF3B82F6),
+                        AppDarkColors.primaryForeground,
+                      ),
                       fontSize: 16,
                     ),
                   ),
@@ -296,7 +368,10 @@ class ParentDataPrivacyScreen extends StatelessWidget {
                       item,
                       style: GoogleFonts.hankenGrotesk(
                         fontSize: 13,
-                        color: const Color(0xFF475569),
+                        color: context.themed(
+                          const Color(0xFF475569),
+                          AppDarkColors.textSecondary,
+                        ),
                         height: 1.4,
                       ),
                     ),
@@ -324,7 +399,10 @@ class ParentDataPrivacyScreen extends StatelessWidget {
           style: GoogleFonts.hankenGrotesk(
             fontSize: 13.5,
             height: 1.45,
-            color: const Color(0xFF334155),
+            color: ctx.themed(
+              const Color(0xFF334155),
+              AppDarkColors.textSecondary,
+            ),
           ),
         ),
         actions: [
@@ -346,7 +424,7 @@ class ParentDataPrivacyScreen extends StatelessWidget {
           'Delete TrueLern Account?',
           style: GoogleFonts.hankenGrotesk(
             fontWeight: FontWeight.w700,
-            color: const Color(0xFFDC2626),
+            color: ctx.themed(const Color(0xFFDC2626), AppDarkColors.error),
           ),
         ),
         content: Text(
@@ -354,7 +432,10 @@ class ParentDataPrivacyScreen extends StatelessWidget {
           style: GoogleFonts.hankenGrotesk(
             fontSize: 13.5,
             height: 1.45,
-            color: const Color(0xFF334155),
+            color: ctx.themed(
+              const Color(0xFF334155),
+              AppDarkColors.textSecondary,
+            ),
           ),
         ),
         actions: [
@@ -376,7 +457,10 @@ class ParentDataPrivacyScreen extends StatelessWidget {
               );
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFDC2626),
+              backgroundColor: ctx.themed(
+                const Color(0xFFDC2626),
+                AppDarkColors.error,
+              ),
               foregroundColor: Colors.white,
             ),
             child: const Text('Contact Support'),

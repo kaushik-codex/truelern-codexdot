@@ -128,7 +128,7 @@ void main() {
           ),
         );
         await tester.pump(const Duration(seconds: 16));
-        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 400));
 
         final router = container.read(routerProvider);
         router.go(AppRoutePaths.parentDashboard);
@@ -161,7 +161,7 @@ void main() {
           ),
         );
         await tester.pump(const Duration(seconds: 16));
-        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 400));
 
         final router = container.read(routerProvider);
         router.go('/parent/dashboard');

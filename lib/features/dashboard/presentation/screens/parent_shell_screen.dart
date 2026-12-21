@@ -68,7 +68,10 @@ class _ParentShellScreenState extends ConsumerState<ParentShellScreen> {
 
     return Scaffold(
       key: const Key('parent_shell_screen'),
-      backgroundColor: AppColors.background,
+      backgroundColor: context.themed(
+        AppColors.background,
+        AppDarkColors.background,
+      ),
       appBar: null,
       drawer: ParentHamburgerDrawer(
         onTabSelected: _onTabTapped,
@@ -76,22 +79,50 @@ class _ParentShellScreenState extends ConsumerState<ParentShellScreen> {
           await ref.read(authControllerProvider.notifier).logout();
         },
       ),
-      body: widget.navigationShell,
+      body: Builder(
+        builder: (scaffoldContext) => PopScope(
+          canPop: currentIndex == 0,
+          onPopInvokedWithResult: (didPop, result) {
+            if (didPop) return;
+            final scaffoldState = Scaffold.maybeOf(scaffoldContext);
+            if (scaffoldState?.isDrawerOpen ?? false) {
+              scaffoldState!.closeDrawer();
+              return;
+            }
+            final branchNav = widget
+                .navigationShell
+                .shellRouteContext
+                .navigatorKey
+                .currentState;
+            if (branchNav != null && branchNav.canPop()) {
+              branchNav.pop();
+              return;
+            }
+            if (currentIndex != 0) {
+              _onTabTapped(0);
+            }
+          },
+          child: widget.navigationShell,
+        ),
+      ),
       bottomNavigationBar: _buildBottomNav(currentIndex),
     );
   }
 
   Widget _buildBottomNav(int currentIndex) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(
-          0xCCFAF8FF,
-        ), // rgba(250, 248, 255, 0.8) Figma Node 190:2 & 76:3054
-        borderRadius: BorderRadius.only(
+      decoration: BoxDecoration(
+        color: context.themed(
+          const Color(
+            0xCCFAF8FF,
+          ), // rgba(250, 248, 255, 0.8) Figma Node 190:2 & 76:3054
+          AppDarkColors.navBackground,
+        ),
+        borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(24),
           topRight: Radius.circular(24),
         ),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
             color: Color(0x0A000000), // rgba(0, 0, 0, 0.04)
             blurRadius: 20,
@@ -108,8 +139,14 @@ class _ParentShellScreenState extends ConsumerState<ParentShellScreen> {
               final tab = _tabs[index];
               final isActive = currentIndex == index;
               final color = isActive
-                  ? const Color(0xFF0037B1)
-                  : const Color(0xFF747686);
+                  ? context.themed(
+                      const Color(0xFF0037B1),
+                      AppDarkColors.navActive,
+                    )
+                  : context.themed(
+                      const Color(0xFF747686),
+                      AppDarkColors.navInactive,
+                    );
 
               return Expanded(
                 child: InkWell(

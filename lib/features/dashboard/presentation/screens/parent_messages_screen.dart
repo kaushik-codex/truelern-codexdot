@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/router/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_refresh_indicator.dart';
 import '../../../messages/domain/entities/message_entity.dart';
 import '../../../messages/presentation/controllers/messages_controller.dart';
@@ -115,16 +116,19 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
         body: Container(
           width: double.infinity,
           height: double.infinity,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: LinearGradient(
-              begin: Alignment(-0.8, -0.9),
-              end: Alignment(0.8, 0.9),
-              colors: [
-                Color(0xFFF3E8FF), // rgb(243, 232, 255)
-                Color(0xFFE0F2FE), // rgb(224, 242, 254)
-                Color(0xFFFFFFFF), // rgb(255, 255, 255)
-              ],
-              stops: [0.0, 0.5, 1.0],
+              begin: const Alignment(-0.8, -0.9),
+              end: const Alignment(0.8, 0.9),
+              colors: context.themedColors(
+                const [
+                  Color(0xFFF3E8FF), // rgb(243, 232, 255)
+                  Color(0xFFE0F2FE), // rgb(224, 242, 254)
+                  Color(0xFFFFFFFF), // rgb(255, 255, 255)
+                ],
+                AppDarkColors.canvasGradient,
+              ),
+              stops: const [0.0, 0.5, 1.0],
             ),
           ),
           child: SafeArea(
@@ -224,21 +228,39 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.8),
+        color: context.themed(
+          Colors.white.withValues(alpha: 0.8),
+          AppDarkColors.surface.withValues(alpha: 0.85),
+        ),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0x1F0037B1)),
+        border: Border.all(
+          color: context.themed(
+            const Color(0x1F0037B1),
+            AppDarkColors.border,
+          ),
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.face_rounded, size: 16, color: Color(0xFF0037B1)),
+          Icon(
+            Icons.face_rounded,
+            size: 16,
+            color: context.themed(
+              const Color(0xFF0037B1),
+              AppDarkColors.primaryForeground,
+            ),
+          ),
           const SizedBox(width: 8),
           Text(
             'Showing messages for $childName',
             style: GoogleFonts.hankenGrotesk(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: const Color(0xFF0037B1),
+              color: context.themed(
+                const Color(0xFF0037B1),
+                AppDarkColors.primaryForeground,
+              ),
             ),
           ),
         ],
@@ -284,12 +306,15 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
         padding: const EdgeInsets.symmetric(vertical: 60),
         child: Column(
           children: [
-            const SizedBox(
+            SizedBox(
               width: 36,
               height: 36,
               child: CircularProgressIndicator(
                 strokeWidth: 3,
-                color: Color(0xFF0037B1),
+                color: context.themed(
+                  const Color(0xFF0037B1),
+                  AppDarkColors.primaryForeground,
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -298,7 +323,10 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
-                color: const Color(0xFF747686),
+                color: context.themed(
+                  const Color(0xFF747686),
+                  AppDarkColors.textMuted,
+                ),
               ),
             ),
           ],
@@ -312,9 +340,14 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFFFD8D8)),
+        border: Border.all(
+          color: context.themed(
+            const Color(0xFFFFD8D8),
+            AppDarkColors.error.withValues(alpha: 0.4),
+          ),
+        ),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0A000000),
@@ -325,9 +358,12 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
       ),
       child: Column(
         children: [
-          const Icon(
+          Icon(
             Icons.error_outline_rounded,
-            color: Color(0xFFBA1A1A),
+            color: context.themed(
+              const Color(0xFFBA1A1A),
+              AppDarkColors.error,
+            ),
             size: 36,
           ),
           const SizedBox(height: 12),
@@ -336,7 +372,10 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
             style: GoogleFonts.hankenGrotesk(
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF1A1B23),
+              color: context.themed(
+                const Color(0xFF1A1B23),
+                AppDarkColors.textPrimary,
+              ),
             ),
           ),
           const SizedBox(height: 6),
@@ -345,7 +384,10 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
             textAlign: TextAlign.center,
             style: GoogleFonts.hankenGrotesk(
               fontSize: 13,
-              color: const Color(0xFF747686),
+              color: context.themed(
+                const Color(0xFF747686),
+                AppDarkColors.textMuted,
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -360,7 +402,10 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
             icon: const Icon(Icons.refresh_rounded, size: 16),
             label: const Text('Try Again'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF0037B1),
+              backgroundColor: context.themed(
+                const Color(0xFF0037B1),
+                AppDarkColors.primary,
+              ),
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
@@ -377,8 +422,11 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         borderRadius: BorderRadius.circular(16),
+        border: context.isDarkMode
+            ? Border.all(color: AppDarkColors.border)
+            : null,
         boxShadow: const [
           BoxShadow(
             color: Color(0x0A000000),
@@ -389,14 +437,27 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
       ),
       child: Column(
         children: [
-          SvgPicture.asset(_svgAllCaughtUp, width: 48, height: 48),
+          SvgPicture.asset(
+            _svgAllCaughtUp,
+            width: 48,
+            height: 48,
+            colorFilter: context.isDarkMode
+                ? const ColorFilter.mode(
+                    AppDarkColors.textMuted,
+                    BlendMode.srcIn,
+                  )
+                : null,
+          ),
           const SizedBox(height: 16),
           Text(
             'No messages yet for $studentName',
             style: GoogleFonts.hankenGrotesk(
               fontSize: 18,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF1A1B23),
+              color: context.themed(
+                const Color(0xFF1A1B23),
+                AppDarkColors.textPrimary,
+              ),
             ),
           ),
           const SizedBox(height: 8),
@@ -405,7 +466,10 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
             textAlign: TextAlign.center,
             style: GoogleFonts.hankenGrotesk(
               fontSize: 14,
-              color: const Color(0xFF747686),
+              color: context.themed(
+                const Color(0xFF747686),
+                AppDarkColors.textMuted,
+              ),
             ),
           ),
         ],
@@ -435,8 +499,11 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                     _svgHamburger,
                     width: 18,
                     height: 12,
-                    colorFilter: const ColorFilter.mode(
-                      Color(0xFF1A1B23),
+                    colorFilter: ColorFilter.mode(
+                      context.themed(
+                        const Color(0xFF1A1B23),
+                        AppDarkColors.textPrimary,
+                      ),
                       BlendMode.srcIn,
                     ),
                   ),
@@ -449,6 +516,7 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                 width: 120,
                 height: 41,
                 fit: BoxFit.contain,
+                color: context.isDarkMode ? AppDarkColors.textPrimary : null,
               ),
 
               // Button - Notifications (Node 76:1221)
@@ -466,8 +534,11 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                         _svgBell,
                         width: 16,
                         height: 20,
-                        colorFilter: const ColorFilter.mode(
-                          Color(0xFF0037B1),
+                        colorFilter: ColorFilter.mode(
+                          context.themed(
+                            const Color(0xFF0037B1),
+                            AppDarkColors.primaryForeground,
+                          ),
                           BlendMode.srcIn,
                         ),
                       ),
@@ -480,7 +551,13 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                           decoration: BoxDecoration(
                             color: const Color(0xFFBA1A1A),
                             shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white, width: 2),
+                            border: Border.all(
+                              color: context.themed(
+                                Colors.white,
+                                AppDarkColors.background,
+                              ),
+                              width: 2,
+                            ),
                           ),
                         ),
                       ),
@@ -507,7 +584,10 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
           style: GoogleFonts.hankenGrotesk(
             fontSize: 30,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFF1A1B23),
+            color: context.themed(
+              const Color(0xFF1A1B23),
+              AppDarkColors.textPrimary,
+            ),
             height: 36 / 28,
           ),
         ),
@@ -539,8 +619,14 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                   height: 9,
                   colorFilter: ColorFilter.mode(
                     hasUnread
-                        ? const Color(0xFF0037B1)
-                        : const Color(0xFF9E9E9E),
+                        ? context.themed(
+                            const Color(0xFF0037B1),
+                            AppDarkColors.primaryForeground,
+                          )
+                        : context.themed(
+                            const Color(0xFF9E9E9E),
+                            AppDarkColors.textDisabled,
+                          ),
                     BlendMode.srcIn,
                   ),
                 ),
@@ -551,8 +637,14 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                     color: hasUnread
-                        ? const Color(0xFF0037B1)
-                        : const Color(0xFF9E9E9E),
+                        ? context.themed(
+                            const Color(0xFF0037B1),
+                            AppDarkColors.primaryForeground,
+                          )
+                        : context.themed(
+                            const Color(0xFF9E9E9E),
+                            AppDarkColors.textDisabled,
+                          ),
                     letterSpacing: 0.1,
                     height: 20 / 14,
                   ),
@@ -585,18 +677,24 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
           : (teacher?.batchName?.toUpperCase().isNotEmpty == true
                 ? teacher!.batchName!.toUpperCase()
                 : 'COMMUNICATION');
-      tagBg = const Color(0x1A22D3EE);
-      tagFg = const Color(0xFF0891B2);
+      tagBg = context.themed(const Color(0x1A22D3EE), const Color(0x2622D3EE));
+      tagFg = context.themed(const Color(0xFF0891B2), const Color(0xFF67E8F9));
     } else if (isSystem) {
       tagText = 'SYSTEM SUPPORT';
-      tagBg = const Color(0x1A14B8A6);
-      tagFg = const Color(0xFF0D9488);
+      tagBg = context.themed(const Color(0x1A14B8A6), const Color(0x2614B8A6));
+      tagFg = context.themed(const Color(0xFF0D9488), const Color(0xFF5EEAD4));
     } else {
       tagText = message.subject.isNotEmpty
           ? message.subject.toUpperCase()
           : 'PARENT INQUIRY';
-      tagBg = const Color(0x1A6366F1);
-      tagFg = const Color(0xFF4F46E5);
+      tagBg = context.themed(
+        const Color(0x1A6366F1),
+        AppDarkColors.primaryTonal,
+      );
+      tagFg = context.themed(
+        const Color(0xFF4F46E5),
+        AppDarkColors.primaryForeground,
+      );
     }
 
     final senderDisplayName =
@@ -621,8 +719,11 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.themed(Colors.white, AppDarkColors.surface),
           borderRadius: BorderRadius.circular(16),
+          border: context.isDarkMode
+              ? Border.all(color: AppDarkColors.border)
+              : null,
           boxShadow: const [
             BoxShadow(
               color: Color(0x0A000000),
@@ -645,9 +746,12 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                     child: Container(
                       width: 4,
                       height: 48,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF0037B1),
-                        borderRadius: BorderRadius.only(
+                      decoration: BoxDecoration(
+                        color: context.themed(
+                          const Color(0xFF0037B1),
+                          AppDarkColors.primary,
+                        ),
+                        borderRadius: const BorderRadius.only(
                           topRight: Radius.circular(9999),
                           bottomRight: Radius.circular(9999),
                         ),
@@ -683,7 +787,10 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                                   style: GoogleFonts.hankenGrotesk(
                                     fontSize: 17,
                                     fontWeight: FontWeight.w700,
-                                    color: const Color(0xFF1A1B23),
+                                    color: context.themed(
+                                      const Color(0xFF1A1B23),
+                                      AppDarkColors.textPrimary,
+                                    ),
                                     height: 24 / 16,
                                   ),
                                 ),
@@ -695,8 +802,14 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                                   fontSize: 13,
                                   fontWeight: FontWeight.w500,
                                   color: isUnread
-                                      ? const Color(0xFF0037B1)
-                                      : const Color(0xFF747686),
+                                      ? context.themed(
+                                          const Color(0xFF0037B1),
+                                          AppDarkColors.primaryForeground,
+                                        )
+                                      : context.themed(
+                                          const Color(0xFF747686),
+                                          AppDarkColors.textMuted,
+                                        ),
                                   height: 16 / 12,
                                 ),
                               ),
@@ -740,8 +853,14 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                                   ? FontWeight.w600
                                   : FontWeight.w400,
                               color: isUnread
-                                  ? const Color(0xFF1A1B23)
-                                  : const Color(0xFF434655),
+                                  ? context.themed(
+                                      const Color(0xFF1A1B23),
+                                      AppDarkColors.textPrimary,
+                                    )
+                                  : context.themed(
+                                      const Color(0xFF434655),
+                                      AppDarkColors.textSecondary,
+                                    ),
                               height: 20 / 14,
                             ),
                           ),
@@ -767,9 +886,18 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
         width: 48,
         height: 48,
         decoration: BoxDecoration(
-          color: const Color(0xFFE8E7F3),
+          color: context.themed(
+            const Color(0xFFE8E7F3),
+            AppDarkColors.surfaceSecondary,
+          ),
           shape: BoxShape.circle,
-          border: Border.all(color: const Color(0x4DE2E1ED), width: 1),
+          border: Border.all(
+            color: context.themed(
+              const Color(0x4DE2E1ED),
+              AppDarkColors.border,
+            ),
+            width: 1,
+          ),
           boxShadow: const [
             BoxShadow(
               color: Color(0x0D000000),
@@ -779,7 +907,17 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
           ],
         ),
         alignment: Alignment.center,
-        child: SvgPicture.asset(_svgSupportHeadset, width: 20, height: 18),
+        child: SvgPicture.asset(
+          _svgSupportHeadset,
+          width: 20,
+          height: 18,
+          colorFilter: context.isDarkMode
+              ? const ColorFilter.mode(
+                  AppDarkColors.textPrimary,
+                  BlendMode.srcIn,
+                )
+              : null,
+        ),
       );
     }
 
@@ -787,14 +925,20 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
       return Container(
         width: 48,
         height: 48,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Color(0xFFE0E7FF),
+          color: context.themed(
+            const Color(0xFFE0E7FF),
+            AppDarkColors.primaryTonal,
+          ),
         ),
         alignment: Alignment.center,
-        child: const Icon(
+        child: Icon(
           Icons.person_rounded,
-          color: Color(0xFF4338CA),
+          color: context.themed(
+            const Color(0xFF4338CA),
+            AppDarkColors.primaryForeground,
+          ),
           size: 26,
         ),
       );
@@ -810,9 +954,12 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
           Container(
             width: 48,
             height: 48,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Color(0xFFE2E1ED),
+              color: context.themed(
+                const Color(0xFFE2E1ED),
+                AppDarkColors.surfaceSecondary,
+              ),
             ),
             child: ClipOval(
               child: Image.asset(
@@ -828,7 +975,10 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                     style: GoogleFonts.hankenGrotesk(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF0037B1),
+                      color: context.themed(
+                        const Color(0xFF0037B1),
+                        AppDarkColors.primaryForeground,
+                      ),
                     ),
                   ),
                 ),
@@ -844,7 +994,10 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
               decoration: BoxDecoration(
                 color: const Color(0xFF22D3EE),
                 shape: BoxShape.circle,
-                border: Border.all(color: Colors.white, width: 2),
+                border: Border.all(
+                  color: context.themed(Colors.white, AppDarkColors.surface),
+                  width: 2,
+                ),
               ),
               alignment: Alignment.center,
               child: SvgPicture.asset(_svgBadgeMic, width: 7, height: 9.5),
@@ -863,8 +1016,18 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
-            color: const Color(0xFAF8FFFD),
-            border: const Border(top: BorderSide(color: Color(0x1F000000))),
+            color: context.themed(
+              const Color(0xFAF8FFFD),
+              AppDarkColors.navBackground,
+            ),
+            border: Border(
+              top: BorderSide(
+                color: context.themed(
+                  const Color(0x1F000000),
+                  AppDarkColors.border,
+                ),
+              ),
+            ),
             boxShadow: const [
               BoxShadow(
                 color: Color(0x0A000000),
@@ -879,21 +1042,39 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.themed(
+                      Colors.white,
+                      AppDarkColors.surfaceSecondary,
+                    ),
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFFD4D4D8)),
+                    border: Border.all(
+                      color: context.themed(
+                        const Color(0xFFD4D4D8),
+                        AppDarkColors.border,
+                      ),
+                    ),
                   ),
                   child: TextField(
                     controller: _replyController,
                     minLines: 1,
                     maxLines: 3,
+                    style: GoogleFonts.hankenGrotesk(
+                      fontSize: 14,
+                      color: context.themed(
+                        const Color(0xFF1A1B23),
+                        AppDarkColors.textPrimary,
+                      ),
+                    ),
                     decoration: InputDecoration(
                       hintText: state.data.activeTeacher != null
                           ? 'Message ${state.data.activeTeacher!.fullName}...'
                           : 'Type a message to instructor...',
                       hintStyle: GoogleFonts.hankenGrotesk(
                         fontSize: 14,
-                        color: const Color(0xFF9E9E9E),
+                        color: context.themed(
+                          const Color(0xFF9E9E9E),
+                          AppDarkColors.textMuted,
+                        ),
                       ),
                       border: InputBorder.none,
                       contentPadding: const EdgeInsets.symmetric(vertical: 10),
@@ -929,7 +1110,10 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text('Failed to send: $e'),
-                              backgroundColor: const Color(0xFFBA1A1A),
+                              backgroundColor: context.themed(
+                                const Color(0xFFBA1A1A),
+                                AppDarkColors.error,
+                              ),
                               duration: const Duration(seconds: 3),
                               behavior: SnackBarBehavior.floating,
                             ),
@@ -940,8 +1124,11 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
                 child: Container(
                   width: 44,
                   height: 44,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF0037B1),
+                  decoration: BoxDecoration(
+                    color: context.themed(
+                      const Color(0xFF0037B1),
+                      AppDarkColors.primary,
+                    ),
                     shape: BoxShape.circle,
                   ),
                   alignment: Alignment.center,
@@ -975,14 +1162,27 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
       child: Center(
         child: Column(
           children: [
-            SvgPicture.asset(_svgAllCaughtUp, width: 36, height: 36),
+            SvgPicture.asset(
+              _svgAllCaughtUp,
+              width: 36,
+              height: 36,
+              colorFilter: context.isDarkMode
+                  ? const ColorFilter.mode(
+                      AppDarkColors.textMuted,
+                      BlendMode.srcIn,
+                    )
+                  : null,
+            ),
             const SizedBox(height: 8),
             Text(
               'You\'re all caught up!',
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 15,
                 fontWeight: FontWeight.w500,
-                color: const Color(0xFF747686),
+                color: context.themed(
+                  const Color(0xFF747686),
+                  AppDarkColors.textMuted,
+                ),
                 letterSpacing: 0.1,
                 height: 20 / 14,
               ),
@@ -999,13 +1199,16 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
         child: Container(
-          decoration: const BoxDecoration(
-            color: Color(0xCCFAF8FF),
-            borderRadius: BorderRadius.only(
+          decoration: BoxDecoration(
+            color: context.themed(
+              const Color(0xCCFAF8FF),
+              AppDarkColors.navBackground,
+            ),
+            borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(24),
               topRight: Radius.circular(24),
             ),
-            boxShadow: [
+            boxShadow: const [
               BoxShadow(
                 color: Color(0x0A000000),
                 blurRadius: 20,
@@ -1058,12 +1261,19 @@ class _ParentMessagesScreenState extends ConsumerState<ParentMessagesScreen> {
     required bool isActive,
     required VoidCallback onTap,
   }) {
-    final color = isActive ? const Color(0xFF0037B1) : const Color(0xFF434655);
+    final color = isActive
+        ? context.themed(const Color(0xFF0037B1), AppDarkColors.navActive)
+        : context.themed(
+            const Color(0xFF434655),
+            AppDarkColors.navInactive,
+          );
 
     return Expanded(
       child: InkWell(
         onTap: onTap,
-        splashColor: const Color(0xFF0037B1).withValues(alpha: 0.08),
+        splashColor: context
+            .themed(const Color(0xFF0037B1), AppDarkColors.primary)
+            .withValues(alpha: 0.08),
         highlightColor: Colors.transparent,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

@@ -93,29 +93,33 @@ class CoreRouterPlaceholderScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.foundation_outlined,
                 size: 48,
-                color: AppColors.primary,
+                color: context.appColors.brandForeground,
               ),
               const SizedBox(height: 16),
               Text(
                 title,
-                style: AppTypography.titleMedium,
+                style: AppTypography.titleMedium.copyWith(
+                  color: context.appColors.textPrimary,
+                ),
                 textAlign: TextAlign.center,
               ),
               if (subtitle != null) ...[
                 const SizedBox(height: 8),
                 Text(
                   subtitle!,
-                  style: AppTypography.bodySmall,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: context.appColors.textMuted,
+                  ),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -271,8 +275,28 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutePaths.login,
         name: AppRouteNames.login,
-        pageBuilder: (context, state) =>
-            _cupertinoPage(state, const LoginScreen()),
+        pageBuilder: (context, state) {
+          if (state.extra == 'onboarding_fade') {
+            return CustomTransitionPage<void>(
+              key: state.pageKey,
+              name: state.name ?? state.path,
+              transitionDuration: const Duration(milliseconds: 550),
+              reverseTransitionDuration: const Duration(milliseconds: 300),
+              child: const LoginScreen(),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                return FadeTransition(
+                  opacity: CurvedAnimation(
+                    parent: animation,
+                    curve: Curves.easeInOut,
+                  ),
+                  child: child,
+                );
+              },
+            );
+          }
+          return _cupertinoPage(state, const LoginScreen());
+        },
       ),
 
       // 2b. Password Setup Route (Screen B)

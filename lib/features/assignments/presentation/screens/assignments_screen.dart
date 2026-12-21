@@ -14,6 +14,7 @@ import '../widgets/assignment_card.dart';
 import '../widgets/assignments_skeleton.dart';
 import '../widgets/competitions_banner.dart';
 import '../../../../core/router/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_refresh_indicator.dart';
 
 /// SCR-18 My Assignments Screen (Figma Node 76:1943 "Assignments").
@@ -131,16 +132,19 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
           // linear-gradient(134.58deg, #F3E8FF 0%, #E0F2FE 50%, #FFFFFF 100%)
           Positioned.fill(
             child: Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  begin: Alignment(-0.7, -0.7),
-                  end: Alignment(0.7, 0.7),
-                  colors: [
-                    Color(0xFFF3E8FF), // 0%
-                    Color(0xFFE0F2FE), // 50%
-                    Color(0xFFFFFFFF), // 100%
-                  ],
-                  stops: [0.0, 0.5, 1.0],
+                  begin: const Alignment(-0.7, -0.7),
+                  end: const Alignment(0.7, 0.7),
+                  colors: context.themedColors(
+                    const [
+                      Color(0xFFF3E8FF), // 0%
+                      Color(0xFFE0F2FE), // 50%
+                      Color(0xFFFFFFFF), // 100%
+                    ],
+                    AppDarkColors.canvasGradient,
+                  ),
+                  stops: const [0.0, 0.5, 1.0],
                 ),
               ),
             ),
@@ -237,9 +241,12 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
           // Left: Menu Hamburger Button (Node 76:1968)
           IconButton(
             key: const Key('assignments_menu_button'),
-            icon: const Icon(
+            icon: Icon(
               Icons.menu_rounded,
-              color: Color(0xFF191C1E),
+              color: context.themed(
+                const Color(0xFF191C1E),
+                AppDarkColors.textPrimary,
+              ),
               size: 24,
             ),
             onPressed: () {
@@ -254,7 +261,10 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
             style: GoogleFonts.hankenGrotesk(
               fontSize: 25.5,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF191C1E),
+              color: context.themed(
+                const Color(0xFF191C1E),
+                AppDarkColors.textPrimary,
+              ),
               height: 32 / 24,
             ),
           ),
@@ -262,9 +272,12 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
           // Right: Notification Bell Button (matched to Home)
           IconButton(
             key: const Key('assignments_notifications_button'),
-            icon: const Icon(
+            icon: Icon(
               Icons.notifications_none_rounded,
-              color: Color(0xFF1E4ED8),
+              color: context.themed(
+                const Color(0xFF1E4ED8),
+                AppDarkColors.primaryForeground,
+              ),
               size: 24,
             ),
             onPressed: () => context.push(AppRoutePaths.notifications),
@@ -307,11 +320,22 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
                   vertical: 10,
                 ),
                 decoration: BoxDecoration(
-                  color: isSelected ? const Color(0xFF0037B1) : Colors.white,
+                  color: isSelected
+                      ? context.themed(
+                          const Color(0xFF0037B1),
+                          AppDarkColors.primary,
+                        )
+                      : context.themed(Colors.white, AppDarkColors.surface),
                   borderRadius: BorderRadius.circular(9999),
                   border: isSelected
                       ? null
-                      : Border.all(color: const Color(0xFFC4C5D7), width: 1),
+                      : Border.all(
+                          color: context.themed(
+                            const Color(0xFFC4C5D7),
+                            AppDarkColors.border,
+                          ),
+                          width: 1,
+                        ),
                   boxShadow: isSelected
                       ? const [
                           BoxShadow(
@@ -337,7 +361,10 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
                       fontWeight: FontWeight.w500,
                       color: isSelected
                           ? Colors.white
-                          : const Color(0xFF434655),
+                          : context.themed(
+                              const Color(0xFF434655),
+                              AppDarkColors.textSecondary,
+                            ),
                       letterSpacing: 0.1,
                       height: 20 / 14,
                     ),
@@ -370,8 +397,11 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.themed(Colors.white, AppDarkColors.surface),
           borderRadius: BorderRadius.circular(16),
+          border: context.isDarkMode
+              ? Border.all(color: AppDarkColors.border)
+              : null,
           boxShadow: const [
             BoxShadow(
               color: Color(0x0A000000),
@@ -382,10 +412,13 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
         ),
         child: Column(
           children: [
-            const Icon(
+            Icon(
               Icons.error_outline_rounded,
               size: 48,
-              color: Color(0xFFBA1A1A),
+              color: context.themed(
+                const Color(0xFFBA1A1A),
+                AppDarkColors.error,
+              ),
             ),
             const SizedBox(height: 12),
             Text(
@@ -393,7 +426,10 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFF1A1B23),
+                color: context.themed(
+                  const Color(0xFF1A1B23),
+                  AppDarkColors.textPrimary,
+                ),
               ),
             ),
             const SizedBox(height: 6),
@@ -402,7 +438,10 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
               textAlign: TextAlign.center,
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 14,
-                color: const Color(0xFF747686),
+                color: context.themed(
+                  const Color(0xFF747686),
+                  AppDarkColors.textMuted,
+                ),
                 height: 1.4,
               ),
             ),
@@ -413,7 +452,10 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
                 key: const Key('assignments_retry_button'),
                 onPressed: _retry,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0037B1),
+                  backgroundColor: context.themed(
+                    const Color(0xFF0037B1),
+                    AppDarkColors.primary,
+                  ),
                   foregroundColor: Colors.white,
                   elevation: 1,
                   shape: RoundedRectangleBorder(
@@ -453,8 +495,11 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
         width: double.infinity,
         padding: const EdgeInsets.all(32),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.themed(Colors.white, AppDarkColors.surface),
           borderRadius: BorderRadius.circular(16),
+          border: context.isDarkMode
+              ? Border.all(color: AppDarkColors.border)
+              : null,
           boxShadow: const [
             BoxShadow(
               color: Color(0x0A000000),
@@ -465,10 +510,13 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
         ),
         child: Column(
           children: [
-            const Icon(
+            Icon(
               Icons.assignment_turned_in_outlined,
               size: 48,
-              color: Color(0xFF747686),
+              color: context.themed(
+                const Color(0xFF747686),
+                AppDarkColors.textMuted,
+              ),
             ),
             const SizedBox(height: 12),
             Text(
@@ -476,7 +524,10 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFF1A1B23),
+                color: context.themed(
+                  const Color(0xFF1A1B23),
+                  AppDarkColors.textPrimary,
+                ),
               ),
             ),
             const SizedBox(height: 4),
@@ -484,7 +535,10 @@ class _AssignmentsScreenState extends ConsumerState<AssignmentsScreen> {
               'There are no assignments in this category.',
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 14,
-                color: const Color(0xFF747686),
+                color: context.themed(
+                  const Color(0xFF747686),
+                  AppDarkColors.textMuted,
+                ),
               ),
             ),
           ],

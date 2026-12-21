@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/router/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_refresh_indicator.dart';
 import '../../../auth/data/repositories/auth_repository_impl.dart';
 import '../../domain/entities/demo_booking_entity.dart';
@@ -212,16 +213,19 @@ class _DemoWaitingForAdminScreenState
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color(0xFFF3E8FF), // rgb(243, 232, 255)
-              Color(0xFFE0F2FE), // rgb(224, 242, 254)
-              Color(0xFFFFFFFF), // rgb(255, 255, 255)
-            ],
-            stops: [0.0, 0.5, 1.0],
+            colors: context.themedColors(
+              const [
+                Color(0xFFF3E8FF), // rgb(243, 232, 255)
+                Color(0xFFE0F2FE), // rgb(224, 242, 254)
+                Color(0xFFFFFFFF), // rgb(255, 255, 255)
+              ],
+              AppDarkColors.canvasGradient,
+            ),
+            stops: const [0.0, 0.5, 1.0],
           ),
         ),
         child: SafeArea(
@@ -286,10 +290,13 @@ class _DemoWaitingForAdminScreenState
         children: [
           IconButton(
             key: const Key('waiting_admin_back_button'),
-            icon: const Icon(
+            icon: Icon(
               Icons.arrow_back_ios_new,
               size: 20,
-              color: Color(0xFF191C1E),
+              color: context.themed(
+                const Color(0xFF191C1E),
+                AppDarkColors.textPrimary,
+              ),
             ),
             onPressed: () {
               if (context.canPop()) {
@@ -306,16 +313,22 @@ class _DemoWaitingForAdminScreenState
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF191C1E),
+                color: context.themed(
+                  const Color(0xFF191C1E),
+                  AppDarkColors.textPrimary,
+                ),
               ),
             ),
           ),
           IconButton(
             key: const Key('waiting_admin_refresh_button'),
-            icon: const Icon(
+            icon: Icon(
               Icons.refresh_rounded,
               size: 22,
-              color: Color(0xFF1E4ED8),
+              color: context.themed(
+                const Color(0xFF1E4ED8),
+                AppDarkColors.primaryForeground,
+              ),
             ),
             onPressed: _initializeScreenData,
           ),
@@ -332,10 +345,16 @@ class _DemoWaitingForAdminScreenState
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xE6FFFFFF),
+        color: context.themed(
+          const Color(0xE6FFFFFF),
+          AppDarkColors.surface.withValues(alpha: 0.94),
+        ),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: const Color(0x80FFFFFF),
+          color: context.themed(
+            const Color(0x80FFFFFF),
+            AppDarkColors.border,
+          ),
           width: 1.5,
         ),
         boxShadow: const [
@@ -363,13 +382,25 @@ class _DemoWaitingForAdminScreenState
                   ),
                   decoration: BoxDecoration(
                     color: _isEnrollmentApproved
-                        ? const Color(0xFFDCFCE7) // green-100
-                        : const Color(0xFFEFF6FF), // blue-50
+                        ? context.themed(
+                            const Color(0xFFDCFCE7), // green-100
+                            AppDarkColors.successBg,
+                          )
+                        : context.themed(
+                            const Color(0xFFEFF6FF), // blue-50
+                            AppDarkColors.infoBg,
+                          ),
                     borderRadius: BorderRadius.circular(999),
                     border: Border.all(
                       color: _isEnrollmentApproved
-                          ? const Color(0xFF86EFAC)
-                          : const Color(0xFFBFDBFE),
+                          ? context.themed(
+                              const Color(0xFF86EFAC),
+                              const Color(0x4D10B981),
+                            )
+                          : context.themed(
+                              const Color(0xFFBFDBFE),
+                              const Color(0x4D3B82F6),
+                            ),
                     ),
                   ),
                   child: Row(
@@ -381,8 +412,14 @@ class _DemoWaitingForAdminScreenState
                             : Icons.hourglass_top_rounded,
                         size: 15,
                         color: _isEnrollmentApproved
-                            ? const Color(0xFF166534)
-                            : const Color(0xFF1E4ED8),
+                            ? context.themed(
+                                const Color(0xFF166534),
+                                AppDarkColors.success,
+                              )
+                            : context.themed(
+                                const Color(0xFF1E4ED8),
+                                AppDarkColors.primaryForeground,
+                              ),
                       ),
                       const SizedBox(width: 6),
                       Flexible(
@@ -397,8 +434,14 @@ class _DemoWaitingForAdminScreenState
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: _isEnrollmentApproved
-                                ? const Color(0xFF166534)
-                                : const Color(0xFF1E4ED8),
+                                ? context.themed(
+                                    const Color(0xFF166534),
+                                    AppDarkColors.success,
+                                  )
+                                : context.themed(
+                                    const Color(0xFF1E4ED8),
+                                    AppDarkColors.primaryForeground,
+                                  ),
                           ),
                         ),
                       ),
@@ -415,8 +458,14 @@ class _DemoWaitingForAdminScreenState
                   height: 72,
                   decoration: BoxDecoration(
                     color: _isEnrollmentApproved
-                        ? const Color(0xFFDCFCE7)
-                        : const Color(0xFFEEF2FF),
+                        ? context.themed(
+                            const Color(0xFFDCFCE7),
+                            AppDarkColors.successBg,
+                          )
+                        : context.themed(
+                            const Color(0xFFEEF2FF),
+                            AppDarkColors.infoBg,
+                          ),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -425,8 +474,14 @@ class _DemoWaitingForAdminScreenState
                         : Icons.assignment_turned_in_rounded,
                     size: 38,
                     color: _isEnrollmentApproved
-                        ? const Color(0xFF15803D)
-                        : const Color(0xFF1E4ED8),
+                        ? context.themed(
+                            const Color(0xFF15803D),
+                            AppDarkColors.success,
+                          )
+                        : context.themed(
+                            const Color(0xFF1E4ED8),
+                            AppDarkColors.primaryForeground,
+                          ),
                   ),
                 ),
               ),
@@ -444,7 +499,10 @@ class _DemoWaitingForAdminScreenState
                   style: GoogleFonts.hankenGrotesk(
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF1A1B23),
+                    color: context.themed(
+                      const Color(0xFF1A1B23),
+                      AppDarkColors.textPrimary,
+                    ),
                   ),
                 ),
               ),
@@ -462,12 +520,20 @@ class _DemoWaitingForAdminScreenState
                   fontSize: 14,
                   height: 1.5,
                   fontWeight: FontWeight.w400,
-                  color: const Color(0xFF434655),
+                  color: context.themed(
+                    const Color(0xFF434655),
+                    AppDarkColors.textSecondary,
+                  ),
                 ),
               ),
               const SizedBox(height: 24),
 
-              const Divider(color: Color(0xFFE2E8F0)),
+              Divider(
+                color: context.themed(
+                  const Color(0xFFE2E8F0),
+                  AppDarkColors.border,
+                ),
+              ),
               const SizedBox(height: 16),
 
               // Details List
@@ -551,7 +617,13 @@ class _DemoWaitingForAdminScreenState
                   key: const Key('waiting_admin_dashboard_secondary_button'),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 48),
-                    side: const BorderSide(color: Color(0xFF1E4ED8), width: 1.5),
+                    side: BorderSide(
+                      color: context.themed(
+                        const Color(0xFF1E4ED8),
+                        AppDarkColors.primaryForeground,
+                      ),
+                      width: 1.5,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -564,7 +636,10 @@ class _DemoWaitingForAdminScreenState
                     style: GoogleFonts.hankenGrotesk(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF1E4ED8),
+                      color: context.themed(
+                        const Color(0xFF1E4ED8),
+                        AppDarkColors.primaryForeground,
+                      ),
                     ),
                   ),
                 ),
@@ -573,23 +648,35 @@ class _DemoWaitingForAdminScreenState
                   key: const Key('waiting_admin_check_status_button'),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 50),
-                    side: const BorderSide(color: Color(0xFF1E4ED8), width: 1.5),
+                    side: BorderSide(
+                      color: context.themed(
+                        const Color(0xFF1E4ED8),
+                        AppDarkColors.primaryForeground,
+                      ),
+                      width: 1.5,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   onPressed: _initializeScreenData,
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.sync_rounded,
                     size: 20,
-                    color: Color(0xFF1E4ED8),
+                    color: context.themed(
+                      const Color(0xFF1E4ED8),
+                      AppDarkColors.primaryForeground,
+                    ),
                   ),
                   label: Text(
                     'Check Status',
                     style: GoogleFonts.hankenGrotesk(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF1E4ED8),
+                      color: context.themed(
+                        const Color(0xFF1E4ED8),
+                        AppDarkColors.primaryForeground,
+                      ),
                     ),
                   ),
                 ),
@@ -604,7 +691,10 @@ class _DemoWaitingForAdminScreenState
                     style: GoogleFonts.hankenGrotesk(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF747686),
+                      color: context.themed(
+                        const Color(0xFF747686),
+                        AppDarkColors.textSecondary,
+                      ),
                     ),
                   ),
                 ),
@@ -627,10 +717,20 @@ class _DemoWaitingForAdminScreenState
         Container(
           padding: const EdgeInsets.all(7),
           decoration: BoxDecoration(
-            color: const Color(0xFFF1F5F9),
+            color: context.themed(
+              const Color(0xFFF1F5F9),
+              AppDarkColors.surfaceSecondary,
+            ),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(icon, size: 18, color: const Color(0xFF64748B)),
+          child: Icon(
+            icon,
+            size: 18,
+            color: context.themed(
+              const Color(0xFF64748B),
+              AppDarkColors.textMuted,
+            ),
+          ),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -643,7 +743,10 @@ class _DemoWaitingForAdminScreenState
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.5,
-                  color: const Color(0xFF64748B),
+                  color: context.themed(
+                    const Color(0xFF64748B),
+                    AppDarkColors.textMuted,
+                  ),
                 ),
               ),
               const SizedBox(height: 3),
@@ -652,7 +755,10 @@ class _DemoWaitingForAdminScreenState
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFF1E293B),
+                  color: context.themed(
+                    const Color(0xFF1E293B),
+                    AppDarkColors.textPrimary,
+                  ),
                 ),
               ),
             ],
@@ -666,16 +772,18 @@ class _DemoWaitingForAdminScreenState
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFFCA5A5)),
+        border: Border.all(
+          color: context.themed(const Color(0xFFFCA5A5), AppDarkColors.error),
+        ),
       ),
       child: Column(
         children: [
-          const Icon(
+          Icon(
             Icons.error_outline_rounded,
             size: 44,
-            color: Color(0xFFDC2626),
+            color: context.themed(const Color(0xFFDC2626), AppDarkColors.error),
           ),
           const SizedBox(height: 16),
           Text(
@@ -683,7 +791,10 @@ class _DemoWaitingForAdminScreenState
             textAlign: TextAlign.center,
             style: GoogleFonts.hankenGrotesk(
               fontSize: 14,
-              color: const Color(0xFF1F2937),
+              color: context.themed(
+                const Color(0xFF1F2937),
+                AppDarkColors.textPrimary,
+              ),
             ),
           ),
           const SizedBox(height: 20),

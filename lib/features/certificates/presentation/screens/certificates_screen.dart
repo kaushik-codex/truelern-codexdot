@@ -105,14 +105,17 @@ class _ParentCertificatesScreenState
       child: Scaffold(
         key: _scaffoldKey,
       drawer: const ParentHamburgerDrawer(),
-      backgroundColor: Colors.white,
+      backgroundColor: context.themed(Colors.white, AppDarkColors.background),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment(-0.7, -0.7),
-            end: Alignment(0.7, 0.7),
-            colors: AppColors.canvasGradient,
-            stops: [0.0, 0.5, 1.0],
+            begin: const Alignment(-0.7, -0.7),
+            end: const Alignment(0.7, 0.7),
+            colors: context.themedColors(
+              AppColors.canvasGradient,
+              AppDarkColors.canvasGradient,
+            ),
+            stops: const [0.0, 0.5, 1.0],
           ),
         ),
         child: SafeArea(
@@ -202,9 +205,12 @@ class _ParentCertificatesScreenState
           canPop
               ? IconButton(
                   key: const Key('certificates_back_button'),
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.arrow_back_ios_new,
-                    color: Color(0xFF191C1E),
+                    color: context.themed(
+                      const Color(0xFF191C1E),
+                      AppDarkColors.textPrimary,
+                    ),
                     size: 20,
                   ),
                   onPressed: () => context.pop(),
@@ -212,9 +218,12 @@ class _ParentCertificatesScreenState
                 )
               : IconButton(
                   key: const Key('certificates_drawer_button'),
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.menu_rounded,
-                    color: Color(0xFF191C1E),
+                    color: context.themed(
+                      const Color(0xFF191C1E),
+                      AppDarkColors.textPrimary,
+                    ),
                     size: 24,
                   ),
                   onPressed: () => _scaffoldKey.currentState?.openDrawer(),
@@ -227,16 +236,22 @@ class _ParentCertificatesScreenState
             style: GoogleFonts.hankenGrotesk(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF191C1E),
+              color: context.themed(
+                const Color(0xFF191C1E),
+                AppDarkColors.textPrimary,
+              ),
             ),
           ),
 
           // Right: Notification Bell (matched to Dashboard)
           IconButton(
             key: const Key('certificates_notifications_button'),
-            icon: const Icon(
+            icon: Icon(
               Icons.notifications_none_rounded,
-              color: Color(0xFF1E4ED8),
+              color: context.themed(
+                const Color(0xFF1E4ED8),
+                AppDarkColors.primaryForeground,
+              ),
               size: 24,
             ),
             onPressed: () => context.push(AppRoutePaths.notifications),
@@ -258,7 +273,10 @@ class _ParentCertificatesScreenState
           style: GoogleFonts.hankenGrotesk(
             fontSize: 18,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFF1A1B23),
+            color: context.themed(
+              const Color(0xFF1A1B23),
+              AppDarkColors.textPrimary,
+            ),
           ),
         ),
         const SizedBox(height: 4),
@@ -267,7 +285,10 @@ class _ParentCertificatesScreenState
           style: GoogleFonts.hankenGrotesk(
             fontSize: 13,
             fontWeight: FontWeight.w400,
-            color: const Color(0xFF64748B),
+            color: context.themed(
+              const Color(0xFF64748B),
+              AppDarkColors.textMuted,
+            ),
             height: 1.4,
           ),
         ),
@@ -323,9 +344,12 @@ class _ParentCertificatesScreenState
     return Container(
       key: Key('certificate_card_${cert.certificateId}'),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
+        border: Border.all(
+          color: context.themed(const Color(0xFFE2E8F0), AppDarkColors.border),
+          width: 1,
+        ),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0A000000),
@@ -362,16 +386,25 @@ class _ParentCertificatesScreenState
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
+                        color: context.themed(
+                          const Color(0xFFEFF6FF),
+                          AppDarkColors.infoBg,
+                        ),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: const Color(0xFFBFDBFE),
+                          color: context.themed(
+                            const Color(0xFFBFDBFE),
+                            AppDarkColors.primary.withValues(alpha: 0.4),
+                          ),
                           width: 1,
                         ),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.workspace_premium_rounded,
-                        color: Color(0xFF0037B1),
+                        color: context.themed(
+                          const Color(0xFF0037B1),
+                          AppDarkColors.primaryForeground,
+                        ),
                         size: 26,
                       ),
                     ),
@@ -384,13 +417,25 @@ class _ParentCertificatesScreenState
                       ),
                       decoration: BoxDecoration(
                         color: cert.status.toLowerCase() == 'issued'
-                            ? const Color(0xFFDCFCE7)
-                            : const Color(0xFFFEF3C7),
+                            ? context.themed(
+                                const Color(0xFFDCFCE7),
+                                AppDarkColors.successBg,
+                              )
+                            : context.themed(
+                                const Color(0xFFFEF3C7),
+                                AppDarkColors.warningBg,
+                              ),
                         borderRadius: BorderRadius.circular(9999),
                         border: Border.all(
                           color: cert.status.toLowerCase() == 'issued'
-                              ? const Color(0xFF86EFAC)
-                              : const Color(0xFFFDE68A),
+                              ? context.themed(
+                                  const Color(0xFF86EFAC),
+                                  AppDarkColors.success.withValues(alpha: 0.4),
+                                )
+                              : context.themed(
+                                  const Color(0xFFFDE68A),
+                                  AppDarkColors.warning.withValues(alpha: 0.4),
+                                ),
                           width: 0.8,
                         ),
                       ),
@@ -403,8 +448,14 @@ class _ParentCertificatesScreenState
                                 : Icons.schedule_rounded,
                             size: 13,
                             color: cert.status.toLowerCase() == 'issued'
-                                ? const Color(0xFF166534)
-                                : const Color(0xFF92400E),
+                                ? context.themed(
+                                    const Color(0xFF166534),
+                                    AppDarkColors.success,
+                                  )
+                                : context.themed(
+                                    const Color(0xFF92400E),
+                                    AppDarkColors.warning,
+                                  ),
                           ),
                           const SizedBox(width: 4),
                           Text(
@@ -413,8 +464,14 @@ class _ParentCertificatesScreenState
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
                               color: cert.status.toLowerCase() == 'issued'
-                                  ? const Color(0xFF166534)
-                                  : const Color(0xFF92400E),
+                                  ? context.themed(
+                                      const Color(0xFF166534),
+                                      AppDarkColors.success,
+                                    )
+                                  : context.themed(
+                                      const Color(0xFF92400E),
+                                      AppDarkColors.warning,
+                                    ),
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -432,7 +489,10 @@ class _ParentCertificatesScreenState
                   style: GoogleFonts.hankenGrotesk(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF0F172A),
+                    color: context.themed(
+                      const Color(0xFF0F172A),
+                      AppDarkColors.textPrimary,
+                    ),
                   ),
                 ),
 
@@ -445,19 +505,30 @@ class _ParentCertificatesScreenState
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: context.themed(
+                      const Color(0xFFF8FAFC),
+                      AppDarkColors.surfaceSecondary,
+                    ),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(
+                      color: context.themed(
+                        const Color(0xFFE2E8F0),
+                        AppDarkColors.border,
+                      ),
+                    ),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.verified_outlined,
                             size: 15,
-                            color: Color(0xFF0037B1),
+                            color: context.themed(
+                              const Color(0xFF0037B1),
+                              AppDarkColors.primaryForeground,
+                            ),
                           ),
                           const SizedBox(width: 6),
                           Text(
@@ -465,17 +536,23 @@ class _ParentCertificatesScreenState
                             style: GoogleFonts.hankenGrotesk(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
-                              color: const Color(0xFF334155),
+                              color: context.themed(
+                                const Color(0xFF334155),
+                                AppDarkColors.textPrimary,
+                              ),
                             ),
                           ),
                         ],
                       ),
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.calendar_today_rounded,
                             size: 13,
-                            color: Color(0xFF64748B),
+                            color: context.themed(
+                              const Color(0xFF64748B),
+                              AppDarkColors.textMuted,
+                            ),
                           ),
                           const SizedBox(width: 5),
                           Text(
@@ -483,7 +560,10 @@ class _ParentCertificatesScreenState
                             style: GoogleFonts.hankenGrotesk(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
-                              color: const Color(0xFF64748B),
+                              color: context.themed(
+                                const Color(0xFF64748B),
+                                AppDarkColors.textMuted,
+                              ),
                             ),
                           ),
                         ],
@@ -509,7 +589,10 @@ class _ParentCertificatesScreenState
                             ),
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF0037B1),
+                            backgroundColor: context.themed(
+                              const Color(0xFF0037B1),
+                              AppDarkColors.primary,
+                            ),
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             shape: RoundedRectangleBorder(
@@ -530,21 +613,32 @@ class _ParentCertificatesScreenState
                         )
                       : OutlinedButton.icon(
                           key: Key('btn_view_details_${cert.certificateId}'),
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.visibility_outlined,
                             size: 18,
-                            color: Color(0xFF0037B1),
+                            color: context.themed(
+                              const Color(0xFF0037B1),
+                              AppDarkColors.primaryForeground,
+                            ),
                           ),
                           label: Text(
                             'View Certificate Details',
                             style: GoogleFonts.hankenGrotesk(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: const Color(0xFF0037B1),
+                              color: context.themed(
+                                const Color(0xFF0037B1),
+                                AppDarkColors.primaryForeground,
+                              ),
                             ),
                           ),
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: Color(0xFF0037B1)),
+                            side: BorderSide(
+                              color: context.themed(
+                                const Color(0xFF0037B1),
+                                AppDarkColors.primaryForeground,
+                              ),
+                            ),
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
@@ -581,9 +675,9 @@ class _ParentCertificatesScreenState
       backgroundColor: Colors.transparent,
       builder: (modalContext) {
         return Container(
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          decoration: BoxDecoration(
+            color: modalContext.themed(Colors.white, AppDarkColors.surface),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           ),
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
           child: Column(
@@ -596,7 +690,10 @@ class _ParentCertificatesScreenState
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE2E8F0),
+                    color: modalContext.themed(
+                      const Color(0xFFE2E8F0),
+                      AppDarkColors.borderMedium,
+                    ),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -610,12 +707,18 @@ class _ParentCertificatesScreenState
                     width: 48,
                     height: 48,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF6FF),
+                      color: modalContext.themed(
+                        const Color(0xFFEFF6FF),
+                        AppDarkColors.infoBg,
+                      ),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.military_tech_rounded,
-                      color: Color(0xFF0037B1),
+                      color: modalContext.themed(
+                        const Color(0xFF0037B1),
+                        AppDarkColors.primaryForeground,
+                      ),
                       size: 28,
                     ),
                   ),
@@ -629,7 +732,10 @@ class _ParentCertificatesScreenState
                           style: GoogleFonts.hankenGrotesk(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xFF0F172A),
+                            color: modalContext.themed(
+                              const Color(0xFF0F172A),
+                              AppDarkColors.textPrimary,
+                            ),
                           ),
                         ),
                         Text(
@@ -637,7 +743,10 @@ class _ParentCertificatesScreenState
                           style: GoogleFonts.hankenGrotesk(
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
-                            color: const Color(0xFF059669),
+                            color: modalContext.themed(
+                              const Color(0xFF059669),
+                              AppDarkColors.success,
+                            ),
                           ),
                         ),
                       ],
@@ -647,7 +756,13 @@ class _ParentCertificatesScreenState
               ),
 
               const SizedBox(height: 20),
-              const Divider(color: Color(0xFFF1F5F9), height: 1),
+              Divider(
+                color: modalContext.themed(
+                  const Color(0xFFF1F5F9),
+                  AppDarkColors.border,
+                ),
+                height: 1,
+              ),
               const SizedBox(height: 16),
 
               // Detail Key-Value Rows
@@ -669,17 +784,28 @@ class _ParentCertificatesScreenState
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: modalContext.themed(
+                    const Color(0xFFF8FAFC),
+                    AppDarkColors.surfaceSecondary,
+                  ),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(
+                    color: modalContext.themed(
+                      const Color(0xFFE2E8F0),
+                      AppDarkColors.border,
+                    ),
+                  ),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.info_outline_rounded,
                       size: 16,
-                      color: Color(0xFF64748B),
+                      color: modalContext.themed(
+                        const Color(0xFF64748B),
+                        AppDarkColors.textMuted,
+                      ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -687,7 +813,10 @@ class _ParentCertificatesScreenState
                         'This certificate has been officially registered and verified on the TrueLern academic ledger. Digital PDF will become downloadable once final approval stamp is applied.',
                         style: GoogleFonts.hankenGrotesk(
                           fontSize: 12,
-                          color: const Color(0xFF64748B),
+                          color: modalContext.themed(
+                            const Color(0xFF64748B),
+                            AppDarkColors.textMuted,
+                          ),
                           height: 1.4,
                         ),
                       ),
@@ -704,6 +833,16 @@ class _ParentCertificatesScreenState
                   Expanded(
                     child: OutlinedButton(
                       style: OutlinedButton.styleFrom(
+                        foregroundColor: modalContext.themed(
+                          const Color(0xFF0F172A),
+                          AppDarkColors.textPrimary,
+                        ),
+                        side: BorderSide(
+                          color: modalContext.themed(
+                            const Color(0xFFCBD5E1),
+                            AppDarkColors.borderMedium,
+                          ),
+                        ),
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
@@ -736,7 +875,10 @@ class _ParentCertificatesScreenState
                   Expanded(
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0037B1),
+                        backgroundColor: modalContext.themed(
+                          const Color(0xFF0037B1),
+                          AppDarkColors.primary,
+                        ),
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(
@@ -773,7 +915,10 @@ class _ParentCertificatesScreenState
             label,
             style: GoogleFonts.hankenGrotesk(
               fontSize: 13,
-              color: const Color(0xFF64748B),
+              color: context.themed(
+                const Color(0xFF64748B),
+                AppDarkColors.textMuted,
+              ),
             ),
           ),
           Flexible(
@@ -784,7 +929,10 @@ class _ParentCertificatesScreenState
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFF0F172A),
+                color: context.themed(
+                  const Color(0xFF0F172A),
+                  AppDarkColors.textPrimary,
+                ),
               ),
             ),
           ),
@@ -800,9 +948,11 @@ class _ParentCertificatesScreenState
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(
+          color: context.themed(const Color(0xFFE2E8F0), AppDarkColors.border),
+        ),
         boxShadow: const [
           BoxShadow(
             color: Color(0x08000000),
@@ -818,13 +968,25 @@ class _ParentCertificatesScreenState
             width: 72,
             height: 72,
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: context.themed(
+                const Color(0xFFEFF6FF),
+                AppDarkColors.infoBg,
+              ),
               shape: BoxShape.circle,
-              border: Border.all(color: const Color(0xFFDBEAFE), width: 2),
+              border: Border.all(
+                color: context.themed(
+                  const Color(0xFFDBEAFE),
+                  AppDarkColors.primary.withValues(alpha: 0.4),
+                ),
+                width: 2,
+              ),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.workspace_premium_outlined,
-              color: Color(0xFF0037B1),
+              color: context.themed(
+                const Color(0xFF0037B1),
+                AppDarkColors.primaryForeground,
+              ),
               size: 36,
             ),
           ),
@@ -834,7 +996,10 @@ class _ParentCertificatesScreenState
             style: GoogleFonts.hankenGrotesk(
               fontSize: 18,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF1E293B),
+              color: context.themed(
+                const Color(0xFF1E293B),
+                AppDarkColors.textPrimary,
+              ),
             ),
           ),
           const SizedBox(height: 8),
@@ -844,7 +1009,10 @@ class _ParentCertificatesScreenState
             style: GoogleFonts.hankenGrotesk(
               fontSize: 13,
               fontWeight: FontWeight.w400,
-              color: const Color(0xFF64748B),
+              color: context.themed(
+                const Color(0xFF64748B),
+                AppDarkColors.textMuted,
+              ),
               height: 1.45,
             ),
           ),
@@ -864,9 +1032,14 @@ class _ParentCertificatesScreenState
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFFCA5A5)),
+        border: Border.all(
+          color: context.themed(
+            const Color(0xFFFCA5A5),
+            AppDarkColors.error.withValues(alpha: 0.4),
+          ),
+        ),
         boxShadow: const [
           BoxShadow(
             color: Color(0x08000000),
@@ -877,9 +1050,9 @@ class _ParentCertificatesScreenState
       ),
       child: Column(
         children: [
-          const Icon(
+          Icon(
             Icons.error_outline_rounded,
-            color: Color(0xFFDC2626),
+            color: context.themed(const Color(0xFFDC2626), AppDarkColors.error),
             size: 40,
           ),
           const SizedBox(height: 12),
@@ -888,7 +1061,10 @@ class _ParentCertificatesScreenState
             style: GoogleFonts.hankenGrotesk(
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF1E293B),
+              color: context.themed(
+                const Color(0xFF1E293B),
+                AppDarkColors.textPrimary,
+              ),
             ),
           ),
           const SizedBox(height: 6),
@@ -897,7 +1073,10 @@ class _ParentCertificatesScreenState
             textAlign: TextAlign.center,
             style: GoogleFonts.hankenGrotesk(
               fontSize: 13,
-              color: const Color(0xFF64748B),
+              color: context.themed(
+                const Color(0xFF64748B),
+                AppDarkColors.textMuted,
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -906,7 +1085,10 @@ class _ParentCertificatesScreenState
             icon: const Icon(Icons.refresh_rounded, size: 18),
             label: const Text('Try Again'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF0037B1),
+              backgroundColor: context.themed(
+                const Color(0xFF0037B1),
+                AppDarkColors.primary,
+              ),
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               shape: RoundedRectangleBorder(
@@ -927,15 +1109,24 @@ class _ParentCertificatesScreenState
 
   /// Skeleton loader
   Widget _buildLoadingSkeleton() {
+    final shimmerColor = context.themed(
+      const Color(0xFFE2E8F0),
+      AppDarkColors.surfaceSecondary,
+    );
     return Column(
       children: List.generate(2, (index) {
         return Container(
           margin: const EdgeInsets.only(bottom: 16),
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.themed(Colors.white, AppDarkColors.surface),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFF1F5F9)),
+            border: Border.all(
+              color: context.themed(
+                const Color(0xFFF1F5F9),
+                AppDarkColors.border,
+              ),
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -947,7 +1138,7 @@ class _ParentCertificatesScreenState
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE2E8F0),
+                      color: shimmerColor,
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
@@ -955,7 +1146,7 @@ class _ParentCertificatesScreenState
                     width: 70,
                     height: 22,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE2E8F0),
+                      color: shimmerColor,
                       borderRadius: BorderRadius.circular(9999),
                     ),
                   ),
@@ -966,7 +1157,7 @@ class _ParentCertificatesScreenState
                 width: 220,
                 height: 18,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE2E8F0),
+                  color: shimmerColor,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -975,7 +1166,10 @@ class _ParentCertificatesScreenState
                 width: double.infinity,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
+                  color: context.themed(
+                    const Color(0xFFF1F5F9),
+                    AppDarkColors.surfaceSecondary,
+                  ),
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),
@@ -984,7 +1178,7 @@ class _ParentCertificatesScreenState
                 width: double.infinity,
                 height: 42,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE2E8F0),
+                  color: shimmerColor,
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),

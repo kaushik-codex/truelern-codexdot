@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/router/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../data/repositories/dashboard_repository_impl.dart';
 import '../../domain/entities/child_entity.dart';
 import '../controllers/children_controller.dart';
@@ -66,16 +67,19 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
       child: Scaffold(
         key: const Key('parent_my_child_screen'),
         body: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                Color(0xFFF3E8FF), // rgb(243, 232, 255)
-                Color(0xFFE0F2FE), // rgb(224, 242, 254)
-                Color(0xFFFFFFFF), // rgb(255, 255, 255)
-              ],
-              stops: [0.0, 0.5, 1.0],
+              colors: context.themedColors(
+                const [
+                  Color(0xFFF3E8FF), // rgb(243, 232, 255)
+                  Color(0xFFE0F2FE), // rgb(224, 242, 254)
+                  Color(0xFFFFFFFF), // rgb(255, 255, 255)
+                ],
+                AppDarkColors.canvasGradient,
+              ),
+              stops: const [0.0, 0.5, 1.0],
             ),
           ),
           child: SafeArea(
@@ -87,7 +91,10 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
                 // Scrollable content (Node 76:963)
                 Expanded(
                   child: RefreshIndicator(
-                    color: const Color(0xFF0037B1),
+                    color: context.themed(
+                      const Color(0xFF0037B1),
+                      AppDarkColors.primaryForeground,
+                    ),
                     onRefresh: () => ref
                         .read(childrenControllerProvider.notifier)
                         .loadChildren(isRefresh: true),
@@ -107,7 +114,10 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
                               fontSize: 30,
                               fontWeight: FontWeight.w700,
                               height: 36 / 28,
-                              color: const Color(0xFF1A1B23),
+                              color: context.themed(
+                                const Color(0xFF1A1B23),
+                                AppDarkColors.textPrimary,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -118,7 +128,10 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
                               fontSize: 17,
                               fontWeight: FontWeight.w400,
                               height: 24 / 16,
-                              color: const Color(0xFF434655),
+                              color: context.themed(
+                                const Color(0xFF434655),
+                                AppDarkColors.textSecondary,
+                              ),
                             ),
                           ),
 
@@ -168,10 +181,13 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
               },
               child: Container(
                 padding: const EdgeInsets.all(8),
-                child: const Icon(
+                child: Icon(
                   Icons.arrow_back_ios_new,
                   size: 20,
-                  color: Color(0xFF191C1E),
+                  color: context.themed(
+                    const Color(0xFF191C1E),
+                    AppDarkColors.textPrimary,
+                  ),
                 ),
               ),
             ),
@@ -183,12 +199,16 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
             width: 120,
             height: 41,
             fit: BoxFit.contain,
+            color: context.isDarkMode ? AppDarkColors.textPrimary : null,
             errorBuilder: (context, error, stackTrace) => Text(
               'TrueLern',
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 23.5,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF0037B1),
+                color: context.themed(
+                  const Color(0xFF0037B1),
+                  AppDarkColors.primaryForeground,
+                ),
               ),
             ),
           ),
@@ -207,8 +227,11 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
                   _svgGroupProfile,
                   width: 20,
                   height: 20,
-                  colorFilter: const ColorFilter.mode(
-                    Color(0xFF0037B1),
+                  colorFilter: ColorFilter.mode(
+                    context.themed(
+                      const Color(0xFF0037B1),
+                      AppDarkColors.primaryForeground,
+                    ),
                     BlendMode.srcIn,
                   ),
                 ),
@@ -229,15 +252,23 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const CircularProgressIndicator(
+            CircularProgressIndicator(
               strokeWidth: 3,
-              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF0037B1)),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                context.themed(
+                  const Color(0xFF0037B1),
+                  AppDarkColors.primaryForeground,
+                ),
+              ),
             ),
             const SizedBox(height: 16),
             Text(
               'Loading linked children...',
               style: GoogleFonts.hankenGrotesk(
-                color: const Color(0xFF434655),
+                color: context.themed(
+                  const Color(0xFF434655),
+                  AppDarkColors.textSecondary,
+                ),
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
@@ -252,15 +283,26 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
         width: double.infinity,
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFF1F2),
+          color: context.themed(
+            const Color(0xFFFFF1F2),
+            AppDarkColors.errorBg,
+          ),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFFECDD3)),
+          border: Border.all(
+            color: context.themed(
+              const Color(0xFFFECDD3),
+              AppDarkColors.error.withValues(alpha: 0.4),
+            ),
+          ),
         ),
         child: Column(
           children: [
-            const Icon(
+            Icon(
               Icons.error_outline_rounded,
-              color: Color(0xFFE11D48),
+              color: context.themed(
+                const Color(0xFFE11D48),
+                AppDarkColors.error,
+              ),
               size: 36,
             ),
             const SizedBox(height: 12),
@@ -269,7 +311,10 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFF9F1239),
+                color: context.themed(
+                  const Color(0xFF9F1239),
+                  AppDarkColors.error,
+                ),
               ),
             ),
             const SizedBox(height: 4),
@@ -278,7 +323,10 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
               textAlign: TextAlign.center,
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 13,
-                color: const Color(0xFF4C0519),
+                color: context.themed(
+                  const Color(0xFF4C0519),
+                  AppDarkColors.textSecondary,
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -286,7 +334,10 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
               onPressed: () =>
                   ref.read(childrenControllerProvider.notifier).loadChildren(),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0037B1),
+                backgroundColor: context.themed(
+                  const Color(0xFF0037B1),
+                  AppDarkColors.primary,
+                ),
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -307,23 +358,34 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.themed(Colors.white, AppDarkColors.surface),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            border: Border.all(
+              color: context.themed(
+                const Color(0xFFE2E8F0),
+                AppDarkColors.border,
+              ),
+            ),
           ),
           child: Column(
             children: [
               Container(
                 width: 64,
                 height: 64,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Color(0xFFEFF6FF),
+                  color: context.themed(
+                    const Color(0xFFEFF6FF),
+                    AppDarkColors.infoBg,
+                  ),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.family_restroom_rounded,
                   size: 32,
-                  color: Color(0xFF0037B1),
+                  color: context.themed(
+                    const Color(0xFF0037B1),
+                    AppDarkColors.primaryForeground,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
@@ -332,7 +394,10 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF1E293B),
+                  color: context.themed(
+                    const Color(0xFF1E293B),
+                    AppDarkColors.textPrimary,
+                  ),
                 ),
               ),
               const SizedBox(height: 8),
@@ -341,7 +406,10 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
                 textAlign: TextAlign.center,
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 14,
-                  color: const Color(0xFF64748B),
+                  color: context.themed(
+                    const Color(0xFF64748B),
+                    AppDarkColors.textSecondary,
+                  ),
                 ),
               ),
             ],
@@ -378,7 +446,10 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
   Widget _buildAddChildCard(BuildContext context) {
     return CustomPaint(
       painter: _DashedRRectPainter(
-        color: const Color(0xFFC4C5D7),
+        color: context.themed(
+          const Color(0xFFC4C5D7),
+          AppDarkColors.borderMedium,
+        ),
         strokeWidth: 2,
         radius: 16,
         dashWidth: 6,
@@ -393,7 +464,10 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
             width: double.infinity,
             height: 180,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.5),
+              color: context.themed(
+                Colors.white.withValues(alpha: 0.5),
+                AppDarkColors.surface.withValues(alpha: 0.65),
+              ),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Center(
@@ -404,17 +478,23 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
                   Container(
                     width: 56,
                     height: 56,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Color(0xFFE8E7F3),
+                      color: context.themed(
+                        const Color(0xFFE8E7F3),
+                        AppDarkColors.surfaceSecondary,
+                      ),
                     ),
                     child: Center(
                       child: SvgPicture.asset(
                         _svgAddChild,
                         width: 19,
                         height: 19,
-                        colorFilter: const ColorFilter.mode(
-                          Color(0xFF434655),
+                        colorFilter: ColorFilter.mode(
+                          context.themed(
+                            const Color(0xFF434655),
+                            AppDarkColors.textSecondary,
+                          ),
                           BlendMode.srcIn,
                         ),
                       ),
@@ -427,7 +507,10 @@ class _ParentMyChildScreenState extends ConsumerState<ParentMyChildScreen> {
                       fontSize: 17,
                       fontWeight: FontWeight.w500,
                       height: 24 / 16,
-                      color: const Color(0xFF434655),
+                      color: context.themed(
+                        const Color(0xFF434655),
+                        AppDarkColors.textSecondary,
+                      ),
                       letterSpacing: 0.5,
                     ),
                   ),
@@ -564,7 +647,7 @@ class _ChildCardItem extends ConsumerWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         borderRadius: BorderRadius.circular(16),
         border: Border(left: BorderSide(color: theme.accentColor, width: 4)),
         boxShadow: const [
@@ -589,9 +672,17 @@ class _ChildCardItem extends ConsumerWidget {
                 height: 64,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFFF3F2FE),
+                  color: context.themed(
+                    const Color(0xFFF3F2FE),
+                    AppDarkColors.surfaceSecondary,
+                  ),
                   border: Border.all(
-                    color: isActive ? const Color(0xFF0037B1) : Colors.white,
+                    color: isActive
+                        ? context.themed(
+                            const Color(0xFF0037B1),
+                            AppDarkColors.primaryForeground,
+                          )
+                        : context.themed(Colors.white, AppDarkColors.surface),
                     width: 2,
                   ),
                   boxShadow: const [
@@ -652,7 +743,10 @@ class _ChildCardItem extends ConsumerWidget {
                               fontSize: 21.5,
                               fontWeight: FontWeight.w600,
                               height: 28 / 20,
-                              color: const Color(0xFF1A1B23),
+                              color: context.themed(
+                                const Color(0xFF1A1B23),
+                                AppDarkColors.textPrimary,
+                              ),
                             ),
                           ),
                         ),
@@ -663,7 +757,10 @@ class _ChildCardItem extends ConsumerWidget {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEDEDF9),
+                            color: context.themed(
+                              const Color(0xFFEDEDF9),
+                              AppDarkColors.surfaceSecondary,
+                            ),
                             borderRadius: BorderRadius.circular(9999),
                           ),
                           child: Text(
@@ -672,7 +769,10 @@ class _ChildCardItem extends ConsumerWidget {
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
                               height: 16 / 12,
-                              color: const Color(0xFF434655),
+                              color: context.themed(
+                                const Color(0xFF434655),
+                                AppDarkColors.textSecondary,
+                              ),
                             ),
                           ),
                         ),
@@ -684,7 +784,10 @@ class _ChildCardItem extends ConsumerWidget {
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFDCFCE7),
+                              color: context.themed(
+                                const Color(0xFFDCFCE7),
+                                AppDarkColors.successBg,
+                              ),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
@@ -692,7 +795,10 @@ class _ChildCardItem extends ConsumerWidget {
                               style: GoogleFonts.hankenGrotesk(
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
-                                color: const Color(0xFF15803D),
+                                color: context.themed(
+                                  const Color(0xFF15803D),
+                                  AppDarkColors.success,
+                                ),
                               ),
                             ),
                           ),
@@ -729,7 +835,10 @@ class _ChildCardItem extends ConsumerWidget {
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
                                 height: 16 / 12,
-                                color: const Color(0xFF1A1B23),
+                                color: context.themed(
+                                  const Color(0xFF1A1B23),
+                                  AppDarkColors.textPrimary,
+                                ),
                               ),
                             ),
                           ),
@@ -752,23 +861,41 @@ class _ChildCardItem extends ConsumerWidget {
                 _InfoBadge(
                   icon: Icons.badge_outlined,
                   text: child.studentCode!,
-                  textColor: const Color(0xFF475569),
-                  bgColor: const Color(0xFFF1F5F9),
+                  textColor: context.themed(
+                    const Color(0xFF475569),
+                    AppDarkColors.textSecondary,
+                  ),
+                  bgColor: context.themed(
+                    const Color(0xFFF1F5F9),
+                    AppDarkColors.surfaceSecondary,
+                  ),
                 ),
               if (child.relationshipType != null &&
                   child.relationshipType!.isNotEmpty)
                 _InfoBadge(
                   icon: Icons.people_outline_rounded,
                   text: child.relationshipType!.toUpperCase(),
-                  textColor: const Color(0xFF4338CA),
-                  bgColor: const Color(0xFFEEF2FF),
+                  textColor: context.themed(
+                    const Color(0xFF4338CA),
+                    AppDarkColors.primaryForeground,
+                  ),
+                  bgColor: context.themed(
+                    const Color(0xFFEEF2FF),
+                    AppDarkColors.primaryTonal,
+                  ),
                 ),
               if (child.isCustodial == true)
                 _InfoBadge(
                   icon: Icons.shield_outlined,
                   text: 'Custodial',
-                  textColor: const Color(0xFF0369A1),
-                  bgColor: const Color(0xFFE0F2FE),
+                  textColor: context.themed(
+                    const Color(0xFF0369A1),
+                    const Color(0xFF38BDF8),
+                  ),
+                  bgColor: context.themed(
+                    const Color(0xFFE0F2FE),
+                    AppDarkColors.infoBg,
+                  ),
                 ),
             ],
           ),
@@ -783,7 +910,10 @@ class _ChildCardItem extends ConsumerWidget {
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFAF8FF),
+                    color: context.themed(
+                      const Color(0xFFFAF8FF),
+                      AppDarkColors.surfaceSecondary,
+                    ),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Column(
@@ -795,7 +925,10 @@ class _ChildCardItem extends ConsumerWidget {
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                           height: 16 / 12,
-                          color: const Color(0xFF434655),
+                          color: context.themed(
+                            const Color(0xFF434655),
+                            AppDarkColors.textSecondary,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -805,7 +938,10 @@ class _ChildCardItem extends ConsumerWidget {
                           fontSize: 21.5,
                           fontWeight: FontWeight.w600,
                           height: 28 / 20,
-                          color: const Color(0xFF0037B1),
+                          color: context.themed(
+                            const Color(0xFF0037B1),
+                            AppDarkColors.primaryForeground,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -814,7 +950,10 @@ class _ChildCardItem extends ConsumerWidget {
                         child: LinearProgressIndicator(
                           value: progressValue,
                           minHeight: 6,
-                          backgroundColor: const Color(0xFFF1F5F9),
+                          backgroundColor: context.themed(
+                            const Color(0xFFF1F5F9),
+                            AppDarkColors.border,
+                          ),
                           valueColor: AlwaysStoppedAnimation<Color>(
                             theme.accentColor,
                           ),
@@ -832,7 +971,10 @@ class _ChildCardItem extends ConsumerWidget {
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFAF8FF),
+                    color: context.themed(
+                      const Color(0xFFFAF8FF),
+                      AppDarkColors.surfaceSecondary,
+                    ),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Column(
@@ -844,7 +986,10 @@ class _ChildCardItem extends ConsumerWidget {
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                           height: 16 / 12,
-                          color: const Color(0xFF434655),
+                          color: context.themed(
+                            const Color(0xFF434655),
+                            AppDarkColors.textSecondary,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -854,7 +999,10 @@ class _ChildCardItem extends ConsumerWidget {
                           fontSize: 21.5,
                           fontWeight: FontWeight.w600,
                           height: 28 / 20,
-                          color: const Color(0xFF1A1B23),
+                          color: context.themed(
+                            const Color(0xFF1A1B23),
+                            AppDarkColors.textPrimary,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -863,9 +1011,15 @@ class _ChildCardItem extends ConsumerWidget {
                         child: LinearProgressIndicator(
                           value: attendanceValue,
                           minHeight: 6,
-                          backgroundColor: const Color(0xFFF1F5F9),
-                          valueColor: const AlwaysStoppedAnimation<Color>(
-                            Color(0xFF0037B1),
+                          backgroundColor: context.themed(
+                            const Color(0xFFF1F5F9),
+                            AppDarkColors.border,
+                          ),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            context.themed(
+                              const Color(0xFF0037B1),
+                              AppDarkColors.primary,
+                            ),
                           ),
                         ),
                       ),
@@ -888,7 +1042,10 @@ class _ChildCardItem extends ConsumerWidget {
                   child: ElevatedButton(
                     key: Key('view_child_button_${child.studentId}'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1E4ED8),
+                      backgroundColor: context.themed(
+                        const Color(0xFF1E4ED8),
+                        AppDarkColors.primary,
+                      ),
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -932,8 +1089,16 @@ class _ChildCardItem extends ConsumerWidget {
                   child: OutlinedButton(
                     key: Key('unlink_child_button_${child.studentId}'),
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Color(0xFFFECDD3)),
-                      backgroundColor: const Color(0xFFFFF1F2),
+                      side: BorderSide(
+                        color: context.themed(
+                          const Color(0xFFFECDD3),
+                          AppDarkColors.error.withValues(alpha: 0.4),
+                        ),
+                      ),
+                      backgroundColor: context.themed(
+                        const Color(0xFFFFF1F2),
+                        AppDarkColors.errorBg,
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
                       ),
@@ -943,10 +1108,13 @@ class _ChildCardItem extends ConsumerWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.link_off_rounded,
                           size: 16,
-                          color: Color(0xFFE11D48),
+                          color: context.themed(
+                            const Color(0xFFE11D48),
+                            AppDarkColors.error,
+                          ),
                         ),
                         const SizedBox(width: 6),
                         Text(
@@ -954,7 +1122,10 @@ class _ChildCardItem extends ConsumerWidget {
                           style: GoogleFonts.hankenGrotesk(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xFFE11D48),
+                            color: context.themed(
+                              const Color(0xFFE11D48),
+                              AppDarkColors.error,
+                            ),
                           ),
                         ),
                       ],
@@ -984,7 +1155,10 @@ class _ChildCardItem extends ConsumerWidget {
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return Dialog(
-              backgroundColor: Colors.white,
+              backgroundColor: context.themed(
+                Colors.white,
+                AppDarkColors.surface,
+              ),
               elevation: 4,
               insetPadding: const EdgeInsets.symmetric(horizontal: 24),
               shape: RoundedRectangleBorder(
@@ -1004,12 +1178,18 @@ class _ChildCardItem extends ConsumerWidget {
                           Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFFF1F2),
+                              color: context.themed(
+                                const Color(0xFFFFF1F2),
+                                AppDarkColors.errorBg,
+                              ),
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.link_off_rounded,
-                              color: Color(0xFFE11D48),
+                              color: context.themed(
+                                const Color(0xFFE11D48),
+                                AppDarkColors.error,
+                              ),
                               size: 22,
                             ),
                           ),
@@ -1020,7 +1200,10 @@ class _ChildCardItem extends ConsumerWidget {
                               style: GoogleFonts.hankenGrotesk(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w700,
-                                color: const Color(0xFF0F172A),
+                                color: context.themed(
+                                  const Color(0xFF0F172A),
+                                  AppDarkColors.textPrimary,
+                                ),
                               ),
                             ),
                           ),
@@ -1033,7 +1216,10 @@ class _ChildCardItem extends ConsumerWidget {
                         style: GoogleFonts.hankenGrotesk(
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
-                          color: const Color(0xFF1E293B),
+                          color: context.themed(
+                            const Color(0xFF1E293B),
+                            AppDarkColors.textPrimary,
+                          ),
                           height: 1.4,
                         ),
                       ),
@@ -1043,7 +1229,10 @@ class _ChildCardItem extends ConsumerWidget {
                         style: GoogleFonts.hankenGrotesk(
                           fontSize: 14,
                           fontWeight: FontWeight.w400,
-                          color: const Color(0xFF64748B),
+                          color: context.themed(
+                            const Color(0xFF64748B),
+                            AppDarkColors.textSecondary,
+                          ),
                           height: 1.4,
                         ),
                       ),
@@ -1056,15 +1245,26 @@ class _ChildCardItem extends ConsumerWidget {
                             vertical: 8,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFFF1F2),
+                            color: context.themed(
+                              const Color(0xFFFFF1F2),
+                              AppDarkColors.errorBg,
+                            ),
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: const Color(0xFFFECDD3)),
+                            border: Border.all(
+                              color: context.themed(
+                                const Color(0xFFFECDD3),
+                                AppDarkColors.error.withValues(alpha: 0.4),
+                              ),
+                            ),
                           ),
                           child: Text(
                             unlinkError!,
                             style: GoogleFonts.hankenGrotesk(
                               fontSize: 12,
-                              color: const Color(0xFFE11D48),
+                              color: context.themed(
+                                const Color(0xFFE11D48),
+                                AppDarkColors.error,
+                              ),
                             ),
                           ),
                         ),
@@ -1081,10 +1281,19 @@ class _ChildCardItem extends ConsumerWidget {
                                     ? null
                                     : () => Navigator.of(dialogCtx).pop(),
                                 style: OutlinedButton.styleFrom(
-                                  backgroundColor: Colors.white,
-                                  foregroundColor: const Color(0xFF334155),
-                                  side: const BorderSide(
-                                    color: Color(0xFFE2E8F0),
+                                  backgroundColor: context.themed(
+                                    Colors.white,
+                                    AppDarkColors.surfaceSecondary,
+                                  ),
+                                  foregroundColor: context.themed(
+                                    const Color(0xFF334155),
+                                    AppDarkColors.textPrimary,
+                                  ),
+                                  side: BorderSide(
+                                    color: context.themed(
+                                      const Color(0xFFE2E8F0),
+                                      AppDarkColors.border,
+                                    ),
                                   ),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
@@ -1095,7 +1304,10 @@ class _ChildCardItem extends ConsumerWidget {
                                   style: GoogleFonts.hankenGrotesk(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w600,
-                                    color: const Color(0xFF334155),
+                                    color: context.themed(
+                                      const Color(0xFF334155),
+                                      AppDarkColors.textPrimary,
+                                    ),
                                   ),
                                 ),
                               ),

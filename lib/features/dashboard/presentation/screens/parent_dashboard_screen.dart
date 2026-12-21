@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/route_paths.dart';
 import '../../../../core/storage/secure_storage_service.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../auth/data/repositories/auth_repository_impl.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
@@ -314,12 +315,15 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
     return Scaffold(
       key: const Key('parent_dashboard_screen'),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFFF3E8FF), Color(0xFFE0F2FE), Color(0xFFFFFFFF)],
-            stops: [0.0, 0.5, 1.0],
+            colors: context.themedColors(
+              const [Color(0xFFF3E8FF), Color(0xFFE0F2FE), Color(0xFFFFFFFF)],
+              AppDarkColors.canvasGradient,
+            ),
+            stops: const [0.0, 0.5, 1.0],
           ),
         ),
         child: SafeArea(
@@ -402,15 +406,26 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEE2E2),
+                    color: context.themed(
+                      const Color(0xFFFEE2E2),
+                      AppDarkColors.errorBg,
+                    ),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFFF87171)),
+                    border: Border.all(
+                      color: context.themed(
+                        const Color(0xFFF87171),
+                        AppDarkColors.error,
+                      ),
+                    ),
                   ),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.info_outline,
-                        color: Color(0xFFB91C1C),
+                        color: context.themed(
+                          const Color(0xFFB91C1C),
+                          AppDarkColors.error,
+                        ),
                         size: 18,
                       ),
                       const SizedBox(width: 8),
@@ -420,7 +435,10 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
                               ? childrenState.message
                               : (dashboardState as DashboardError).message,
                           style: AppTypography.bodySmall.copyWith(
-                            color: const Color(0xFFB91C1C),
+                            color: context.themed(
+                              const Color(0xFFB91C1C),
+                              AppDarkColors.error,
+                            ),
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -432,7 +450,10 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
                           'Retry',
                           style: AppTypography.labelLarge.copyWith(
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF0037B1),
+                            color: context.themed(
+                              const Color(0xFF0037B1),
+                              AppDarkColors.primaryForeground,
+                            ),
                           ),
                         ),
                       ),
@@ -444,7 +465,11 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
               Expanded(
                 child: RefreshIndicator(
                   onRefresh: _onRefresh,
-                  color: const Color(0xFF1E4ED8),
+                  color: context.themed(
+                    const Color(0xFF1E4ED8),
+                    AppDarkColors.primaryForeground,
+                  ),
+                  backgroundColor: context.appColors.surface,
                   child: isDashboardLoading
                       ? const ParentDashboardSkeleton()
                       : SingleChildScrollView(
@@ -463,7 +488,10 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
                                 style: AppTypography.displayLarge.copyWith(
                                   fontSize: 30,
                                   fontWeight: FontWeight.w700,
-                                  color: const Color(0xFF1A1B23),
+                                  color: context.themed(
+                                    const Color(0xFF1A1B23),
+                                    AppDarkColors.textPrimary,
+                                  ),
                                   letterSpacing: -0.5,
                                   height: 1.28,
                                 ),
@@ -534,7 +562,7 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
         height: 168,
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.themed(Colors.white, AppDarkColors.surface),
           borderRadius: BorderRadius.circular(16),
           boxShadow: const [
             BoxShadow(
@@ -544,13 +572,16 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
             ),
           ],
         ),
-        child: const Center(
+        child: Center(
           child: SizedBox(
             width: 24,
             height: 24,
             child: CircularProgressIndicator(
               strokeWidth: 2.5,
-              color: Color(0xFF1E4ED8),
+              color: context.themed(
+                const Color(0xFF1E4ED8),
+                AppDarkColors.primaryForeground,
+              ),
             ),
           ),
         ),
@@ -631,9 +662,12 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
           // Hamburger Menu — Node 76:3502
           IconButton(
             key: const Key('dashboard_menu_button'),
-            icon: const Icon(
+            icon: Icon(
               Icons.menu_rounded,
-              color: Color(0xFF1A1B23),
+              color: context.themed(
+                const Color(0xFF1A1B23),
+                AppDarkColors.textPrimary,
+              ),
               size: 24,
             ),
             onPressed: () => Scaffold.maybeOf(context)?.openDrawer(),
@@ -647,6 +681,7 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
               'assets/images/truelern_typography.png',
               key: const Key('dashboard_brand_wordmark'),
               height: 26,
+              color: context.isDarkMode ? AppDarkColors.textPrimary : null,
               fit: BoxFit.contain,
               semanticLabel: 'TrueLern',
             ),
@@ -655,9 +690,12 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
           // Notification Bell — Node 76:3507
           IconButton(
             key: const Key('dashboard_bell_button'),
-            icon: const Icon(
+            icon: Icon(
               Icons.notifications_none_rounded,
-              color: Color(0xFF1E4ED8),
+              color: context.themed(
+                const Color(0xFF1E4ED8),
+                AppDarkColors.primaryForeground,
+              ),
               size: 24,
             ),
             onPressed: () => context.push(AppRoutePaths.notifications),

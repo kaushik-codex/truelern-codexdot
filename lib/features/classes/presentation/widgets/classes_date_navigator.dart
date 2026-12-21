@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../core/theme/app_colors.dart';
+
 /// Horizontally sliding date/day selector matching Figma Node `76:1837` in `Parent(full app)_TreLern` (Frame 76:1820).
 ///
 /// Exact Figma Specs:
@@ -206,14 +208,24 @@ class _ClassesDateNavigatorState extends State<ClassesDateNavigator> {
                       height: 64.0,
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? const Color(0xFF0037B1)
-                            : Colors.white,
+                            ? context.themed(
+                                const Color(0xFF0037B1),
+                                AppDarkColors.primary,
+                              )
+                            : context.themed(
+                                Colors.white,
+                                AppDarkColors.surface,
+                              ),
                         borderRadius: BorderRadius.circular(8.0),
                         border: isSelected
                             ? null
                             : Border.all(
-                                color: const Color(0xFFC4C5D7)
-                                    .withValues(alpha: 0.25),
+                                color: context.themed(
+                                  const Color(
+                                    0xFFC4C5D7,
+                                  ).withValues(alpha: 0.25),
+                                  AppDarkColors.border,
+                                ),
                                 width: 1.0,
                               ),
                         boxShadow: const [
@@ -233,7 +245,10 @@ class _ClassesDateNavigatorState extends State<ClassesDateNavigator> {
                             style: GoogleFonts.hankenGrotesk(
                               color: isSelected
                                   ? Colors.white.withValues(alpha: 0.80)
-                                  : const Color(0xFF475569),
+                                  : context.themed(
+                                      const Color(0xFF475569),
+                                      AppDarkColors.textSecondary,
+                                    ),
                               fontSize: 11.5,
                               fontWeight: FontWeight.w500,
                               letterSpacing: 0.5,
@@ -247,7 +262,10 @@ class _ClassesDateNavigatorState extends State<ClassesDateNavigator> {
                             style: GoogleFonts.hankenGrotesk(
                               color: isSelected
                                   ? Colors.white
-                                  : const Color(0xFF0F172A),
+                                  : context.themed(
+                                      const Color(0xFF0F172A),
+                                      AppDarkColors.textPrimary,
+                                    ),
                               fontSize: 17.0,
                               fontWeight: FontWeight.w600,
                               height: 24.0 / 16.0,
@@ -278,17 +296,25 @@ class _ClassesDateNavigatorState extends State<ClassesDateNavigator> {
                     gradient: LinearGradient(
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
-                      colors: [
-                        const Color(0xFFF3E8FF).withValues(alpha: 0.85),
-                        const Color(0xFFF3E8FF).withValues(alpha: 0.0),
-                      ],
+                      colors: context.isDarkMode
+                          ? [
+                              AppDarkColors.background.withValues(alpha: 0.85),
+                              AppDarkColors.background.withValues(alpha: 0.0),
+                            ]
+                          : [
+                              const Color(0xFFF3E8FF).withValues(alpha: 0.85),
+                              const Color(0xFFF3E8FF).withValues(alpha: 0.0),
+                            ],
                     ),
                   ),
                   alignment: Alignment.centerLeft,
-                  child: const Icon(
+                  child: Icon(
                     Icons.chevron_left_rounded,
                     size: 16.0,
-                    color: Color(0xFF475569),
+                    color: context.themed(
+                      const Color(0xFF475569),
+                      AppDarkColors.textSecondary,
+                    ),
                   ),
                 ),
               ),
@@ -311,17 +337,25 @@ class _ClassesDateNavigatorState extends State<ClassesDateNavigator> {
                     gradient: LinearGradient(
                       begin: Alignment.centerRight,
                       end: Alignment.centerLeft,
-                      colors: [
-                        const Color(0xFFE0F2FE).withValues(alpha: 0.85),
-                        const Color(0xFFE0F2FE).withValues(alpha: 0.0),
-                      ],
+                      colors: context.isDarkMode
+                          ? [
+                              AppDarkColors.background.withValues(alpha: 0.85),
+                              AppDarkColors.background.withValues(alpha: 0.0),
+                            ]
+                          : [
+                              const Color(0xFFE0F2FE).withValues(alpha: 0.85),
+                              const Color(0xFFE0F2FE).withValues(alpha: 0.0),
+                            ],
                     ),
                   ),
                   alignment: Alignment.centerRight,
-                  child: const Icon(
+                  child: Icon(
                     Icons.chevron_right_rounded,
                     size: 16.0,
-                    color: Color(0xFF475569),
+                    color: context.themed(
+                      const Color(0xFF475569),
+                      AppDarkColors.textSecondary,
+                    ),
                   ),
                 ),
               ),

@@ -600,8 +600,12 @@ void main() {
         expect(find.text('Assessments'), findsOneWidget);
         expect(find.text('1 of 2 evaluated'), findsOneWidget);
 
-        // Back button
-        expect(find.byKey(const Key('progress_back_button')), findsOneWidget);
+        // Drawer menu button shown when at root (cannot pop); back button is hidden
+        expect(
+          find.byKey(const Key('learning_progress_drawer_button')),
+          findsOneWidget,
+        );
+        expect(find.byKey(const Key('progress_back_button')), findsNothing);
       },
     );
 

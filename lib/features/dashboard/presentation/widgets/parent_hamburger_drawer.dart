@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/router/app_router.dart';
 import '../../../../core/router/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/controllers/auth_state.dart';
 import '../controllers/parent_profile_controller.dart';
@@ -76,7 +77,12 @@ class ParentHamburgerDrawer extends ConsumerWidget {
   static String resolveCurrentPath(BuildContext context) {
     try {
       final router = GoRouter.of(context);
-      final uriPath = router.routerDelegate.currentConfiguration.uri.path;
+      final config = router.routerDelegate.currentConfiguration;
+      if (config.isNotEmpty) {
+        final lastLocation = config.last.matchedLocation;
+        if (lastLocation.isNotEmpty) return lastLocation;
+      }
+      final uriPath = config.uri.path;
       if (uriPath.isNotEmpty) return uriPath;
     } catch (_) {}
     try {
@@ -144,6 +150,13 @@ class ParentHamburgerDrawer extends ConsumerWidget {
     return '';
   }
 
+  static const Set<String> _shellTabRoutes = {
+    AppRoutePaths.parentDashboard,
+    AppRoutePaths.parentClasses,
+    AppRoutePaths.parentAssignments,
+    AppRoutePaths.parentProfile,
+  };
+
   void _navigate(
     BuildContext context,
     String destinationRoute,
@@ -158,7 +171,19 @@ class ParentHamburgerDrawer extends ConsumerWidget {
       return;
     }
 
-    context.go(destinationRoute);
+    if (_shellTabRoutes.contains(destinationRoute)) {
+      context.go(destinationRoute);
+      return;
+    }
+
+    // Preserve the underlying shell tab when opening standalone drawer routes;
+    // replace only the top standalone route when switching between them.
+    final router = GoRouter.of(context);
+    if (router.canPop() && !_shellTabRoutes.contains(currentPath)) {
+      context.pushReplacement(destinationRoute);
+    } else {
+      context.push(destinationRoute);
+    }
   }
 
   @override
@@ -196,7 +221,10 @@ class ParentHamburgerDrawer extends ConsumerWidget {
     return Drawer(
       key: const Key('parent_hamburger_drawer'),
       width: 332,
-      backgroundColor: const Color(0xFFFAF8FF),
+      backgroundColor: context.themed(
+        const Color(0xFFFAF8FF),
+        AppDarkColors.drawerSurface,
+      ),
       elevation: 16,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -220,6 +248,7 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                   _imgLogo,
                   width: 197,
                   height: 86,
+                  color: context.isDarkMode ? AppDarkColors.textPrimary : null,
                   fit: BoxFit.contain,
                 ),
               ),
@@ -233,10 +262,16 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(17),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF3F2FE),
+                    color: context.themed(
+                      const Color(0xFFF3F2FE),
+                      AppDarkColors.surface,
+                    ),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: const Color(0xFFEDEDF9),
+                      color: context.themed(
+                        const Color(0xFFEDEDF9),
+                        AppDarkColors.border,
+                      ),
                       width: 1,
                     ),
                     boxShadow: const [
@@ -256,7 +291,10 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: const Color(0xFF1E4ED8),
+                            color: context.themed(
+                              const Color(0xFF1E4ED8),
+                              AppDarkColors.primaryForeground,
+                            ),
                             width: 2,
                           ),
                         ),
@@ -283,7 +321,10 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                                 fontSize: 17,
                                 fontWeight: FontWeight.w700,
                                 height: 24 / 16,
-                                color: const Color(0xFF1A1B23),
+                                color: context.themed(
+                                  const Color(0xFF1A1B23),
+                                  AppDarkColors.textPrimary,
+                                ),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -295,7 +336,10 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
                                 height: 16 / 12,
-                                color: const Color(0xFF434655),
+                                color: context.themed(
+                                  const Color(0xFF434655),
+                                  AppDarkColors.textSecondary,
+                                ),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -317,7 +361,7 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Group 1: LEARNING (Node 76:1278)
-                    _buildSectionHeader('LEARNING'),
+                    _buildSectionHeader(context, 'LEARNING'),
                     _buildMenuItem(
                       context: context,
                       label: 'My Classes',
@@ -384,7 +428,7 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                     const SizedBox(height: 24),
 
                     // Group 2: MY GROWTH (Node 76:1306)
-                    _buildSectionHeader('MY GROWTH'),
+                    _buildSectionHeader(context, 'MY GROWTH'),
                     _buildMenuItem(
                       context: context,
                       label: 'Assessments',
@@ -419,7 +463,7 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                     const SizedBox(height: 24),
 
                     // Group 3: COMMUNICATION (Node 76:1322)
-                    _buildSectionHeader('COMMUNICATION'),
+                    _buildSectionHeader(context, 'COMMUNICATION'),
                     _buildMenuItem(
                       context: context,
                       label: 'Messages',
@@ -454,7 +498,7 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                     const SizedBox(height: 24),
 
                     // Group 4: ACCOUNT (Node 76:1344)
-                    _buildSectionHeader('ACCOUNT'),
+                    _buildSectionHeader(context, 'ACCOUNT'),
                     _buildMenuItem(
                       context: context,
                       label: 'My Profile',
@@ -512,9 +556,15 @@ class ParentHamburgerDrawer extends ConsumerWidget {
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(24, 17, 24, 24),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   border: Border(
-                    top: BorderSide(color: Color(0xFFEDEDF9), width: 1),
+                    top: BorderSide(
+                      color: context.themed(
+                        const Color(0xFFEDEDF9),
+                        AppDarkColors.border,
+                      ),
+                      width: 1,
+                    ),
                   ),
                 ),
                 child: Column(
@@ -524,12 +574,18 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                       width: double.infinity,
                       padding: const EdgeInsets.all(17),
                       decoration: BoxDecoration(
-                        color: const Color(
-                          0x80EADDFF,
-                        ), // rgba(234, 221, 255, 0.5)
+                        color: context.themed(
+                          const Color(
+                            0x80EADDFF,
+                          ), // rgba(234, 221, 255, 0.5)
+                          const Color(0x33712AE2),
+                        ),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: const Color(0xFFD2BBFF),
+                          color: context.themed(
+                            const Color(0xFFD2BBFF),
+                            const Color(0x66712AE2),
+                          ),
                           width: 1,
                         ),
                         boxShadow: const [
@@ -549,7 +605,10 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                               fontSize: 17,
                               fontWeight: FontWeight.w700,
                               height: 24 / 16,
-                              color: const Color(0xFF25005A),
+                              color: context.themed(
+                                const Color(0xFF25005A),
+                                const Color(0xFFE9D5FF),
+                              ),
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -559,7 +618,10 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                               fontSize: 15,
                               fontWeight: FontWeight.w400,
                               height: 20 / 14,
-                              color: const Color(0xFF434655),
+                              color: context.themed(
+                                const Color(0xFF434655),
+                                AppDarkColors.textSecondary,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -637,8 +699,11 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                               width: 15,
                               height: 15,
                               fit: BoxFit.contain,
-                              colorFilter: const ColorFilter.mode(
-                                Color(0xFFBA1A1A),
+                              colorFilter: ColorFilter.mode(
+                                context.themed(
+                                  const Color(0xFFBA1A1A),
+                                  AppDarkColors.error,
+                                ),
                                 BlendMode.srcIn,
                               ),
                             ),
@@ -648,7 +713,10 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                               style: GoogleFonts.hankenGrotesk(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
-                                color: const Color(0xFFBA1A1A),
+                                color: context.themed(
+                                  const Color(0xFFBA1A1A),
+                                  AppDarkColors.error,
+                                ),
                                 letterSpacing: 0.1,
                                 height: 20 / 14,
                               ),
@@ -667,7 +735,7 @@ class ParentHamburgerDrawer extends ConsumerWidget {
     );
   }
 
-  Widget _buildSectionHeader(String title) {
+  Widget _buildSectionHeader(BuildContext context, String title) {
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16, bottom: 8),
       child: Text(
@@ -675,7 +743,10 @@ class ParentHamburgerDrawer extends ConsumerWidget {
         style: GoogleFonts.hankenGrotesk(
           fontSize: 13,
           fontWeight: FontWeight.w500,
-          color: const Color(0xFF747686),
+          color: context.themed(
+            const Color(0xFF747686),
+            AppDarkColors.textMuted,
+          ),
           letterSpacing: 0.6,
           height: 16 / 12,
         ),
@@ -692,6 +763,10 @@ class ParentHamburgerDrawer extends ConsumerWidget {
     required bool isActive,
     required VoidCallback onTap,
   }) {
+    final inactiveColor = context.themed(
+      const Color(0xFF434655),
+      AppDarkColors.textSecondary,
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       child: GestureDetector(
@@ -718,10 +793,7 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                     fit: BoxFit.contain,
                     colorFilter: isActive
                         ? const ColorFilter.mode(Colors.white, BlendMode.srcIn)
-                        : const ColorFilter.mode(
-                            Color(0xFF434655),
-                            BlendMode.srcIn,
-                          ),
+                        : ColorFilter.mode(inactiveColor, BlendMode.srcIn),
                   ),
                 ),
               ),
@@ -733,9 +805,7 @@ class ParentHamburgerDrawer extends ConsumerWidget {
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                     height: 20 / 14,
-                    color: isActive
-                        ? const Color(0xFFFBFAFF)
-                        : const Color(0xFF434655),
+                    color: isActive ? const Color(0xFFFBFAFF) : inactiveColor,
                   ),
                 ),
               ),

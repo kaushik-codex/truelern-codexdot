@@ -70,7 +70,10 @@ class ChildEnrollmentStatusCard extends StatelessWidget {
           child: Text(
             'ENROLLMENT STATUS',
             style: AppTypography.labelSmall.copyWith(
-              color: AppColors.textPrimary,
+              color: context.themed(
+                AppColors.textPrimary,
+                AppDarkColors.textPrimary,
+              ),
               fontWeight: FontWeight.w800,
               letterSpacing: 0.8,
               fontSize: 13,
@@ -85,7 +88,7 @@ class ChildEnrollmentStatusCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(24, 20, 20, 20),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.themed(Colors.white, AppDarkColors.surface),
               borderRadius: BorderRadius.circular(16),
               border: Border(
                 left: BorderSide(
@@ -151,14 +154,20 @@ class ChildEnrollmentStatusCard extends StatelessWidget {
                             style: AppTypography.titleMedium.copyWith(
                               fontSize: 17,
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xFF1A1B23),
+                              color: context.themed(
+                                const Color(0xFF1A1B23),
+                                AppDarkColors.textPrimary,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             subtitle,
                             style: AppTypography.bodySmall.copyWith(
-                              color: const Color(0xFF434655),
+                              color: context.themed(
+                                const Color(0xFF434655),
+                                AppDarkColors.textSecondary,
+                              ),
                               fontSize: 14,
                               fontWeight: FontWeight.w400,
                               height: 1.35,

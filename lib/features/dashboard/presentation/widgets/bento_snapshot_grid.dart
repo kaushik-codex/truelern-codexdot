@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/dashboard_entity.dart';
 
@@ -41,19 +42,39 @@ class BentoSnapshotGrid extends StatelessWidget {
             Expanded(
               child: _BentoCard(
                 key: const Key('bento_counselor_card'),
-                backgroundColor: Colors.white,
-                borderColor: const Color(0xFFE2E1ED),
+                backgroundColor: context.themed(
+                  Colors.white,
+                  AppDarkColors.surface,
+                ),
+                borderColor: context.themed(
+                  const Color(0xFFE2E1ED),
+                  AppDarkColors.border,
+                ),
                 icon: Icons.support_agent_rounded,
-                iconColor: const Color(0xFF434655),
+                iconColor: context.themed(
+                  const Color(0xFF434655),
+                  AppDarkColors.textSecondary,
+                ),
                 label: 'Counselor',
+                labelColor: context.themed(
+                  const Color(0xFF434655),
+                  AppDarkColors.textSecondary,
+                ),
                 value: 'Guidance',
+                valueColor: context.themed(
+                  const Color(0xFF1A1B23),
+                  AppDarkColors.textPrimary,
+                ),
                 onTap: () => context.push(AppRoutePaths.parentCounselor),
                 footer: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.verified_user_outlined,
                       size: 13,
-                      color: Color(0xFF0037B1),
+                      color: context.themed(
+                        const Color(0xFF0037B1),
+                        AppDarkColors.primaryForeground,
+                      ),
                     ),
                     const SizedBox(width: 4),
                     Expanded(
@@ -61,7 +82,10 @@ class BentoSnapshotGrid extends StatelessWidget {
                         'Academic Support',
                         overflow: TextOverflow.ellipsis,
                         style: AppTypography.labelSmall.copyWith(
-                          color: const Color(0xFF6B7280),
+                          color: context.themed(
+                            const Color(0xFF6B7280),
+                            AppDarkColors.textMuted,
+                          ),
                           fontSize: 10,
                           fontWeight: FontWeight.w500,
                         ),
@@ -77,16 +101,36 @@ class BentoSnapshotGrid extends StatelessWidget {
             Expanded(
               child: _BentoCard(
                 key: const Key('bento_attendance_card'),
-                backgroundColor: Colors.white,
-                borderColor: const Color(0xFFE2E1ED),
+                backgroundColor: context.themed(
+                  Colors.white,
+                  AppDarkColors.surface,
+                ),
+                borderColor: context.themed(
+                  const Color(0xFFE2E1ED),
+                  AppDarkColors.border,
+                ),
                 icon: Icons.calendar_today_rounded,
-                iconColor: const Color(0xFF434655),
+                iconColor: context.themed(
+                  const Color(0xFF434655),
+                  AppDarkColors.textSecondary,
+                ),
                 label: 'Attendance',
+                labelColor: context.themed(
+                  const Color(0xFF434655),
+                  AppDarkColors.textSecondary,
+                ),
                 value: attendancePercentage,
+                valueColor: context.themed(
+                  const Color(0xFF1A1B23),
+                  AppDarkColors.textPrimary,
+                ),
                 footer: Text(
                   '+2% this week',
                   style: AppTypography.labelSmall.copyWith(
-                    color: const Color(0xFF10B981),
+                    color: context.themed(
+                      const Color(0xFF10B981),
+                      AppDarkColors.success,
+                    ),
                     fontWeight: FontWeight.w400,
                     fontSize: 17,
                   ),
@@ -102,18 +146,33 @@ class BentoSnapshotGrid extends StatelessWidget {
             Expanded(
               child: _BentoCard(
                 key: const Key('bento_assignments_card'),
-                backgroundColor: const Color(0x1A8A4CFC),
+                backgroundColor: context.themed(
+                  const Color(0x1A8A4CFC),
+                  const Color(0x248A4CFC),
+                ),
                 borderColor: const Color(0x338A4CFC),
                 icon: Icons.assignment_outlined,
-                iconColor: const Color(0xFF8A4CFC),
+                iconColor: context.themed(
+                  const Color(0xFF8A4CFC),
+                  const Color(0xFFA78BFA),
+                ),
                 label: 'Assignments',
-                labelColor: const Color(0xFF8A4CFC),
+                labelColor: context.themed(
+                  const Color(0xFF8A4CFC),
+                  const Color(0xFFA78BFA),
+                ),
                 value: assignmentsPending,
-                valueColor: const Color(0xFF8A4CFC),
+                valueColor: context.themed(
+                  const Color(0xFF8A4CFC),
+                  const Color(0xFFC4B5FD),
+                ),
                 footer: Text(
                   'Pending',
                   style: AppTypography.labelSmall.copyWith(
-                    color: const Color(0xFF434655),
+                    color: context.themed(
+                      const Color(0xFF434655),
+                      AppDarkColors.textSecondary,
+                    ),
                     fontWeight: FontWeight.w400,
                     fontSize: 17,
                   ),
@@ -126,13 +185,20 @@ class BentoSnapshotGrid extends StatelessWidget {
             Expanded(
               child: _BentoCard(
                 key: const Key('bento_topic_card'),
-                backgroundColor: const Color(0x1A22D3EE),
+                backgroundColor: context.themed(
+                  const Color(0x1A22D3EE),
+                  const Color(0x2022D3EE),
+                ),
                 borderColor: const Color(0x3322D3EE),
                 icon: Icons.lightbulb_outline_rounded,
                 iconColor: const Color(0xFF22D3EE),
                 label: 'Current Topic',
                 labelColor: const Color(0xFF22D3EE),
                 value: activeTopic,
+                valueColor: context.themed(
+                  const Color(0xFF1A1B23),
+                  AppDarkColors.textPrimary,
+                ),
                 isTopicText: true,
                 footer: const SizedBox.shrink(),
                 onTap: () =>

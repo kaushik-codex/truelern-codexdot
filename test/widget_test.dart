@@ -86,7 +86,8 @@ void main() {
 
       // Advance past splash bootstrap delay (2500ms)
       await tester.pump(const Duration(milliseconds: 2600));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 450));
 
       // Verify navigation resolved unauthenticated state to OnboardingScreen (Screen 1: Learn with Fun)
       expect(find.text('Learn with Fun'), findsOneWidget);
@@ -95,17 +96,21 @@ void main() {
 
       // Tap Next to navigate to Screen 2: Grow Every Day
       await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 450));
       expect(find.text('Grow Every Day'), findsOneWidget);
 
       // Tap Next to navigate to Screen 3: Learning Without Limits
       await tester.tap(find.text('Next'));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 450));
       expect(find.text('Learning Without Limits'), findsOneWidget);
       expect(find.text('Get Started'), findsOneWidget);
 
-      // Tap Get Started to navigate to Login
+      // Tap Get Started to run rocket launch (650ms) and navigate to Login
       await tester.tap(find.text('Get Started'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 700));
       await tester.pumpAndSettle();
     },
   );

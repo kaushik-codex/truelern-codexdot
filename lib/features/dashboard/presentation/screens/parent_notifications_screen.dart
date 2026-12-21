@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/router/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_refresh_indicator.dart';
 import '../../../notifications/domain/entities/parent_notification_entity.dart';
 import '../../../notifications/presentation/controllers/parent_notifications_controller.dart';
@@ -125,19 +126,22 @@ class _ParentNotificationsScreenState
         }
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.themed(Colors.white, AppDarkColors.background),
         drawer: const ParentHamburgerDrawer(),
         body: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: LinearGradient(
-              begin: Alignment(-0.8, -0.9),
-              end: Alignment(0.8, 0.9),
-              colors: [
-                Color(0xFFF3E8FF),
-                Color(0xFFE0F2FE),
-                Color(0xFFFFFFFF),
-              ],
-              stops: [0.0, 0.5, 1.0],
+              begin: const Alignment(-0.8, -0.9),
+              end: const Alignment(0.8, 0.9),
+              colors: context.themedColors(
+                const [
+                  Color(0xFFF3E8FF),
+                  Color(0xFFE0F2FE),
+                  Color(0xFFFFFFFF),
+                ],
+                AppDarkColors.canvasGradient,
+              ),
+              stops: const [0.0, 0.5, 1.0],
             ),
           ),
           child: SafeArea(
@@ -233,10 +237,13 @@ class _ParentNotificationsScreenState
                   width: 40,
                   height: 40,
                   alignment: Alignment.center,
-                  child: const Icon(
+                  child: Icon(
                     Icons.arrow_back_ios_new,
                     size: 20,
-                    color: Color(0xFF191C1E),
+                    color: context.themed(
+                      const Color(0xFF191C1E),
+                      AppDarkColors.textPrimary,
+                    ),
                   ),
                 ),
               ),
@@ -247,7 +254,10 @@ class _ParentNotificationsScreenState
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 25.5,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF191C1E),
+                  color: context.themed(
+                    const Color(0xFF191C1E),
+                    AppDarkColors.textPrimary,
+                  ),
                   height: 32 / 24,
                 ),
               ),
@@ -255,7 +265,21 @@ class _ParentNotificationsScreenState
               // Button - More Options (Node 76:1458)
               PopupMenuButton<String>(
                 key: const Key('notifications_more_button'),
-                icon: SvgPicture.asset(_svgMore, width: 4, height: 16),
+                color: context.themed(
+                  Colors.white,
+                  AppDarkColors.surfaceElevated,
+                ),
+                icon: SvgPicture.asset(
+                  _svgMore,
+                  width: 4,
+                  height: 16,
+                  colorFilter: context.isDarkMode
+                      ? const ColorFilter.mode(
+                          AppDarkColors.textPrimary,
+                          BlendMode.srcIn,
+                        )
+                      : null,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -269,10 +293,13 @@ class _ParentNotificationsScreenState
                     value: 'preferences',
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.tune_rounded,
                           size: 18,
-                          color: Color(0xFF0037B1),
+                          color: context.themed(
+                            const Color(0xFF0037B1),
+                            AppDarkColors.primaryForeground,
+                          ),
                         ),
                         const SizedBox(width: 8),
                         Text(
@@ -280,6 +307,10 @@ class _ParentNotificationsScreenState
                           style: GoogleFonts.hankenGrotesk(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
+                            color: context.themed(
+                              const Color(0xFF1A1B23),
+                              AppDarkColors.textPrimary,
+                            ),
                           ),
                         ),
                       ],
@@ -318,8 +349,14 @@ class _ParentNotificationsScreenState
                 ),
                 decoration: BoxDecoration(
                   color: isSelected
-                      ? const Color(0xFF1E4ED8)
-                      : const Color(0xFFE8E7F3),
+                      ? context.themed(
+                          const Color(0xFF1E4ED8),
+                          AppDarkColors.primary,
+                        )
+                      : context.themed(
+                          const Color(0xFFE8E7F3),
+                          AppDarkColors.surfaceSecondary,
+                        ),
                   borderRadius: BorderRadius.circular(9999),
                   boxShadow: isSelected
                       ? const [
@@ -337,8 +374,14 @@ class _ParentNotificationsScreenState
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                     color: isSelected
-                        ? const Color(0xFFCAD3FF)
-                        : const Color(0xFF434655),
+                        ? context.themed(
+                            const Color(0xFFCAD3FF),
+                            Colors.white,
+                          )
+                        : context.themed(
+                            const Color(0xFF434655),
+                            AppDarkColors.textSecondary,
+                          ),
                     letterSpacing: 0.1,
                     height: 20 / 14,
                   ),
@@ -359,12 +402,15 @@ class _ParentNotificationsScreenState
           padding: const EdgeInsets.symmetric(vertical: 60),
           child: Column(
             children: [
-              const SizedBox(
+              SizedBox(
                 width: 36,
                 height: 36,
                 child: CircularProgressIndicator(
                   strokeWidth: 3,
-                  color: Color(0xFF1E4ED8),
+                  color: context.themed(
+                    const Color(0xFF1E4ED8),
+                    AppDarkColors.primaryForeground,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
@@ -373,7 +419,10 @@ class _ParentNotificationsScreenState
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
-                  color: const Color(0xFF747686),
+                  color: context.themed(
+                    const Color(0xFF747686),
+                    AppDarkColors.textMuted,
+                  ),
                 ),
               ),
             ],
@@ -387,9 +436,14 @@ class _ParentNotificationsScreenState
         width: double.infinity,
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.themed(Colors.white, AppDarkColors.surface),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFFFD8D8)),
+          border: Border.all(
+            color: context.themed(
+              const Color(0xFFFFD8D8),
+              AppDarkColors.error.withValues(alpha: 0.4),
+            ),
+          ),
           boxShadow: const [
             BoxShadow(
               color: Color(0x0A000000),
@@ -400,9 +454,12 @@ class _ParentNotificationsScreenState
         ),
         child: Column(
           children: [
-            const Icon(
+            Icon(
               Icons.error_outline_rounded,
-              color: Color(0xFFBA1A1A),
+              color: context.themed(
+                const Color(0xFFBA1A1A),
+                AppDarkColors.error,
+              ),
               size: 36,
             ),
             const SizedBox(height: 12),
@@ -411,7 +468,10 @@ class _ParentNotificationsScreenState
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF1A1B23),
+                color: context.themed(
+                  const Color(0xFF1A1B23),
+                  AppDarkColors.textPrimary,
+                ),
               ),
             ),
             const SizedBox(height: 6),
@@ -420,7 +480,10 @@ class _ParentNotificationsScreenState
               textAlign: TextAlign.center,
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 13,
-                color: const Color(0xFF747686),
+                color: context.themed(
+                  const Color(0xFF747686),
+                  AppDarkColors.textMuted,
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -433,7 +496,10 @@ class _ParentNotificationsScreenState
               icon: const Icon(Icons.refresh_rounded, size: 16),
               label: const Text('Try Again'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF1E4ED8),
+                backgroundColor: context.themed(
+                  const Color(0xFF1E4ED8),
+                  AppDarkColors.primary,
+                ),
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -453,8 +519,14 @@ class _ParentNotificationsScreenState
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
           decoration: BoxDecoration(
-            color: const Color(0xFFFAF8FF),
+            color: context.themed(
+              const Color(0xFFFAF8FF),
+              AppDarkColors.surface,
+            ),
             borderRadius: BorderRadius.circular(16),
+            border: context.isDarkMode
+                ? Border.all(color: AppDarkColors.border)
+                : null,
             boxShadow: const [
               BoxShadow(
                 color: Color(0x0A000000),
@@ -465,10 +537,13 @@ class _ParentNotificationsScreenState
           ),
           child: Column(
             children: [
-              const Icon(
+              Icon(
                 Icons.notifications_none_rounded,
                 size: 48,
-                color: Color(0xFF747686),
+                color: context.themed(
+                  const Color(0xFF747686),
+                  AppDarkColors.textMuted,
+                ),
               ),
               const SizedBox(height: 16),
               Text(
@@ -476,7 +551,10 @@ class _ParentNotificationsScreenState
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF1A1B23),
+                  color: context.themed(
+                    const Color(0xFF1A1B23),
+                    AppDarkColors.textPrimary,
+                  ),
                 ),
               ),
               const SizedBox(height: 8),
@@ -485,7 +563,10 @@ class _ParentNotificationsScreenState
                 textAlign: TextAlign.center,
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 14,
-                  color: const Color(0xFF747686),
+                  color: context.themed(
+                    const Color(0xFF747686),
+                    AppDarkColors.textMuted,
+                  ),
                 ),
               ),
             ],
@@ -523,7 +604,7 @@ class _ParentNotificationsScreenState
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFFAF8FF),
+        color: context.themed(const Color(0xFFFAF8FF), AppDarkColors.surface),
         borderRadius: BorderRadius.circular(16),
         border: const Border(
           left: BorderSide(color: Color(0xFF22D3EE), width: 4),
@@ -545,7 +626,10 @@ class _ParentNotificationsScreenState
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: const Color(0x1A22D3EE),
+              color: context.themed(
+                const Color(0x1A22D3EE),
+                const Color(0x2622D3EE),
+              ),
               borderRadius: BorderRadius.circular(12),
             ),
             alignment: Alignment.center,
@@ -579,7 +663,10 @@ class _ParentNotificationsScreenState
                         vertical: 2,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFDBEAFE),
+                        color: context.themed(
+                          const Color(0xFFDBEAFE),
+                          AppDarkColors.infoBg,
+                        ),
                         borderRadius: BorderRadius.circular(9999),
                       ),
                       child: Text(
@@ -587,7 +674,10 @@ class _ParentNotificationsScreenState
                         style: GoogleFonts.hankenGrotesk(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF1D4ED8),
+                          color: context.themed(
+                            const Color(0xFF1D4ED8),
+                            AppDarkColors.primaryForeground,
+                          ),
                           letterSpacing: 0.5,
                           height: 15 / 10,
                         ),
@@ -598,7 +688,10 @@ class _ParentNotificationsScreenState
                       style: GoogleFonts.hankenGrotesk(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0xFF434655),
+                        color: context.themed(
+                          const Color(0xFF434655),
+                          AppDarkColors.textSecondary,
+                        ),
                         height: 16 / 12,
                       ),
                     ),
@@ -613,7 +706,10 @@ class _ParentNotificationsScreenState
                   style: GoogleFonts.hankenGrotesk(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xFF1A1B23),
+                    color: context.themed(
+                      const Color(0xFF1A1B23),
+                      AppDarkColors.textPrimary,
+                    ),
                     height: 24 / 16,
                   ),
                 ),
@@ -626,7 +722,10 @@ class _ParentNotificationsScreenState
                   style: GoogleFonts.hankenGrotesk(
                     fontSize: 15,
                     fontWeight: FontWeight.w400,
-                    color: const Color(0xFF434655),
+                    color: context.themed(
+                      const Color(0xFF434655),
+                      AppDarkColors.textSecondary,
+                    ),
                     height: 20 / 14,
                   ),
                 ),
@@ -645,7 +744,10 @@ class _ParentNotificationsScreenState
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF0037B1),
+                      color: context.themed(
+                        const Color(0xFF0037B1),
+                        AppDarkColors.primary,
+                      ),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
@@ -673,7 +775,7 @@ class _ParentNotificationsScreenState
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFFAF8FF),
+        color: context.themed(const Color(0xFFFAF8FF), AppDarkColors.surface),
         borderRadius: BorderRadius.circular(16),
         border: const Border(
           left: BorderSide(color: Color(0xFFA855F7), width: 4),
@@ -695,7 +797,10 @@ class _ParentNotificationsScreenState
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: const Color(0x1AA855F7),
+              color: context.themed(
+                const Color(0x1AA855F7),
+                const Color(0x26A855F7),
+              ),
               borderRadius: BorderRadius.circular(12),
             ),
             alignment: Alignment.center,
@@ -727,7 +832,10 @@ class _ParentNotificationsScreenState
                         vertical: 2,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFEDD5),
+                        color: context.themed(
+                          const Color(0xFFFFEDD5),
+                          AppDarkColors.warningBg,
+                        ),
                         borderRadius: BorderRadius.circular(9999),
                       ),
                       child: Text(
@@ -735,7 +843,10 @@ class _ParentNotificationsScreenState
                         style: GoogleFonts.hankenGrotesk(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFFC2410C),
+                          color: context.themed(
+                            const Color(0xFFC2410C),
+                            AppDarkColors.warning,
+                          ),
                           letterSpacing: 0.5,
                           height: 15 / 10,
                         ),
@@ -746,7 +857,10 @@ class _ParentNotificationsScreenState
                       style: GoogleFonts.hankenGrotesk(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0xFF434655),
+                        color: context.themed(
+                          const Color(0xFF434655),
+                          AppDarkColors.textSecondary,
+                        ),
                         height: 16 / 12,
                       ),
                     ),
@@ -761,7 +875,10 @@ class _ParentNotificationsScreenState
                   style: GoogleFonts.hankenGrotesk(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xFF1A1B23),
+                    color: context.themed(
+                      const Color(0xFF1A1B23),
+                      AppDarkColors.textPrimary,
+                    ),
                     height: 24 / 16,
                   ),
                 ),
@@ -774,7 +891,10 @@ class _ParentNotificationsScreenState
                   style: GoogleFonts.hankenGrotesk(
                     fontSize: 15,
                     fontWeight: FontWeight.w400,
-                    color: const Color(0xFF434655),
+                    color: context.themed(
+                      const Color(0xFF434655),
+                      AppDarkColors.textSecondary,
+                    ),
                     height: 20 / 14,
                   ),
                 ),
@@ -793,7 +913,10 @@ class _ParentNotificationsScreenState
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF0037B1),
+                      color: context.themed(
+                        const Color(0xFF0037B1),
+                        AppDarkColors.primary,
+                      ),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
@@ -821,10 +944,16 @@ class _ParentNotificationsScreenState
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFFAF8FF),
+        color: context.themed(const Color(0xFFFAF8FF), AppDarkColors.surface),
         borderRadius: BorderRadius.circular(16),
-        border: const Border(
-          left: BorderSide(color: Color(0xFF0037B1), width: 4),
+        border: Border(
+          left: BorderSide(
+            color: context.themed(
+              const Color(0xFF0037B1),
+              AppDarkColors.primary,
+            ),
+            width: 4,
+          ),
         ),
         boxShadow: const [
           BoxShadow(
@@ -845,7 +974,13 @@ class _ParentNotificationsScreenState
             padding: const EdgeInsets.all(2),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: const Color(0x330037B1), width: 2),
+              border: Border.all(
+                color: context.themed(
+                  const Color(0x330037B1),
+                  AppDarkColors.border,
+                ),
+                width: 2,
+              ),
             ),
             child: ClipOval(
               child: Image.asset(
@@ -853,9 +988,12 @@ class _ParentNotificationsScreenState
                 width: 44,
                 height: 44,
                 fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => const Icon(
+                errorBuilder: (context, error, stackTrace) => Icon(
                   Icons.person_rounded,
-                  color: Color(0xFF0037B1),
+                  color: context.themed(
+                    const Color(0xFF0037B1),
+                    AppDarkColors.primaryForeground,
+                  ),
                   size: 24,
                 ),
               ),
@@ -879,7 +1017,10 @@ class _ParentNotificationsScreenState
                         vertical: 2,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFDCFCE7),
+                        color: context.themed(
+                          const Color(0xFFDCFCE7),
+                          AppDarkColors.successBg,
+                        ),
                         borderRadius: BorderRadius.circular(9999),
                       ),
                       child: Text(
@@ -887,7 +1028,10 @@ class _ParentNotificationsScreenState
                         style: GoogleFonts.hankenGrotesk(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF15803D),
+                          color: context.themed(
+                            const Color(0xFF15803D),
+                            AppDarkColors.success,
+                          ),
                           letterSpacing: 0.5,
                           height: 15 / 10,
                         ),
@@ -898,7 +1042,10 @@ class _ParentNotificationsScreenState
                       style: GoogleFonts.hankenGrotesk(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0xFF434655),
+                        color: context.themed(
+                          const Color(0xFF434655),
+                          AppDarkColors.textSecondary,
+                        ),
                         height: 16 / 12,
                       ),
                     ),
@@ -913,7 +1060,10 @@ class _ParentNotificationsScreenState
                   style: GoogleFonts.hankenGrotesk(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
-                    color: const Color(0xFF1A1B23),
+                    color: context.themed(
+                      const Color(0xFF1A1B23),
+                      AppDarkColors.textPrimary,
+                    ),
                     height: 24 / 16,
                   ),
                 ),
@@ -926,7 +1076,10 @@ class _ParentNotificationsScreenState
                   style: GoogleFonts.hankenGrotesk(
                     fontSize: 15,
                     fontWeight: FontWeight.w400,
-                    color: const Color(0xFF434655),
+                    color: context.themed(
+                      const Color(0xFF434655),
+                      AppDarkColors.textSecondary,
+                    ),
                     height: 20 / 14,
                   ),
                 ),
@@ -948,7 +1101,10 @@ class _ParentNotificationsScreenState
                       color: Colors.transparent,
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                        color: const Color(0xFF747686),
+                        color: context.themed(
+                          const Color(0xFF747686),
+                          AppDarkColors.borderMedium,
+                        ),
                         width: 1,
                       ),
                     ),
@@ -957,7 +1113,10 @@ class _ParentNotificationsScreenState
                       style: GoogleFonts.hankenGrotesk(
                         fontSize: 15,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0xFF0037B1),
+                        color: context.themed(
+                          const Color(0xFF0037B1),
+                          AppDarkColors.primaryForeground,
+                        ),
                         letterSpacing: 0.1,
                         height: 20 / 14,
                       ),
@@ -978,13 +1137,16 @@ class _ParentNotificationsScreenState
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
         child: Container(
-          decoration: const BoxDecoration(
-            color: Color(0xCCFAF8FF),
-            borderRadius: BorderRadius.only(
+          decoration: BoxDecoration(
+            color: context.themed(
+              const Color(0xCCFAF8FF),
+              AppDarkColors.navBackground,
+            ),
+            borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(24),
               topRight: Radius.circular(24),
             ),
-            boxShadow: [
+            boxShadow: const [
               BoxShadow(
                 color: Color(0x0A000000),
                 blurRadius: 20,
@@ -1037,12 +1199,19 @@ class _ParentNotificationsScreenState
     required bool isActive,
     required VoidCallback onTap,
   }) {
-    final color = isActive ? const Color(0xFF0037B1) : const Color(0xFF434655);
+    final color = isActive
+        ? context.themed(const Color(0xFF0037B1), AppDarkColors.navActive)
+        : context.themed(
+            const Color(0xFF434655),
+            AppDarkColors.navInactive,
+          );
 
     return Expanded(
       child: InkWell(
         onTap: onTap,
-        splashColor: const Color(0xFF0037B1).withValues(alpha: 0.08),
+        splashColor: context
+            .themed(const Color(0xFF0037B1), AppDarkColors.primary)
+            .withValues(alpha: 0.08),
         highlightColor: Colors.transparent,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

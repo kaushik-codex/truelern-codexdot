@@ -1,5 +1,11 @@
 import 'package:flutter/cupertino.dart'
-    show CupertinoAlertDialog, CupertinoDialogAction, showCupertinoDialog;
+    show
+        CupertinoAlertDialog,
+        CupertinoDialogAction,
+        CupertinoSwitch,
+        CupertinoTheme,
+        CupertinoThemeData,
+        showCupertinoDialog;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -7,6 +13,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/app_router.dart' show rootNavigatorKey;
 import '../../../../core/router/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/controllers/auth_state.dart';
 import '../controllers/parent_profile_controller.dart';
@@ -81,7 +89,10 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
       key: const Key('parent_profile_screen'),
       // No AppBar here — the shell screen suppresses its AppBar for this tab
       // and we build a custom one embedded in the body below.
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: context.themed(
+        const Color(0xFFF5F7FA),
+        AppDarkColors.background,
+      ),
       body: AppRefreshIndicator(
         onRefresh: _onRefresh,
         child: SingleChildScrollView(
@@ -313,13 +324,13 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
       child: Container(
         margin: EdgeInsets.zero,
         padding: const EdgeInsets.fromLTRB(16, 24, 16, 24),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.only(
+        decoration: BoxDecoration(
+          color: context.themed(Colors.white, AppDarkColors.background),
+          borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(32),
             topRight: Radius.circular(32),
           ),
-          boxShadow: [
+          boxShadow: const [
             BoxShadow(
               color: Color(0x1A0F172A),
               blurRadius: 25,
@@ -343,7 +354,10 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 21.5,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFF0F172A),
+                  color: context.themed(
+                    const Color(0xFF0F172A),
+                    AppDarkColors.textPrimary,
+                  ),
                   height: 28 / 20,
                 ),
               ),
@@ -369,13 +383,21 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
     );
   }
 
-  /// White bordered card with 4 menu items and dividers between them.
+  /// White bordered card with menu items and dividers between them.
   Widget _buildMenuCard(BuildContext context) {
+    final dividerColor = context.themed(
+      const Color(0x33C4C5D7),
+      AppDarkColors.border,
+    );
+
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themed(Colors.white, AppDarkColors.surface),
         border: Border.all(
-          color: const Color(0x4DC4C5D7), // rgba(196,197,215,0.3)
+          color: context.themed(
+            const Color(0x4DC4C5D7), // rgba(196,197,215,0.3)
+            AppDarkColors.border,
+          ),
           width: 1,
         ),
         borderRadius: BorderRadius.circular(12),
@@ -388,23 +410,88 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
         ],
       ),
       child: Column(
-        children: List.generate(_menuItems.length, (index) {
-          final item = _menuItems[index];
-          final isLast = index == _menuItems.length - 1;
-          return Column(
-            children: [
-              _buildMenuItem(context, item),
-              if (!isLast)
-                const Divider(
+        children: [
+          ...List.generate(_menuItems.length, (index) {
+            final item = _menuItems[index];
+            return Column(
+              children: [
+                _buildMenuItem(context, item),
+                Divider(
                   height: 1,
                   thickness: 1,
-                  color: Color(0x33C4C5D7), // rgba(196,197,215,0.2)
+                  color: dividerColor,
                   indent: 0,
                   endIndent: 0,
                 ),
-            ],
-          );
-        }),
+              ],
+            );
+          }),
+          _buildDarkModeRow(context),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDarkModeRow(BuildContext context) {
+    final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
+
+    return InkWell(
+      key: const Key('profile_dark_mode_row'),
+      borderRadius: const BorderRadius.only(
+        bottomLeft: Radius.circular(12),
+        bottomRight: Radius.circular(12),
+      ),
+      onTap: () => ref.read(themeModeProvider.notifier).setDarkMode(!isDark),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        child: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: context.themed(
+                  const Color(0xFFF1F5F9),
+                  AppDarkColors.surfaceSecondary,
+                ),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Icon(
+                isDark ? Icons.dark_mode_rounded : Icons.dark_mode_outlined,
+                size: 20,
+                color: context.themed(
+                  const Color(0xFF475569),
+                  AppDarkColors.primaryForeground,
+                ),
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Text(
+                'Dark Mode',
+                style: GoogleFonts.hankenGrotesk(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w500,
+                  color: context.themed(
+                    const Color(0xFF1F2937),
+                    AppDarkColors.textPrimary,
+                  ),
+                  height: 24 / 16,
+                ),
+              ),
+            ),
+            CupertinoSwitch(
+              key: const Key('profile_dark_mode_switch'),
+              value: isDark,
+              activeTrackColor: context.themed(
+                const Color(0xFF0037B1),
+                AppDarkColors.primary,
+              ),
+              onChanged: (value) =>
+                  ref.read(themeModeProvider.notifier).setDarkMode(value),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -446,10 +533,20 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: context.themed(
+                  const Color(0xFFF1F5F9),
+                  AppDarkColors.surfaceSecondary,
+                ),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(item.icon, size: 20, color: const Color(0xFF475569)),
+              child: Icon(
+                item.icon,
+                size: 20,
+                color: context.themed(
+                  const Color(0xFF475569),
+                  AppDarkColors.textSecondary,
+                ),
+              ),
             ),
 
             const SizedBox(width: 16),
@@ -461,17 +558,23 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 17,
                   fontWeight: FontWeight.w500,
-                  color: const Color(0xFF1F2937),
+                  color: context.themed(
+                    const Color(0xFF1F2937),
+                    AppDarkColors.textPrimary,
+                  ),
                   height: 24 / 16,
                 ),
               ),
             ),
 
             // Chevron right (Node 76:1748 / similar)
-            const Icon(
+            Icon(
               Icons.chevron_right_rounded,
               size: 20,
-              color: Color(0xFF94A3B8),
+              color: context.themed(
+                const Color(0xFF94A3B8),
+                AppDarkColors.textMuted,
+              ),
             ),
           ],
         ),
@@ -488,60 +591,74 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
     Key? cancelKey,
     Key? confirmKey,
   }) {
+    final isDark = context.isDarkMode;
     return showCupertinoDialog<void>(
       context: context,
-      builder: (dialogContext) => CupertinoAlertDialog(
-        title: Text(
-          title,
-          style: GoogleFonts.hankenGrotesk(
-            fontSize: 17,
-            fontWeight: FontWeight.w700,
-            color: const Color(0xFF0F172A),
-          ),
+      builder: (dialogContext) => CupertinoTheme(
+        data: CupertinoThemeData(
+          brightness: isDark ? Brightness.dark : Brightness.light,
         ),
-        content: Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: Text(
-            message,
+        child: CupertinoAlertDialog(
+          title: Text(
+            title,
             style: GoogleFonts.hankenGrotesk(
-              fontSize: 13.5,
-              fontWeight: FontWeight.w400,
-              color: const Color(0xFF475569),
-              height: 1.35,
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: isDark
+                  ? AppDarkColors.textPrimary
+                  : const Color(0xFF0F172A),
             ),
           ),
+          content: Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              message,
+              style: GoogleFonts.hankenGrotesk(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w400,
+                color: isDark
+                    ? AppDarkColors.textSecondary
+                    : const Color(0xFF475569),
+                height: 1.35,
+              ),
+            ),
+          ),
+          actions: [
+            CupertinoDialogAction(
+              key: cancelKey,
+              isDefaultAction: true,
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(
+                'Cancel',
+                style: GoogleFonts.hankenGrotesk(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: isDark
+                      ? AppDarkColors.primaryForeground
+                      : const Color(0xFF0037B1),
+                ),
+              ),
+            ),
+            CupertinoDialogAction(
+              key: confirmKey,
+              isDestructiveAction: true,
+              onPressed: () async {
+                Navigator.of(dialogContext).pop();
+                await onConfirm();
+              },
+              child: Text(
+                confirmLabel,
+                style: GoogleFonts.hankenGrotesk(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: isDark
+                      ? AppDarkColors.error
+                      : const Color(0xFFEF4444),
+                ),
+              ),
+            ),
+          ],
         ),
-        actions: [
-          CupertinoDialogAction(
-            key: cancelKey,
-            isDefaultAction: true,
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(
-              'Cancel',
-              style: GoogleFonts.hankenGrotesk(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: const Color(0xFF0037B1),
-              ),
-            ),
-          ),
-          CupertinoDialogAction(
-            key: confirmKey,
-            isDestructiveAction: true,
-            onPressed: () async {
-              Navigator.of(dialogContext).pop();
-              await onConfirm();
-            },
-            child: Text(
-              confirmLabel,
-              style: GoogleFonts.hankenGrotesk(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: const Color(0xFFEF4444),
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -577,19 +694,28 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
       child: Container(
         padding: const EdgeInsets.all(17),
         decoration: BoxDecoration(
-          color: const Color(0xFFF1F5F9),
+          color: context.themed(
+            const Color(0xFFF1F5F9),
+            AppDarkColors.surface,
+          ),
           border: Border.all(
-            color: const Color(0xFFE2E8F0),
+            color: context.themed(
+              const Color(0xFFE2E8F0),
+              AppDarkColors.border,
+            ),
             width: 1,
           ),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           children: [
-            const Icon(
+            Icon(
               Icons.logout_rounded,
               size: 20,
-              color: Color(0xFF475569),
+              color: context.themed(
+                const Color(0xFF475569),
+                AppDarkColors.textSecondary,
+              ),
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -598,15 +724,21 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 17,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFF475569),
+                  color: context.themed(
+                    const Color(0xFF475569),
+                    AppDarkColors.textSecondary,
+                  ),
                   height: 24 / 16,
                 ),
               ),
             ),
-            const Icon(
+            Icon(
               Icons.chevron_right_rounded,
               size: 20,
-              color: Color(0xFF475569),
+              color: context.themed(
+                const Color(0xFF475569),
+                AppDarkColors.textSecondary,
+              ),
             ),
           ],
         ),
@@ -636,9 +768,15 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
       child: Container(
         padding: const EdgeInsets.all(17),
         decoration: BoxDecoration(
-          color: const Color(0x33FFDAD6), // rgba(255,218,214,0.2)
+          color: context.themed(
+            const Color(0x33FFDAD6), // rgba(255,218,214,0.2)
+            AppDarkColors.errorBg,
+          ),
           border: Border.all(
-            color: const Color(0x80FFDAD6), // rgba(255,218,214,0.5)
+            color: context.themed(
+              const Color(0x80FFDAD6), // rgba(255,218,214,0.5)
+              const Color(0x4DEF4444),
+            ),
             width: 1,
           ),
           borderRadius: BorderRadius.circular(12),
@@ -646,10 +784,13 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
         child: Row(
           children: [
             // Red trash icon
-            const Icon(
+            Icon(
               Icons.delete_outline_rounded,
               size: 20,
-              color: Color(0xFFEF4444),
+              color: context.themed(
+                const Color(0xFFEF4444),
+                AppDarkColors.error,
+              ),
             ),
 
             const SizedBox(width: 16),
@@ -661,17 +802,23 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 17,
                   fontWeight: FontWeight.w500,
-                  color: const Color(0xFFEF4444),
+                  color: context.themed(
+                    const Color(0xFFEF4444),
+                    AppDarkColors.error,
+                  ),
                   height: 24 / 16,
                 ),
               ),
             ),
 
             // Chevron right (also red in Figma)
-            const Icon(
+            Icon(
               Icons.chevron_right_rounded,
               size: 20,
-              color: Color(0xFFEF4444),
+              color: context.themed(
+                const Color(0xFFEF4444),
+                AppDarkColors.error,
+              ),
             ),
           ],
         ),

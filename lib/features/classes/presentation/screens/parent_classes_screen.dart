@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../dashboard/domain/entities/child_entity.dart';
 import '../../../dashboard/presentation/controllers/children_controller.dart';
@@ -264,12 +265,15 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
     return Scaffold(
       key: const Key('parent_classes_screen'),
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFFF3E8FF), Color(0xFFE0F2FE), Color(0xFFFFFFFF)],
-            stops: [0.0, 0.5, 1.0],
+            colors: context.themedColors(
+              const [Color(0xFFF3E8FF), Color(0xFFE0F2FE), Color(0xFFFFFFFF)],
+              AppDarkColors.canvasGradient,
+            ),
+            stops: const [0.0, 0.5, 1.0],
           ),
         ),
         child: SafeArea(
@@ -303,14 +307,20 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
           IconButton(
             key: const Key('classes_menu_button'),
             icon: Navigator.of(context).canPop()
-                ? const Icon(
+                ? Icon(
                     Icons.arrow_back_ios_new,
-                    color: Color(0xFF191C1E),
+                    color: context.themed(
+                      const Color(0xFF191C1E),
+                      AppDarkColors.textPrimary,
+                    ),
                     size: 20,
                   )
-                : const Icon(
+                : Icon(
                     Icons.menu_rounded,
-                    color: Color(0xFF191C1E),
+                    color: context.themed(
+                      const Color(0xFF191C1E),
+                      AppDarkColors.textPrimary,
+                    ),
                     size: 24,
                   ),
             onPressed: () {
@@ -329,7 +339,10 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
             style: AppTypography.displayLarge.copyWith(
               fontSize: 25.5,
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF191C1E),
+              color: context.themed(
+                const Color(0xFF191C1E),
+                AppDarkColors.textPrimary,
+              ),
               letterSpacing: -0.5,
             ),
           ),
@@ -337,9 +350,12 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
           // Right: Notification Bell Button (matched to Home)
           IconButton(
             key: const Key('classes_notifications_button'),
-            icon: const Icon(
+            icon: Icon(
               Icons.notifications_none_rounded,
-              color: Color(0xFF1E4ED8),
+              color: context.themed(
+                const Color(0xFF1E4ED8),
+                AppDarkColors.primaryForeground,
+              ),
               size: 24,
             ),
             onPressed: () => context.push(AppRoutePaths.notifications),
@@ -359,7 +375,11 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
   }) {
     return RefreshIndicator(
       onRefresh: _onRefresh,
-      color: const Color(0xFF0037B1),
+      color: context.themed(
+        const Color(0xFF0037B1),
+        AppDarkColors.primaryForeground,
+      ),
+      backgroundColor: context.appColors.surface,
       child: CustomScrollView(
         key: const Key('classes_scroll_view'),
         physics: const AlwaysScrollableScrollPhysics(),
@@ -413,10 +433,13 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
                     child: Image.asset(
                       'assets/images/figma_cal_single.png',
                       fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) => const Icon(
+                      errorBuilder: (context, error, stackTrace) => Icon(
                         Icons.calendar_month_rounded,
                         size: 96,
-                        color: Color(0xFF0037B1),
+                        color: context.themed(
+                          const Color(0xFF0037B1),
+                          AppDarkColors.primaryForeground,
+                        ),
                       ),
                     ),
                   ),
@@ -430,7 +453,10 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
                     style: AppTypography.displayLarge.copyWith(
                       fontSize: 25.5,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF0F172A),
+                      color: context.themed(
+                        const Color(0xFF0F172A),
+                        AppDarkColors.textPrimary,
+                      ),
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -518,9 +544,21 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
                     context.push('/parent/classes/program');
                   },
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF0037B1),
-                    backgroundColor: Colors.white,
-                    side: const BorderSide(color: Color(0xFF0037B1), width: 1),
+                    foregroundColor: context.themed(
+                      const Color(0xFF0037B1),
+                      AppDarkColors.primaryForeground,
+                    ),
+                    backgroundColor: context.themed(
+                      Colors.white,
+                      AppDarkColors.surface,
+                    ),
+                    side: BorderSide(
+                      color: context.themed(
+                        const Color(0xFF0037B1),
+                        AppDarkColors.primaryForeground,
+                      ),
+                      width: 1,
+                    ),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 24,
                       vertical: 12,
@@ -534,7 +572,10 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
                   child: Text(
                     'Explore Programs',
                     style: AppTypography.labelLarge.copyWith(
-                      color: const Color(0xFF0037B1),
+                      color: context.themed(
+                        const Color(0xFF0037B1),
+                        AppDarkColors.primaryForeground,
+                      ),
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                     ),

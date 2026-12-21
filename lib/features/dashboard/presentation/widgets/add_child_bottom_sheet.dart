@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/router/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../onboarding/presentation/controllers/onboarding_controller.dart';
 import '../../data/models/add_child_request_dto.dart';
 import '../../data/repositories/dashboard_repository_impl.dart';
@@ -133,9 +134,9 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      decoration: BoxDecoration(
+        color: context.themed(Colors.white, AppDarkColors.surface),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       padding: EdgeInsets.only(
         left: 20,
@@ -169,7 +170,10 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF0F172A),
+                  color: context.themed(
+                    const Color(0xFF0F172A),
+                    AppDarkColors.textPrimary,
+                  ),
                 ),
               ),
               const SizedBox(height: 4),
@@ -177,7 +181,10 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
                 'Enter child details to link them to your parent account.',
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 14,
-                  color: const Color(0xFF64748B),
+                  color: context.themed(
+                    const Color(0xFF64748B),
+                    AppDarkColors.textSecondary,
+                  ),
                 ),
               ),
               const SizedBox(height: 20),
@@ -186,15 +193,26 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFF1F2),
+                    color: context.themed(
+                      const Color(0xFFFFF1F2),
+                      AppDarkColors.errorBg,
+                    ),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFFFECDD3)),
+                    border: Border.all(
+                      color: context.themed(
+                        const Color(0xFFFECDD3),
+                        AppDarkColors.error,
+                      ),
+                    ),
                   ),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.error_outline,
-                        color: Color(0xFFE11D48),
+                        color: context.themed(
+                          const Color(0xFFE11D48),
+                          AppDarkColors.error,
+                        ),
                         size: 18,
                       ),
                       const SizedBox(width: 8),
@@ -203,7 +221,10 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
                           _errorMessage!,
                           style: GoogleFonts.hankenGrotesk(
                             fontSize: 13,
-                            color: const Color(0xFF9F1239),
+                            color: context.themed(
+                              const Color(0xFF9F1239),
+                              AppDarkColors.error,
+                            ),
                           ),
                         ),
                       ),
@@ -219,7 +240,10 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFF334155),
+                  color: context.themed(
+                    const Color(0xFF334155),
+                    AppDarkColors.textSecondary,
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
@@ -262,7 +286,10 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFF334155),
+                  color: context.themed(
+                    const Color(0xFF334155),
+                    AppDarkColors.textSecondary,
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
@@ -311,7 +338,10 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFF334155),
+                  color: context.themed(
+                    const Color(0xFF334155),
+                    AppDarkColors.textSecondary,
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
@@ -366,7 +396,10 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
                           style: GoogleFonts.hankenGrotesk(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xFF334155),
+                            color: context.themed(
+                              const Color(0xFF334155),
+                              AppDarkColors.textSecondary,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -426,7 +459,10 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
                           style: GoogleFonts.hankenGrotesk(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xFF334155),
+                            color: context.themed(
+                              const Color(0xFF334155),
+                              AppDarkColors.textSecondary,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -482,7 +518,10 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
                 style: GoogleFonts.hankenGrotesk(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFF334155),
+                  color: context.themed(
+                    const Color(0xFF334155),
+                    AppDarkColors.textSecondary,
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
@@ -496,14 +535,22 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
                   ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(
+                      color: context.themed(
+                        const Color(0xFFE2E8F0),
+                        AppDarkColors.border,
+                      ),
+                    ),
                   ),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.calendar_today_outlined,
                         size: 18,
-                        color: Color(0xFF64748B),
+                        color: context.themed(
+                          const Color(0xFF64748B),
+                          AppDarkColors.textMuted,
+                        ),
                       ),
                       const SizedBox(width: 10),
                       Text(
@@ -512,7 +559,10 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
                             : 'Select date of birth',
                         style: GoogleFonts.hankenGrotesk(
                           color: _selectedDob != null
-                              ? const Color(0xFF0F172A)
+                              ? context.themed(
+                                  const Color(0xFF0F172A),
+                                  AppDarkColors.textPrimary,
+                                )
                               : const Color(0xFF94A3B8),
                           fontSize: 14,
                         ),
@@ -546,12 +596,20 @@ class _AddChildBottomSheetState extends ConsumerState<AddChildBottomSheet> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        side: const BorderSide(color: Color(0xFFCBD5E1)),
+                        side: BorderSide(
+                          color: context.themed(
+                            const Color(0xFFCBD5E1),
+                            AppDarkColors.borderMedium,
+                          ),
+                        ),
                       ),
                       child: Text(
                         'Cancel',
                         style: GoogleFonts.hankenGrotesk(
-                          color: const Color(0xFF475569),
+                          color: context.themed(
+                            const Color(0xFF475569),
+                            AppDarkColors.textSecondary,
+                          ),
                         ),
                       ),
                     ),

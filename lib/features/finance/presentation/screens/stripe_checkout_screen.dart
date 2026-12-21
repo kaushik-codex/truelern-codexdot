@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
+import '../../../../core/theme/app_colors.dart';
 import '../../domain/entities/stripe_checkout_entity.dart';
 
 /// Secure in-app Stripe Checkout presentation screen.
@@ -133,18 +134,29 @@ class _StripeCheckoutScreenState extends State<StripeCheckoutScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: const Key('stripe_checkout_presentation_screen'),
+      backgroundColor: context.themed(Colors.white, AppDarkColors.background),
       appBar: AppBar(
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.lock_outline, size: 18, color: Color(0xFF15803D)),
+            Icon(
+              Icons.lock_outline,
+              size: 18,
+              color: context.themed(
+                const Color(0xFF15803D),
+                AppDarkColors.success,
+              ),
+            ),
             const SizedBox(width: 8),
             Text(
               widget.title,
               style: GoogleFonts.hankenGrotesk(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFF1A1B23),
+                color: context.themed(
+                  const Color(0xFF1A1B23),
+                  AppDarkColors.textPrimary,
+                ),
               ),
             ),
           ],
@@ -156,7 +168,13 @@ class _StripeCheckoutScreenState extends State<StripeCheckoutScreen> {
         surfaceTintColor: Colors.transparent,
         leading: IconButton(
           key: const Key('stripe_checkout_close_button'),
-          icon: const Icon(Icons.close, color: Color(0xFF1A1B23)),
+          icon: Icon(
+            Icons.close,
+            color: context.themed(
+              const Color(0xFF1A1B23),
+              AppDarkColors.textPrimary,
+            ),
+          ),
           onPressed: () {
             Navigator.of(context).pop(CheckoutReturnResult.closed);
           },
@@ -171,9 +189,12 @@ class _StripeCheckoutScreenState extends State<StripeCheckoutScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.error_outline,
-                      color: Color(0xFFDC2626),
+                      color: context.themed(
+                        const Color(0xFFDC2626),
+                        AppDarkColors.error,
+                      ),
                       size: 48,
                     ),
                     const SizedBox(height: 16),
@@ -182,7 +203,10 @@ class _StripeCheckoutScreenState extends State<StripeCheckoutScreen> {
                       textAlign: TextAlign.center,
                       style: GoogleFonts.hankenGrotesk(
                         fontSize: 14,
-                        color: const Color(0xFF1A1B23),
+                        color: context.themed(
+                          const Color(0xFF1A1B23),
+                          AppDarkColors.textPrimary,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 16),
