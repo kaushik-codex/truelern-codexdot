@@ -181,8 +181,11 @@ class _ClassDetailsScreenState extends ConsumerState<ClassDetailsScreen>
             top: 8,
             bottom: 24,
           ),
-          child: Container(
-            decoration: BoxDecoration(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: Container(
+                decoration: BoxDecoration(
               color: context.themed(Colors.white, AppDarkColors.surface),
               borderRadius: BorderRadius.circular(24),
               border: context.isDarkMode
@@ -250,6 +253,8 @@ class _ClassDetailsScreenState extends ConsumerState<ClassDetailsScreen>
                   ),
                 ),
               ],
+            ),
+              ),
             ),
           ),
         ),

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -220,7 +222,7 @@ class ParentHamburgerDrawer extends ConsumerWidget {
 
     return Drawer(
       key: const Key('parent_hamburger_drawer'),
-      width: 332,
+      width: math.min(332.0, MediaQuery.sizeOf(context).width * 0.85),
       backgroundColor: context.themed(
         const Color(0xFFFAF8FF),
         AppDarkColors.drawerSurface,

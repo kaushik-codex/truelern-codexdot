@@ -539,8 +539,10 @@ class _AttachmentViewerScreenState
       return Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(28),
-          child: Container(
-            width: double.infinity,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: Container(
+              width: double.infinity,
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
               color: context.themed(Colors.white, AppDarkColors.surface),
@@ -671,6 +673,7 @@ class _AttachmentViewerScreenState
                 ),
               ],
             ),
+          ),
           ),
         ),
       );
@@ -822,8 +825,10 @@ class _AttachmentViewerScreenState
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(28),
-        child: Container(
-          width: double.infinity,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: Container(
+            width: double.infinity,
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: context.themed(Colors.white, AppDarkColors.surface),
@@ -961,6 +966,7 @@ class _AttachmentViewerScreenState
               ),
             ],
           ),
+        ),
         ),
       ),
     );

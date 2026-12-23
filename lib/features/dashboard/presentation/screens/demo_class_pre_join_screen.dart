@@ -573,29 +573,34 @@ class _DemoClassPreJoinScreenState extends ConsumerState<DemoClassPreJoinScreen>
                       horizontal: 16.0,
                       vertical: 12.0,
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        // B. Camera Preview Area with live device stream
-                        _buildCameraPreviewArea(studentName: studentName),
-                        const SizedBox(height: 20.0),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 600),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // B. Camera Preview Area with live device stream
+                            _buildCameraPreviewArea(studentName: studentName),
+                            const SizedBox(height: 20.0),
 
-                        // E. Device Check Section
-                        _buildDeviceCheckSection(),
-                        const SizedBox(height: 20.0),
+                            // E. Device Check Section
+                            _buildDeviceCheckSection(),
+                            const SizedBox(height: 20.0),
 
-                        // F. Participant Information Card
-                        _buildParticipantCard(
-                          studentName: studentName,
-                          teacher: teacher,
-                          booking: booking,
+                            // F. Participant Information Card
+                            _buildParticipantCard(
+                              studentName: studentName,
+                              teacher: teacher,
+                              booking: booking,
+                            ),
+                            const SizedBox(height: 24.0),
+
+                            // G. Join Controls
+                            _buildJoinControls(context),
+                            const SizedBox(height: 24.0),
+                          ],
                         ),
-                        const SizedBox(height: 24.0),
-
-                        // G. Join Controls
-                        _buildJoinControls(context),
-                        const SizedBox(height: 24.0),
-                      ],
+                      ),
                     ),
                   ),
                 ),

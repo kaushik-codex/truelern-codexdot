@@ -566,7 +566,7 @@ class AssignmentCard extends StatelessWidget {
                       ),
                       width: 1,
                     ),
-,,                    shape: RoundedRectangleBorder(
+                    shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
                     padding: const EdgeInsets.symmetric(

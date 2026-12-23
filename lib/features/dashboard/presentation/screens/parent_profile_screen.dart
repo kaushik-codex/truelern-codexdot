@@ -343,41 +343,46 @@ class _ParentProfileScreenState extends ConsumerState<ParentProfileScreen> {
             ),
           ],
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // "Account Overview" heading (Node 76:1739/76:1740)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Text(
-                'Account Overview',
-                style: GoogleFonts.hankenGrotesk(
-                  fontSize: 21.5,
-                  fontWeight: FontWeight.w600,
-                  color: context.themed(
-                    const Color(0xFF0F172A),
-                    AppDarkColors.textPrimary,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // "Account Overview" heading (Node 76:1739/76:1740)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: Text(
+                    'Account Overview',
+                    style: GoogleFonts.hankenGrotesk(
+                      fontSize: 21.5,
+                      fontWeight: FontWeight.w600,
+                      color: context.themed(
+                        const Color(0xFF0F172A),
+                        AppDarkColors.textPrimary,
+                      ),
+                      height: 28 / 20,
+                    ),
                   ),
-                  height: 28 / 20,
                 ),
-              ),
+
+                const SizedBox(height: 16),
+
+                // Menu items card (Node 76:1741)
+                _buildMenuCard(context),
+
+                const SizedBox(height: 20),
+
+                // Sign Out action row (matches Hamburger Drawer Sign Out behavior)
+                _buildSignOutRow(context),
+
+                const SizedBox(height: 12),
+
+                // Delete Account row (Node 76:1776)
+                _buildDeleteAccountRow(context),
+              ],
             ),
-
-            const SizedBox(height: 16),
-
-            // Menu items card (Node 76:1741)
-            _buildMenuCard(context),
-
-            const SizedBox(height: 20),
-
-            // Sign Out action row (matches Hamburger Drawer Sign Out behavior)
-            _buildSignOutRow(context),
-
-            const SizedBox(height: 12),
-
-            // Delete Account row (Node 76:1776)
-            _buildDeleteAccountRow(context),
-          ],
+          ),
         ),
       ),
     );

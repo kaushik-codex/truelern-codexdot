@@ -380,8 +380,11 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
         AppDarkColors.primaryForeground,
       ),
       backgroundColor: context.appColors.surface,
-      child: CustomScrollView(
-        key: const Key('classes_scroll_view'),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 768),
+          child: CustomScrollView(
+            key: const Key('classes_scroll_view'),
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverToBoxAdapter(
@@ -585,6 +588,8 @@ class _ParentClassesScreenState extends ConsumerState<ParentClassesScreen> {
             ),
           ),
         ],
+          ),
+        ),
       ),
     );
   }

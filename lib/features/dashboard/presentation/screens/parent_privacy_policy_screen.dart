@@ -118,14 +118,16 @@ class ParentPrivacyPolicyScreen extends StatelessWidget {
                                         ),
                                       ),
                                       const SizedBox(width: 6),
-                                      Text(
-                                        'Last updated: 01 September 2026',
-                                        style: GoogleFonts.hankenGrotesk(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.w500,
-                                          color: context.themed(
-                                            const Color(0xFF64748B),
-                                            AppDarkColors.textMuted,
+                                      Expanded(
+                                        child: Text(
+                                          'Last updated: 01 September 2026',
+                                          style: GoogleFonts.hankenGrotesk(
+                                            fontSize: 12.5,
+                                            fontWeight: FontWeight.w500,
+                                            color: context.themed(
+                                              const Color(0xFF64748B),
+                                              AppDarkColors.textMuted,
+                                            ),
                                           ),
                                         ),
                                       ),

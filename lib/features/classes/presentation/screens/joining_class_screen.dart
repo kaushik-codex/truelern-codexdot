@@ -302,6 +302,77 @@ class _JoiningClassScreenState extends ConsumerState<JoiningClassScreen>
         child: SafeArea(
           child: Stack(
             children: [
+              // Main Centered Content (Figma Frame 76:3264)
+              Positioned.fill(
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    return SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(vertical: 24),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: (constraints.maxHeight - 48)
+                              .clamp(0.0, double.infinity),
+                        ),
+                        child: Center(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 35),
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 400),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  // Large 3D Icon Container (Figma Nodes 76:3276 -> 76:3282)
+                                  _buildClayMicIcon(),
+                                  const SizedBox(height: 32),
+
+                                  // Heading 1 (Figma Nodes 76:3266, 76:3267)
+                                  Text(
+                                    _errorMessage != null
+                                        ? 'Unable to Join'
+                                        : 'Joining your class...',
+                                    textAlign: TextAlign.center,
+                                    style: GoogleFonts.hankenGrotesk(
+                                      fontSize: 30,
+                                      fontWeight: FontWeight.w700,
+                                      color: context.themed(
+                                        const Color(0xFF1A1B23),
+                                        AppDarkColors.textPrimary,
+                                      ),
+                                      height: 36 / 28,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+
+                                  // Subtitle - Class Title (Figma Nodes 76:3269, 76:3270)
+                                  Text(
+                                    title,
+                                    textAlign: TextAlign.center,
+                                    style: GoogleFonts.hankenGrotesk(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w400,
+                                      color: context.themed(
+                                        const Color(0xFF434655),
+                                        AppDarkColors.textSecondary,
+                                      ),
+                                      height: 24 / 16,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 48),
+
+                                  // Progress Indicator (Figma Nodes 76:3271 -> 76:3275)
+                                  _buildProgressIndicator(),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+
               // Subtle back/close button in top corner for parent convenience
               Positioned(
                 top: 12,
@@ -326,62 +397,6 @@ class _JoiningClassScreenState extends ConsumerState<JoiningClassScreen>
                       } catch (_) {}
                     }
                   },
-                ),
-              ),
-
-              // Main Centered Content (Figma Frame 76:3264)
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 35),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 400),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        // Large 3D Icon Container (Figma Nodes 76:3276 -> 76:3282)
-                        _buildClayMicIcon(),
-                        const SizedBox(height: 32),
-
-                        // Heading 1 (Figma Nodes 76:3266, 76:3267)
-                        Text(
-                          _errorMessage != null
-                              ? 'Unable to Join'
-                              : 'Joining your class...',
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.hankenGrotesk(
-                            fontSize: 30,
-                            fontWeight: FontWeight.w700,
-                            color: context.themed(
-                              const Color(0xFF1A1B23),
-                              AppDarkColors.textPrimary,
-                            ),
-                            height: 36 / 28,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-
-                        // Subtitle - Class Title (Figma Nodes 76:3269, 76:3270)
-                        Text(
-                          title,
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.hankenGrotesk(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w400,
-                            color: context.themed(
-                              const Color(0xFF434655),
-                              AppDarkColors.textSecondary,
-                            ),
-                            height: 24 / 16,
-                          ),
-                        ),
-                        const SizedBox(height: 48),
-
-                        // Progress Indicator (Figma Nodes 76:3271 -> 76:3275)
-                        _buildProgressIndicator(),
-                      ],
-                    ),
-                  ),
                 ),
               ),
             ],

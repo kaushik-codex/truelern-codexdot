@@ -112,119 +112,135 @@ class _ParentSecurityPrivacyScreenState
                       horizontal: 16,
                       vertical: 24,
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // ── SECURITY SECTION (Node 104:323) ──
-                        _buildSectionTitle('SECURITY'),
-                        const SizedBox(height: 12),
-                        _buildCardGroup([
-                          _buildSettingRow(
-                            iconPath: _svgLoginMethods,
-                            title: 'Login Methods',
-                            subtitle: 'WhatsApp, Email, PIN, Biometric',
-                            showDivider: true,
-                            onTap: () {
-                              context.push(AppRoutePaths.parentLoginMethods);
-                            },
-                          ),
-                          _buildBiometricRow(),
-                          _buildSettingRow(
-                            iconPath: _svgLoginDevices,
-                            title: 'Login & Devices',
-                            subtitle: 'Manage active sessions',
-                            showDivider: true,
-                            onTap: () {
-                              context.push(AppRoutePaths.parentLoginDevices);
-                            },
-                          ),
-                          _buildSettingRow(
-                            iconPath: _svgSecurityActivity,
-                            title: 'Recent Security Activity',
-                            subtitle: 'View login history',
-                            showDivider: false,
-                            onTap: () {
-                              context.push(
-                                AppRoutePaths.parentRecentSecurityActivity,
-                              );
-                            },
-                          ),
-                        ]),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 600),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // ── SECURITY SECTION (Node 104:323) ──
+                            _buildSectionTitle('SECURITY'),
+                            const SizedBox(height: 12),
+                            _buildCardGroup([
+                              _buildSettingRow(
+                                iconPath: _svgLoginMethods,
+                                title: 'Login Methods',
+                                subtitle: 'WhatsApp, Email, PIN, Biometric',
+                                showDivider: true,
+                                onTap: () {
+                                  context.push(
+                                    AppRoutePaths.parentLoginMethods,
+                                  );
+                                },
+                              ),
+                              _buildBiometricRow(),
+                              _buildSettingRow(
+                                iconPath: _svgLoginDevices,
+                                title: 'Login & Devices',
+                                subtitle: 'Manage active sessions',
+                                showDivider: true,
+                                onTap: () {
+                                  context.push(
+                                    AppRoutePaths.parentLoginDevices,
+                                  );
+                                },
+                              ),
+                              _buildSettingRow(
+                                iconPath: _svgSecurityActivity,
+                                title: 'Recent Security Activity',
+                                subtitle: 'View login history',
+                                showDivider: false,
+                                onTap: () {
+                                  context.push(
+                                    AppRoutePaths.parentRecentSecurityActivity,
+                                  );
+                                },
+                              ),
+                            ]),
 
-                        const SizedBox(height: 24),
+                            const SizedBox(height: 24),
 
-                        // ── PRIVACY SECTION (Node 104:388) ──
-                        _buildSectionTitle('PRIVACY'),
-                        const SizedBox(height: 12),
-                        _buildCardGroup([
-                          _buildSettingRow(
-                            iconPath: _svgPersonalInfo,
-                            title: 'Personal Information',
-                            subtitle: 'Name, Email, WhatsApp',
-                            showDivider: true,
-                            onTap: () {
-                              context.push(AppRoutePaths.parentPersonalInfo);
-                            },
-                          ),
-                          _buildSettingRow(
-                            iconPath: _svgPrivacyPref,
-                            title: 'Privacy Preferences',
-                            subtitle: 'Data sharing & visibility',
-                            showDivider: true,
-                            onTap: () {
-                              context.push(
-                                AppRoutePaths.parentPrivacyPreferences,
-                              );
-                            },
-                          ),
-                          _buildSettingRow(
-                            iconPath: _svgCommPref,
-                            title: 'Communication Preferences',
-                            subtitle: 'Notifications & alerts',
-                            showDivider: true,
-                            onTap: () {
-                              context.push(
-                                AppRoutePaths.parentCommunicationPreferences,
-                              );
-                            },
-                          ),
-                          _buildSettingRow(
-                            iconPath: _svgDataPrivacy,
-                            title: 'Data & Privacy',
-                            subtitle: 'Download data or delete account',
-                            showDivider: false,
-                            onTap: () {
-                              context.push(AppRoutePaths.parentDataPrivacy);
-                            },
-                          ),
-                        ]),
+                            // ── PRIVACY SECTION (Node 104:388) ──
+                            _buildSectionTitle('PRIVACY'),
+                            const SizedBox(height: 12),
+                            _buildCardGroup([
+                              _buildSettingRow(
+                                iconPath: _svgPersonalInfo,
+                                title: 'Personal Information',
+                                subtitle: 'Name, Email, WhatsApp',
+                                showDivider: true,
+                                onTap: () {
+                                  context.push(
+                                    AppRoutePaths.parentPersonalInfo,
+                                  );
+                                },
+                              ),
+                              _buildSettingRow(
+                                iconPath: _svgPrivacyPref,
+                                title: 'Privacy Preferences',
+                                subtitle: 'Data sharing & visibility',
+                                showDivider: true,
+                                onTap: () {
+                                  context.push(
+                                    AppRoutePaths.parentPrivacyPreferences,
+                                  );
+                                },
+                              ),
+                              _buildSettingRow(
+                                iconPath: _svgCommPref,
+                                title: 'Communication Preferences',
+                                subtitle: 'Notifications & alerts',
+                                showDivider: true,
+                                onTap: () {
+                                  context.push(
+                                    AppRoutePaths
+                                        .parentCommunicationPreferences,
+                                  );
+                                },
+                              ),
+                              _buildSettingRow(
+                                iconPath: _svgDataPrivacy,
+                                title: 'Data & Privacy',
+                                subtitle: 'Download data or delete account',
+                                showDivider: false,
+                                onTap: () {
+                                  context.push(AppRoutePaths.parentDataPrivacy);
+                                },
+                              ),
+                            ]),
 
-                        const SizedBox(height: 8),
+                            const SizedBox(height: 8),
 
-                        // ── Legal Documents Group (Node 104:441) ──
-                        _buildCardGroup([
-                          _buildSettingRow(
-                            iconPath: _svgPrivacyPolicy,
-                            title: 'Privacy Policy',
-                            subtitle: null,
-                            showDivider: true,
-                            onTap: () {
-                              context.push(AppRoutePaths.parentPrivacyPolicy);
-                            },
-                          ),
-                          _buildSettingRow(
-                            iconPath: _svgTerms,
-                            title: 'Terms & Conditions',
-                            subtitle: null,
-                            showDivider: false,
-                            onTap: () {
-                              context.push(AppRoutePaths.parentTermsConditions);
-                            },
-                          ),
-                        ]),
+                            // ── Legal Documents Group (Node 104:441) ──
+                            _buildCardGroup([
+                              _buildSettingRow(
+                                iconPath: _svgPrivacyPolicy,
+                                title: 'Privacy Policy',
+                                subtitle: null,
+                                showDivider: true,
+                                onTap: () {
+                                  context.push(
+                                    AppRoutePaths.parentPrivacyPolicy,
+                                  );
+                                },
+                              ),
+                              _buildSettingRow(
+                                iconPath: _svgTerms,
+                                title: 'Terms & Conditions',
+                                subtitle: null,
+                                showDivider: false,
+                                onTap: () {
+                                  context.push(
+                                    AppRoutePaths.parentTermsConditions,
+                                  );
+                                },
+                              ),
+                            ]),
 
-                        const SizedBox(height: 32),
-                      ],
+                            const SizedBox(height: 32),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ),

@@ -479,48 +479,53 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
                             horizontal: 16,
                             vertical: 8,
                           ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              // Greeting — Figma Node 76:3511
-                              Text(
-                                greetingText,
-                                style: AppTypography.displayLarge.copyWith(
-                                  fontSize: 30,
-                                  fontWeight: FontWeight.w700,
-                                  color: context.themed(
-                                    const Color(0xFF1A1B23),
-                                    AppDarkColors.textPrimary,
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 768),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // Greeting — Figma Node 76:3511
+                                  Text(
+                                    greetingText,
+                                    style: AppTypography.displayLarge.copyWith(
+                                      fontSize: 30,
+                                      fontWeight: FontWeight.w700,
+                                      color: context.themed(
+                                        const Color(0xFF1A1B23),
+                                        AppDarkColors.textPrimary,
+                                      ),
+                                      letterSpacing: -0.5,
+                                      height: 1.28,
+                                    ),
                                   ),
-                                  letterSpacing: -0.5,
-                                  height: 1.28,
-                                ),
-                              ),
-                              const SizedBox(height: 24),
+                                  const SizedBox(height: 24),
 
-                              // Featured Class Card or Unenrolled Child Status Card
-                              _buildPrimaryDashboardCard(
-                                context,
-                                activeChild: activeChild,
-                                upcomingClass: upcomingClass,
-                                childStatusMap: childStatusMap,
-                                isStatusLoading: isStatusLoading,
-                              ),
-                              const SizedBox(height: 24),
+                                  // Featured Class Card or Unenrolled Child Status Card
+                                  _buildPrimaryDashboardCard(
+                                    context,
+                                    activeChild: activeChild,
+                                    upcomingClass: upcomingClass,
+                                    childStatusMap: childStatusMap,
+                                    isStatusLoading: isStatusLoading,
+                                  ),
+                                  const SizedBox(height: 24),
 
-                              // My Learning Section — Figma Node 76:3530
-                              MyLearningSection(
-                                enrolledBatches: dashboard.enrolledBatches,
-                              ),
-                              const SizedBox(height: 24),
+                                  // My Learning Section — Figma Node 76:3530
+                                  MyLearningSection(
+                                    enrolledBatches: dashboard.enrolledBatches,
+                                  ),
+                                  const SizedBox(height: 24),
 
-                              // Bento Snapshot Grid — Figma Node 76:3646
-                              BentoSnapshotGrid(
-                                dashboard: dashboard,
-                                activeTopic: activeTopic,
+                                  // Bento Snapshot Grid — Figma Node 76:3646
+                                  BentoSnapshotGrid(
+                                    dashboard: dashboard,
+                                    activeTopic: activeTopic,
+                                  ),
+                                  const SizedBox(height: 32),
+                                ],
                               ),
-                              const SizedBox(height: 32),
-                            ],
+                            ),
                           ),
                         ),
                 ),

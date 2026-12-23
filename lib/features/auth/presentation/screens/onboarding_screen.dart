@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -270,8 +271,13 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     return LayoutBuilder(
       builder: (context, constraints) {
         final screenWidth = constraints.maxWidth;
-        // Illustration sizing proportional to device width (Figma 390 -> ~340-360px)
-        final illustrationSize = (screenWidth * 0.85).clamp(260.0, 360.0);
+        // Phone sizing stays identical to Figma 390 -> ~331-360px;
+        // tablet/iPad viewports (>= 600px) scale proportionally within bounds.
+        final illustrationSize = screenWidth >= 600
+            ? math
+                  .min(screenWidth * 0.56, constraints.maxHeight * 0.55)
+                  .clamp(360.0, 520.0)
+            : (screenWidth * 0.85).clamp(260.0, 360.0);
 
         return SingleChildScrollView(
           physics: const ClampingScrollPhysics(),

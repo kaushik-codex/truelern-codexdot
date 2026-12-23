@@ -321,29 +321,34 @@ class _ClassPreviewScreenState extends ConsumerState<ClassPreviewScreen>
                     horizontal: 16,
                     vertical: 12,
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Section 1: Hero Class Info Card (Node 76:3185)
-                      _buildHeroClassCard(
-                        title: title,
-                        category: category,
-                        teacher: teacher,
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 600),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // Section 1: Hero Class Info Card (Node 76:3185)
+                          _buildHeroClassCard(
+                            title: title,
+                            category: category,
+                            teacher: teacher,
+                          ),
+                          const SizedBox(height: 24),
+
+                          // Section 2: Camera Preview Area (Node 76:3198) - Real Device Stream
+                          _buildCameraPreviewSection(studentName: studentName),
+                          const SizedBox(height: 24),
+
+                          // Section 3: Device Check (Node 76:3214) - Real Data-Driven Status
+                          _buildDeviceCheckSection(),
+                          const SizedBox(height: 24),
+
+                          // Section 4: Action Buttons (Node 76:3254)
+                          _buildActionButtons(context, resolvedSession),
+                          const SizedBox(height: 24),
+                        ],
                       ),
-                      const SizedBox(height: 24),
-
-                      // Section 2: Camera Preview Area (Node 76:3198) - Real Device Stream
-                      _buildCameraPreviewSection(studentName: studentName),
-                      const SizedBox(height: 24),
-
-                      // Section 3: Device Check (Node 76:3214) - Real Data-Driven Status
-                      _buildDeviceCheckSection(),
-                      const SizedBox(height: 24),
-
-                      // Section 4: Action Buttons (Node 76:3254)
-                      _buildActionButtons(context, resolvedSession),
-                      const SizedBox(height: 24),
-                    ],
+                    ),
                   ),
                 ),
               ),

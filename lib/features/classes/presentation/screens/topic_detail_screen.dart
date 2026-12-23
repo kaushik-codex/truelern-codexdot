@@ -294,9 +294,12 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
                     physics: const AlwaysScrollableScrollPhysics(
                       parent: BouncingScrollPhysics(),
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Column(
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 768),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         // 1. Hero Section
@@ -365,6 +368,8 @@ class _TopicDetailScreenState extends ConsumerState<TopicDetailScreen> {
                     ),
                   ),
                 ),
+                      ),
+                    ),
               ),
               ),
             ],

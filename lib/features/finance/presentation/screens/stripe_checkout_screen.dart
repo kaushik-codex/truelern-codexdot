@@ -148,14 +148,17 @@ class _StripeCheckoutScreenState extends State<StripeCheckoutScreen> {
               ),
             ),
             const SizedBox(width: 8),
-            Text(
-              widget.title,
-              style: GoogleFonts.hankenGrotesk(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: context.themed(
-                  const Color(0xFF1A1B23),
-                  AppDarkColors.textPrimary,
+            Flexible(
+              child: Text(
+                widget.title,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.hankenGrotesk(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: context.themed(
+                    const Color(0xFF1A1B23),
+                    AppDarkColors.textPrimary,
+                  ),
                 ),
               ),
             ),
@@ -180,64 +183,67 @@ class _StripeCheckoutScreenState extends State<StripeCheckoutScreen> {
           },
         ),
       ),
-      body: Stack(
-        children: [
-          if (_errorMessage != null)
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24.0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.error_outline,
-                      color: context.themed(
-                        const Color(0xFFDC2626),
-                        AppDarkColors.error,
-                      ),
-                      size: 48,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      _errorMessage!,
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.hankenGrotesk(
-                        fontSize: 14,
+      body: SafeArea(
+        top: false,
+        child: Stack(
+          children: [
+            if (_errorMessage != null)
+              Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24.0),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.error_outline,
                         color: context.themed(
-                          const Color(0xFF1A1B23),
-                          AppDarkColors.textPrimary,
+                          const Color(0xFFDC2626),
+                          AppDarkColors.error,
+                        ),
+                        size: 48,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        _errorMessage!,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.hankenGrotesk(
+                          fontSize: 14,
+                          color: context.themed(
+                            const Color(0xFF1A1B23),
+                            AppDarkColors.textPrimary,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.of(context).pop(CheckoutReturnResult.error);
-                      },
-                      child: const Text('Go Back'),
-                    ),
-                  ],
+                      const SizedBox(height: 16),
+                      ElevatedButton(
+                        onPressed: () {
+                          Navigator.of(context).pop(CheckoutReturnResult.error);
+                        },
+                        child: const Text('Go Back'),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            else if (_controller != null)
+              WebViewWidget(controller: _controller!)
+            else
+              const Center(
+                child: Text('Checkout WebView ready (test environment).'),
+              ),
+
+            if (_isLoading && _errorMessage == null)
+              const Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: LinearProgressIndicator(
+                  backgroundColor: Colors.transparent,
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF2563EB)),
                 ),
               ),
-            )
-          else if (_controller != null)
-            WebViewWidget(controller: _controller!)
-          else
-            const Center(
-              child: Text('Checkout WebView ready (test environment).'),
-            ),
-
-          if (_isLoading && _errorMessage == null)
-            const Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: LinearProgressIndicator(
-                backgroundColor: Colors.transparent,
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF2563EB)),
-              ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

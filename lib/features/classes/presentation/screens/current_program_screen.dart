@@ -298,9 +298,12 @@ class _CurrentProgramScreenState extends ConsumerState<CurrentProgramScreen> {
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.only(top: 16, bottom: 32),
                   physics: const AlwaysScrollableScrollPhysics(),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Column(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 768),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       // 1. Hero Header
@@ -389,6 +392,8 @@ class _CurrentProgramScreenState extends ConsumerState<CurrentProgramScreen> {
                   ),
                 ),
               ),
+                    ),
+                  ),
             ),
             ),
           ],
